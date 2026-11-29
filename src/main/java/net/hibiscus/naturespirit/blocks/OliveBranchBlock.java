@@ -15,7 +15,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -33,21 +32,31 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public class OliveBranchBlock extends RodBlock implements BonemealableBlock {
 
+  public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
+
   public OliveBranchBlock(Properties settings) {
     super(settings);
-    this.registerDefaultState((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.UP).setValue(AGE, 0));
+    this.registerDefaultState((BlockState) ((BlockState) this.stateDefinition.any()).setValue(FACING, Direction.UP).setValue(AGE, 0));
   }
-  public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 
   public BlockState getStateForPlacement(BlockPlaceContext ctx) {
     Direction direction = ctx.getClickedFace();
     BlockState blockState = ctx.getLevel().getBlockState(ctx.getClickedPos().relative(direction.getOpposite()));
-    return blockState.is(this) && blockState.getValue(FACING) == direction ? (BlockState)this.defaultBlockState().setValue(FACING, direction.getOpposite()) : (BlockState)this.defaultBlockState().setValue(FACING, direction);
+    return blockState.is(this) && blockState.getValue(FACING) == direction ? (BlockState) this.defaultBlockState().setValue(FACING, direction.getOpposite()) : (BlockState) this.defaultBlockState().setValue(FACING, direction);
+  }
+
+  @Override
+  protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    builder.add(AGE, FACING);
   }
 
   @Override
   protected MapCodec<? extends RodBlock> codec() {
     return null;
+  }
+
+  protected boolean isPathfindable(BlockState state, PathComputationType type) {
+    return type == PathComputationType.AIR;
   }
 
   @Override
@@ -59,12 +68,22 @@ public class OliveBranchBlock extends RodBlock implements BonemealableBlock {
   public boolean isBonemealSuccess(Level world, RandomSource random, BlockPos pos, BlockState state) {
     return true;
   }
-  protected boolean isPathfindable(BlockState state, PathComputationType type) {
-    return type == PathComputationType.AIR;
-  }
 
-  protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-    return stack.is(Items.BONE_MEAL) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : super.useItemOn(stack, state, world, pos, player, hand, hit);
+  @Override
+  public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
+    if (state.getValue(AGE) > 2) {
+      BlockPos adjacentPos = pos.relative(state.getValue(FACING), 1);
+      BlockState adjacentState = world.getBlockState(adjacentPos);
+      BlockPos adjacentPos2 = pos.relative(state.getValue(FACING).getOpposite(), 1);
+      BlockState adjacentState2 = world.getBlockState(adjacentPos2);
+      if (adjacentState.is(Blocks.AIR)) {
+        world.setBlock(adjacentPos, state.setValue(AGE, 0), Block.UPDATE_CLIENTS);
+      } else if (adjacentState2.is(Blocks.AIR)) {
+        world.setBlock(adjacentPos2, state.setValue(AGE, 0), Block.UPDATE_CLIENTS);
+      }
+    } else {
+      world.setBlockAndUpdate(pos, state.setValue(AGE, state.getValue(AGE) + 1));
+    }
   }
 
   @Override
@@ -83,6 +102,10 @@ public class OliveBranchBlock extends RodBlock implements BonemealableBlock {
 
   }
 
+  protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    return stack.is(Items.BONE_MEAL) ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : super.useItemOn(stack, state, world, pos, player, hand, hit);
+  }
+
   @Override
   public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
     int i = state.getValue(AGE);
@@ -93,28 +116,6 @@ public class OliveBranchBlock extends RodBlock implements BonemealableBlock {
         world.gameEvent(GameEvent.BLOCK_CHANGE, pos, Context.of(state));
       }
     }
-  }
-
-  @Override
-  public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
-    if (state.getValue(AGE) > 2) {
-      BlockPos adjacentPos = pos.relative(state.getValue(FACING), 1);
-      BlockState adjacentState = world.getBlockState(adjacentPos);
-      BlockPos adjacentPos2 = pos.relative(state.getValue(FACING).getOpposite(), 1);
-      BlockState adjacentState2 = world.getBlockState(adjacentPos2);
-      if (adjacentState.is(Blocks.AIR)) {
-        world.setBlock(adjacentPos, state.setValue(AGE, 0), Block.UPDATE_CLIENTS);
-      } else
-      if (adjacentState2.is(Blocks.AIR)) {
-        world.setBlock(adjacentPos2, state.setValue(AGE, 0), Block.UPDATE_CLIENTS);
-      }
-    } else {
-      world.setBlockAndUpdate(pos, state.setValue(AGE, state.getValue(AGE) + 1));
-    }
-  }
-  @Override
-  protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-    builder.add(AGE, FACING);
   }
 }
 

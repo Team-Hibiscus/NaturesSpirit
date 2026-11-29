@@ -46,23 +46,10 @@ public class WaterFlowerbedBlock extends BushBlock implements BonemealableBlock 
   }
 
   @Override
-  public BlockState rotate(BlockState state, Rotation rotation) {
-    return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
-  }
-
-  @Override
-  public BlockState mirror(BlockState state, Mirror mirror) {
-    return state.rotate(mirror.getRotation(state.getValue(FACING)));
-  }
-
-  @Override
-  public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-    return COLLISION_SHAPE;
-  }
-
-  @Override
-  public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-    return OUTLINE_SHAPE;
+  protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos) {
+    FluidState fluidState = world.getFluidState(pos);
+    FluidState fluidState2 = world.getFluidState(pos.above());
+    return (fluidState.getType() == Fluids.WATER || floor.getBlock() instanceof IceBlock) && fluidState2.getType() == Fluids.EMPTY;
   }
 
   @Override
@@ -79,15 +66,23 @@ public class WaterFlowerbedBlock extends BushBlock implements BonemealableBlock 
   }
 
   @Override
-  public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-    return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+  public BlockState rotate(BlockState state, Rotation rotation) {
+    return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
   }
 
   @Override
-  protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos) {
-    FluidState fluidState = world.getFluidState(pos);
-    FluidState fluidState2 = world.getFluidState(pos.above());
-    return (fluidState.getType() == Fluids.WATER || floor.getBlock() instanceof IceBlock) && fluidState2.getType() == Fluids.EMPTY;
+  public BlockState mirror(BlockState state, Mirror mirror) {
+    return state.rotate(mirror.getRotation(state.getValue(FACING)));
+  }
+
+  @Override
+  public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    return OUTLINE_SHAPE;
+  }
+
+  @Override
+  public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    return COLLISION_SHAPE;
   }
 
   @Override
@@ -96,6 +91,11 @@ public class WaterFlowerbedBlock extends BushBlock implements BonemealableBlock 
     if (world instanceof ServerLevel && entity instanceof Boat) {
       world.destroyBlock(new BlockPos(pos), true, entity);
     }
+  }
+
+  @Override
+  public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+    return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
   }
 
   @Override

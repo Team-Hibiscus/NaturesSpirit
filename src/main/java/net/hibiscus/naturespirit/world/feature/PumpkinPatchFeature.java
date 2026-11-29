@@ -1,10 +1,6 @@
 package net.hibiscus.naturespirit.world.feature;
 
 import com.mojang.serialization.Codec;
-import java.util.BitSet;
-import java.util.Iterator;
-import java.util.Objects;
-import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
@@ -17,6 +13,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+
+import java.util.BitSet;
+import java.util.Iterator;
+import java.util.Objects;
+import java.util.function.Function;
 
 
 public class PumpkinPatchFeature extends Feature<OreConfiguration> {
@@ -55,8 +56,7 @@ public class PumpkinPatchFeature extends Feature<OreConfiguration> {
     return false;
   }
 
-  protected boolean generateVeinPart(WorldGenLevel world, RandomSource random, OreConfiguration config, double startX, double endX, double startZ, double endZ, double startY,
-      double endY, int x, int y, int z, int horizontalSize, int verticalSize) {
+  protected boolean generateVeinPart(WorldGenLevel world, RandomSource random, OreConfiguration config, double startX, double endX, double startZ, double endZ, double startY, double endY, int x, int y, int z, int horizontalSize, int verticalSize) {
     int i = 0;
     BitSet bitSet = new BitSet(horizontalSize * verticalSize * horizontalSize);
     BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
@@ -184,8 +184,7 @@ public class PumpkinPatchFeature extends Feature<OreConfiguration> {
     return i > 0;
   }
 
-  public static boolean shouldPlace(BlockState state, Function<BlockPos, BlockState> posToState, RandomSource random, OreConfiguration config, OreConfiguration.TargetBlockState target,
-      BlockPos.MutableBlockPos pos) {
+  public static boolean shouldPlace(BlockState state, Function<BlockPos, BlockState> posToState, RandomSource random, OreConfiguration config, OreConfiguration.TargetBlockState target, BlockPos.MutableBlockPos pos) {
     if (!target.target.test(state, random)) {
       return false;
     } else if (shouldNotDiscard(random, config.discardChanceOnAirExposure)) {

@@ -41,54 +41,18 @@ public class NSClient {
 
   @SubscribeEvent
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter,
-                    blockState.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? blockPos.below() : blockPos
-            ) : -1, NSBlocks.CATTAIL.get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
-                    blockPos
-            ) : -1, NSBlocks.SUGI_TREE_SET.getLeaves().get());
-      event.register(
-              (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
-                      blockPos
-              ) : -1, NSBlocks.COCONUT_TREE_SET.getLeaves().get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
-                    blockPos
-            ) : -1, NSBlocks.MAHOGANY_TREE_SET.getLeaves().get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
-                    blockPos
-            ) : -1, NSBlocks.LARCH_TREE_SET.getLeaves().get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
-                    blockPos
-            ) : -1, NSBlocks.ASPEN_TREE_SET.getLeaves().get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter,
-                    blockPos
-            ) : -1, NSBlocks.LOTUS_STEM.get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter,
-                    blockPos
-            ) : -1, NSBlocks.LARGE_LUSH_FERN.get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter,
-                    blockPos
-            ) : -1, NSBlocks.LUSH_FERN.get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter,
-                    blockPos
-            ) : -1, NSBlocks.POTTED_LUSH_FERN.get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter,
-                    blockPos
-            ) : -1, NSBlocks.LOTUS_STEM.get());
-    event.register(
-            (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter,
-                    new BlockPos(blockPos.getX(), -64, blockPos.getZ())
-            ) : -1, NSBlocks.LOTUS_FLOWER.get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockState.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? blockPos.below() : blockPos) : -1, NSBlocks.CATTAIL.get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter, blockPos) : -1, NSBlocks.SUGI_TREE_SET.getLeaves().get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter, blockPos) : -1, NSBlocks.COCONUT_TREE_SET.getLeaves().get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter, blockPos) : -1, NSBlocks.MAHOGANY_TREE_SET.getLeaves().get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter, blockPos) : -1, NSBlocks.LARCH_TREE_SET.getLeaves().get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter, blockPos) : -1, NSBlocks.ASPEN_TREE_SET.getLeaves().get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : -1, NSBlocks.LOTUS_STEM.get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : -1, NSBlocks.LARGE_LUSH_FERN.get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : -1, NSBlocks.LUSH_FERN.get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : -1, NSBlocks.POTTED_LUSH_FERN.get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : -1, NSBlocks.LOTUS_STEM.get());
+    event.register((blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, new BlockPos(blockPos.getX(), -64, blockPos.getZ())) : -1, NSBlocks.LOTUS_FLOWER.get());
   }
 
   @SubscribeEvent
@@ -148,15 +112,9 @@ public class NSClient {
 
   @SubscribeEvent
   public static void registerParticles(RegisterParticleProvidersEvent event) {
-    event.registerSpriteSet(NSParticleTypes.RED_MAPLE_LEAVES_PARTICLE.get(),
-            ((spriteProvider) -> (parameters, world, x, y, z, velocityX, velocityY, velocityZ) -> new MapleLeavesParticle(world, x, y, z, spriteProvider))
-    );
-    event.registerSpriteSet(NSParticleTypes.ORANGE_MAPLE_LEAVES_PARTICLE.get(),
-            ((spriteProvider) -> (parameters, world, x, y, z, velocityX, velocityY, velocityZ) -> new MapleLeavesParticle(world, x, y, z, spriteProvider))
-    );
-    event.registerSpriteSet(NSParticleTypes.YELLOW_MAPLE_LEAVES_PARTICLE.get(),
-            ((spriteProvider) -> (parameters, world, x, y, z, velocityX, velocityY, velocityZ) -> new MapleLeavesParticle(world, x, y, z, spriteProvider))
-    );
+    event.registerSpriteSet(NSParticleTypes.RED_MAPLE_LEAVES_PARTICLE.get(), ((spriteProvider) -> (parameters, world, x, y, z, velocityX, velocityY, velocityZ) -> new MapleLeavesParticle(world, x, y, z, spriteProvider)));
+    event.registerSpriteSet(NSParticleTypes.ORANGE_MAPLE_LEAVES_PARTICLE.get(), ((spriteProvider) -> (parameters, world, x, y, z, velocityX, velocityY, velocityZ) -> new MapleLeavesParticle(world, x, y, z, spriteProvider)));
+    event.registerSpriteSet(NSParticleTypes.YELLOW_MAPLE_LEAVES_PARTICLE.get(), ((spriteProvider) -> (parameters, world, x, y, z, velocityX, velocityY, velocityZ) -> new MapleLeavesParticle(world, x, y, z, spriteProvider)));
     event.registerSpriteSet(NSParticleTypes.MILK_PARTICLE.get(), SuspendedTownParticle.ComposterFillProvider::new);
   }
 
@@ -167,10 +125,11 @@ public class NSClient {
     event.registerEntityRenderer(NSEntityTypes.NS_BOAT.get(), pContext -> new NSBoatRenderer(pContext, false));
     event.registerEntityRenderer(NSEntityTypes.NS_CHEST_BOAT.get(), pContext -> new NSBoatRenderer(pContext, true));
   }
+
   @SubscribeEvent
   public static void registerEntityRenderLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
     event.registerLayerDefinition(PIZZA_TOPPING, PizzaToppingModel::getTexturedModelData);
-    for(NSBoatEntity.Type type: NSBoatEntity.Type.values()) {
+    for (NSBoatEntity.Type type : NSBoatEntity.Type.values()) {
       event.registerLayerDefinition(NSBoatRenderer.createBoatModelName(type), BoatModel::createBodyModel);
       event.registerLayerDefinition(NSBoatRenderer.createChestBoatModelName(type), ChestBoatModel::createBodyModel);
     }

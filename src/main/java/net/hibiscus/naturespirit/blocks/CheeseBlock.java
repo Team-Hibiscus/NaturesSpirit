@@ -38,9 +38,15 @@ public class CheeseBlock extends CakeBlock implements BucketPickup {
     return new ItemStack(Items.BUCKET);
   }
 
+  @Override
+  public Optional<SoundEvent> getPickupSound() {
+    return Optional.of(SoundEvents.BUCKET_FILL);
+  }
+
   protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
     return stack.is(Items.BUCKET) && state.getValue(BITES) == 0 ? ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION : super.useItemOn(stack, state, world, pos, player, hand, hit);
   }
+
   @Override
   public InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
     if (world.isClientSide) {
@@ -62,10 +68,10 @@ public class CheeseBlock extends CakeBlock implements BucketPickup {
     } else {
       player.awardStat(NSStatTypes.EAT_CHEESE.get());
       player.getFoodData().eat(2, 0.1F);
-      int i = (Integer)state.getValue(BITES);
+      int i = (Integer) state.getValue(BITES);
       world.gameEvent(player, GameEvent.EAT, pos);
       if (i < 6) {
-        world.setBlock(pos, (BlockState)state.setValue(BITES, i + 1), 3);
+        world.setBlock(pos, (BlockState) state.setValue(BITES, i + 1), 3);
       } else {
         world.removeBlock(pos, false);
         world.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
@@ -73,9 +79,5 @@ public class CheeseBlock extends CakeBlock implements BucketPickup {
 
       return InteractionResult.SUCCESS;
     }
-  }
-
-  @Override public Optional <SoundEvent> getPickupSound() {
-    return Optional.of(SoundEvents.BUCKET_FILL);
   }
 }

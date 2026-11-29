@@ -39,11 +39,8 @@ public class HugeRedMushroomFeature extends HugeMushroomFeature {
             mutable.setWithOffset(start, l, i, m);
             if (!world.getBlockState(mutable).isSolidRender(world, mutable)) {
               BlockState blockState = config.capProvider.getState(random, start);
-              if (blockState.hasProperty(HugeMushroomBlock.WEST) && blockState.hasProperty(HugeMushroomBlock.EAST) && blockState.hasProperty(HugeMushroomBlock.NORTH) && blockState.hasProperty(
-                  HugeMushroomBlock.SOUTH) && blockState.hasProperty(HugeMushroomBlock.UP)) {
-                blockState = blockState.setValue(HugeMushroomBlock.UP,
-                    i >= y - 1 || (i == y - 2 && (x == j - 1 || z == j - 1))).setValue(HugeMushroomBlock.WEST, l < -k || (i >= y - 1 && x == k)).setValue(HugeMushroomBlock.EAST,
-                    l > k || (i >= y - 1 && x == k)).setValue(HugeMushroomBlock.NORTH, m < -k || (i >= y - 1 && z == k)).setValue(HugeMushroomBlock.SOUTH, m > k || (i >= y - 1 && z == k));
+              if (blockState.hasProperty(HugeMushroomBlock.WEST) && blockState.hasProperty(HugeMushroomBlock.EAST) && blockState.hasProperty(HugeMushroomBlock.NORTH) && blockState.hasProperty(HugeMushroomBlock.SOUTH) && blockState.hasProperty(HugeMushroomBlock.UP)) {
+                blockState = blockState.setValue(HugeMushroomBlock.UP, i >= y - 1 || (i == y - 2 && (x == j - 1 || z == j - 1))).setValue(HugeMushroomBlock.WEST, l < -k || (i >= y - 1 && x == k)).setValue(HugeMushroomBlock.EAST, l > k || (i >= y - 1 && x == k)).setValue(HugeMushroomBlock.NORTH, m < -k || (i >= y - 1 && z == k)).setValue(HugeMushroomBlock.SOUTH, m > k || (i >= y - 1 && z == k));
               }
 
               this.setBlock(world, mutable, blockState);

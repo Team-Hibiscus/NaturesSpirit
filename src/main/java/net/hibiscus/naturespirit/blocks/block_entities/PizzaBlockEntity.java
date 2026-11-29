@@ -34,6 +34,32 @@ public class PizzaBlockEntity extends BlockEntity {
   }
 
   @Override
+  public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
+    super.loadAdditional(nbt, registryLookup);
+    this.toppings.clear();
+    if (nbt.contains("toppings")) {
+      NSDataComponents.TOPPINGS.get().codec().parse(NbtOps.INSTANCE, nbt.get("toppings")).resultOrPartial().ifPresent((list) -> toppings.addAll(list));
+    }
+  }
+
+  @Override
+  public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
+    super.saveAdditional(nbt, registryLookup);
+    nbt.put("toppings", (Tag) NSDataComponents.TOPPINGS.get().codec().encodeStart(NbtOps.INSTANCE, this.toppings).getOrThrow());
+  }
+
+  @Nullable
+  @Override
+  public Packet<ClientGamePacketListener> getUpdatePacket() {
+    return ClientboundBlockEntityDataPacket.create(this);
+  }
+
+  @Override
+  public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
+    return saveWithoutMetadata(registryLookup);
+  }
+
+  @Override
   protected void applyImplicitComponents(BlockEntity.DataComponentInput components) {
     super.applyImplicitComponents(components);
     if (components.get(NSDataComponents.TOPPINGS) != null) {
@@ -48,26 +74,10 @@ public class PizzaBlockEntity extends BlockEntity {
     componentMapBuilder.set(NSDataComponents.TOPPINGS.get(), toppings);
   }
 
-  @Override
-  public void saveAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
-    super.saveAdditional(nbt, registryLookup);
-    nbt.put("toppings", (Tag)NSDataComponents.TOPPINGS.get().codec().encodeStart(NbtOps.INSTANCE, this.toppings).getOrThrow());
-  }
-
-  @Override
-  public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
-    super.loadAdditional(nbt, registryLookup);
-    this.toppings.clear();
-    if (nbt.contains("toppings")) {
-      NSDataComponents.TOPPINGS.get().codec().parse(NbtOps.INSTANCE, nbt.get("toppings")).resultOrPartial().ifPresent((list) -> toppings.addAll(list));
-    }
-  }
-
   public boolean canPlaceTopping(ItemStack itemStack, Level world, PizzaBlockEntity pizzaBlockEntity) {
     ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(itemStack.getItem());
     PizzaToppingVariant toppingVariant = getVariantFromItem(itemId, world);
-    boolean bl = pizzaBlockEntity.getBlockState().getValue(PizzaBlock.BITES) == 0 && pizzaBlockEntity.toppingCount < 4 && !(itemStack.is(NSTags.Items.DISABLED_PIZZA_TOPPINGS))
-            && toppingVariant != null && !toppings.contains(toppingVariant);
+    boolean bl = pizzaBlockEntity.getBlockState().getValue(PizzaBlock.BITES) == 0 && pizzaBlockEntity.toppingCount < 4 && !(itemStack.is(NSTags.Items.DISABLED_PIZZA_TOPPINGS)) && toppingVariant != null && !toppings.contains(toppingVariant);
     if (bl) {
       toppings.add(toppingVariant);
     }
@@ -82,16 +92,5 @@ public class PizzaBlockEntity extends BlockEntity {
       }
     }
     return null;
-  }
-
-  @Nullable
-  @Override
-  public Packet<ClientGamePacketListener> getUpdatePacket() {
-    return ClientboundBlockEntityDataPacket.create(this);
-  }
-
-  @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
-    return saveWithoutMetadata(registryLookup);
   }
 }

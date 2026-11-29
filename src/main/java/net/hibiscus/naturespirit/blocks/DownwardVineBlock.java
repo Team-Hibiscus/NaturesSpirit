@@ -38,11 +38,6 @@ public class DownwardVineBlock extends GrowingPlantHeadBlock {
   }
 
   @Override
-  public Block getBodyBlock() {
-    return vinesPlantBlock.get().get();
-  }
-
-  @Override
   public boolean canGrowInto(BlockState state) {
     return state.isAir();
   }
@@ -54,10 +49,12 @@ public class DownwardVineBlock extends GrowingPlantHeadBlock {
     if (!this.canAttachTo(blockState)) {
       return false;
     } else {
-      return blockState.is(this.getHeadBlock()) || blockState.is(this.getBodyBlock()) || blockState.isFaceSturdy(levelReader,
-          blockPos,
-          this.growthDirection
-      ) || blockState.is(BlockTags.LEAVES);
+      return blockState.is(this.getHeadBlock()) || blockState.is(this.getBodyBlock()) || blockState.isFaceSturdy(levelReader, blockPos, this.growthDirection) || blockState.is(BlockTags.LEAVES);
     }
+  }
+
+  @Override
+  public Block getBodyBlock() {
+    return vinesPlantBlock.get().get();
   }
 }

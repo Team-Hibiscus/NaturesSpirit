@@ -8,33 +8,16 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.OverworldBiomeBuilder;
+
 import java.util.function.Consumer;
 
 
 public class TerraFlavaParameters extends OverworldBiomeBuilder {
 
   private final Climate.Parameter defaultParameter = Climate.Parameter.span(-1.0F, 1.0F);
-  private final Climate.Parameter[] temperatureParameters = new Climate.Parameter[]{
-      Climate.Parameter.span(-1.0F, -0.45F), Climate.Parameter.span(-0.45F, -0.15F), Climate.Parameter.span(-0.15F, 0.2F),
-      Climate.Parameter.span(0.2F,
-          0.55F
-      ), Climate.Parameter.span(0.55F, 1.0F)
-  };
-  private final Climate.Parameter[] humidityParameters = new Climate.Parameter[]{
-      Climate.Parameter.span(-1.0F, -0.35F), Climate.Parameter.span(-0.35F, -0.1F), Climate.Parameter.span(-0.1F, 0.1F),
-      Climate.Parameter.span(0.1F,
-          0.3F
-      ), Climate.Parameter.span(0.3F, 1.0F)
-  };
-  private final Climate.Parameter[] erosionParameters = new Climate.Parameter[]{
-      Climate.Parameter.span(-1.0F, -0.78F),
-      Climate.Parameter.span(-0.78F, -0.375F),
-      Climate.Parameter.span(-0.375F, -0.2225F),
-      Climate.Parameter.span(-0.2225F, 0.05F),
-      Climate.Parameter.span(0.05F, 0.45F),
-      Climate.Parameter.span(0.45F, 0.55F),
-      Climate.Parameter.span(0.55F, 1.0F)
-  };
+  private final Climate.Parameter[] temperatureParameters = new Climate.Parameter[]{Climate.Parameter.span(-1.0F, -0.45F), Climate.Parameter.span(-0.45F, -0.15F), Climate.Parameter.span(-0.15F, 0.2F), Climate.Parameter.span(0.2F, 0.55F), Climate.Parameter.span(0.55F, 1.0F)};
+  private final Climate.Parameter[] humidityParameters = new Climate.Parameter[]{Climate.Parameter.span(-1.0F, -0.35F), Climate.Parameter.span(-0.35F, -0.1F), Climate.Parameter.span(-0.1F, 0.1F), Climate.Parameter.span(0.1F, 0.3F), Climate.Parameter.span(0.3F, 1.0F)};
+  private final Climate.Parameter[] erosionParameters = new Climate.Parameter[]{Climate.Parameter.span(-1.0F, -0.78F), Climate.Parameter.span(-0.78F, -0.375F), Climate.Parameter.span(-0.375F, -0.2225F), Climate.Parameter.span(-0.2225F, 0.05F), Climate.Parameter.span(0.05F, 0.45F), Climate.Parameter.span(0.45F, 0.55F), Climate.Parameter.span(0.55F, 1.0F)};
   private final Climate.Parameter frozenTemperature;
   private final Climate.Parameter nonFrozenTemperatureParameters;
   private final Climate.Parameter mushroomFieldsContinentalness;
@@ -81,64 +64,12 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
     this.nearInlandContinentalness = Climate.Parameter.span(-0.11F, 0.03F);
     this.midInlandContinentalness = Climate.Parameter.span(0.03F, 0.3F);
     this.farInlandContinentalness = Climate.Parameter.span(0.3F, 1.0F);
-    this.oceanBiomes = new ResourceKey[][]{
-        {
-            Biomes.DEEP_FROZEN_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN
-        }, {
-        Biomes.FROZEN_OCEAN, Biomes.COLD_OCEAN, Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN
-    }
-    };
-    this.commonBiomes = new ResourceKey[][]{
-        {
-            Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.TAIGA
-        }, {
-        commonBiomePlainsCold, commonBiomePlainsCold, commonBiomeForestCold, commonBiomeTaigaCold, commonBiomeOldSpruceCold
-    }, {
-        Biomes.FLOWER_FOREST, Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST
-    }, {
-        commonBiomeSavannaWarm, commonBiomeSavannaWarm, commonBiomeForestWarm, Biomes.JUNGLE, Biomes.JUNGLE
-    }, {
-        commonBiomeDesertHot, commonBiomeDesertHot, commonBiomeDesertHot, commonBiomeDesertHot, commonBiomeDesertHot2
-    }
-    };
-    this.uncommonBiomes = new ResourceKey[][]{
-        {Biomes.ICE_SPIKES, null, Biomes.SNOWY_TAIGA, null, null}, {uncommonBiomeCold, null, null, null, uncommonBiomeOldPineCold}, {
-        Biomes.SUNFLOWER_PLAINS, null, null, Biomes.OLD_GROWTH_BIRCH_FOREST, null
-    }, {
-        null, null, null, Biomes.SPARSE_JUNGLE, null
-    }, {null, null, null, null, null}
-    };
-    this.nearMountainBiomes = new ResourceKey[][]{
-        {
-            Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.SNOWY_TAIGA
-        }, {
-        mountainBiomeMeadowCold2, mountainBiomeMeadowCold, mountainBiomeForestCold, commonBiomeTaigaCold, commonBiomeOldSpruceCold
-    }, {
-        Biomes.MEADOW, Biomes.MEADOW, Biomes.MEADOW, Biomes.MEADOW, Biomes.DARK_FOREST
-    }, {
-        nearBiomeSavannaPlateauWarm, nearBiomeSavannaPlateauWarm, commonBiomeForestWarm, Biomes.FOREST, Biomes.JUNGLE
-    }, {
-        nearBiomeBadlandsHot, nearBiomeBadlandsHot, nearBiomeBadlandsHot2, nearBiomeWoodedBadlandsHot, nearBiomeWoodedBadlandsHot
-    }
-    };
-    this.specialNearMountainBiomes = new ResourceKey[][]{
-        {Biomes.ICE_SPIKES, null, null, null, null}, {
-        null, uncommonBiomeCold, null, null, uncommonBiomeOldPineCold
-    }, {
-        Biomes.CHERRY_GROVE, Biomes.CHERRY_GROVE, Biomes.FOREST, Biomes.BIRCH_FOREST, null
-    }, {null, null, null, null, null}, {
-        specialBiomeErodedBadlandsHot, specialBiomeErodedBadlandsHot, null, null, null
-    }
-    };
-    this.windsweptBiomes = new ResourceKey[][]{
-        {
-            Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_FOREST
-        }, {
-        Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_FOREST
-    }, {
-        Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_FOREST
-    }, {null, null, null, null, null}, {null, null, null, null, null}
-    };
+    this.oceanBiomes = new ResourceKey[][]{{Biomes.DEEP_FROZEN_OCEAN, Biomes.DEEP_COLD_OCEAN, Biomes.DEEP_OCEAN, Biomes.DEEP_LUKEWARM_OCEAN, Biomes.WARM_OCEAN}, {Biomes.FROZEN_OCEAN, Biomes.COLD_OCEAN, Biomes.OCEAN, Biomes.LUKEWARM_OCEAN, Biomes.WARM_OCEAN}};
+    this.commonBiomes = new ResourceKey[][]{{Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.TAIGA}, {commonBiomePlainsCold, commonBiomePlainsCold, commonBiomeForestCold, commonBiomeTaigaCold, commonBiomeOldSpruceCold}, {Biomes.FLOWER_FOREST, Biomes.PLAINS, Biomes.FOREST, Biomes.BIRCH_FOREST, Biomes.DARK_FOREST}, {commonBiomeSavannaWarm, commonBiomeSavannaWarm, commonBiomeForestWarm, Biomes.JUNGLE, Biomes.JUNGLE}, {commonBiomeDesertHot, commonBiomeDesertHot, commonBiomeDesertHot, commonBiomeDesertHot, commonBiomeDesertHot2}};
+    this.uncommonBiomes = new ResourceKey[][]{{Biomes.ICE_SPIKES, null, Biomes.SNOWY_TAIGA, null, null}, {uncommonBiomeCold, null, null, null, uncommonBiomeOldPineCold}, {Biomes.SUNFLOWER_PLAINS, null, null, Biomes.OLD_GROWTH_BIRCH_FOREST, null}, {null, null, null, Biomes.SPARSE_JUNGLE, null}, {null, null, null, null, null}};
+    this.nearMountainBiomes = new ResourceKey[][]{{Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_PLAINS, Biomes.SNOWY_TAIGA, Biomes.SNOWY_TAIGA}, {mountainBiomeMeadowCold2, mountainBiomeMeadowCold, mountainBiomeForestCold, commonBiomeTaigaCold, commonBiomeOldSpruceCold}, {Biomes.MEADOW, Biomes.MEADOW, Biomes.MEADOW, Biomes.MEADOW, Biomes.DARK_FOREST}, {nearBiomeSavannaPlateauWarm, nearBiomeSavannaPlateauWarm, commonBiomeForestWarm, Biomes.FOREST, Biomes.JUNGLE}, {nearBiomeBadlandsHot, nearBiomeBadlandsHot, nearBiomeBadlandsHot2, nearBiomeWoodedBadlandsHot, nearBiomeWoodedBadlandsHot}};
+    this.specialNearMountainBiomes = new ResourceKey[][]{{Biomes.ICE_SPIKES, null, null, null, null}, {null, uncommonBiomeCold, null, null, uncommonBiomeOldPineCold}, {Biomes.CHERRY_GROVE, Biomes.CHERRY_GROVE, Biomes.FOREST, Biomes.BIRCH_FOREST, null}, {null, null, null, null, null}, {specialBiomeErodedBadlandsHot, specialBiomeErodedBadlandsHot, null, null, null}};
+    this.windsweptBiomes = new ResourceKey[][]{{Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_FOREST}, {Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_FOREST}, {Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.WINDSWEPT_FOREST}, {null, null, null, null, null}, {null, null, null, null, null}};
   }
 
   public void addBiomes(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> parameters) {
@@ -149,22 +80,12 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
 
 
   private void addOffCoastBiomes(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> parameters) {
-    this.addSurfaceBiome(parameters,
-        this.defaultParameter,
-        this.defaultParameter,
-        this.mushroomFieldsContinentalness,
-        this.defaultParameter,
-        this.defaultParameter,
-        0.0F,
-        Biomes.MUSHROOM_FIELDS
-    );
+    this.addSurfaceBiome(parameters, this.defaultParameter, this.defaultParameter, this.mushroomFieldsContinentalness, this.defaultParameter, this.defaultParameter, 0.0F, Biomes.MUSHROOM_FIELDS);
 
     for (int i = 0; i < this.temperatureParameters.length; ++i) {
       Climate.Parameter parameterRange = this.temperatureParameters[i];
-      this.addSurfaceBiome(parameters, parameterRange, this.defaultParameter, this.deepOceanContinentalness, this.defaultParameter, this.defaultParameter, 0.0F,
-          this.oceanBiomes[0][i]);
-      this.addSurfaceBiome(parameters, parameterRange, this.defaultParameter, this.oceanContinentalness, this.defaultParameter, this.defaultParameter, 0.0F,
-          this.oceanBiomes[1][i]);
+      this.addSurfaceBiome(parameters, parameterRange, this.defaultParameter, this.deepOceanContinentalness, this.defaultParameter, this.defaultParameter, 0.0F, this.oceanBiomes[0][i]);
+      this.addSurfaceBiome(parameters, parameterRange, this.defaultParameter, this.oceanContinentalness, this.defaultParameter, this.defaultParameter, 0.0F, this.oceanBiomes[1][i]);
     }
 
   }
@@ -198,89 +119,17 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
         ResourceKey<Biome> registryKey5 = this.pickShatteredBiome(i, j, weirdness);
         ResourceKey<Biome> registryKey6 = this.maybePickWindsweptSavannaBiome(i, j, weirdness, registryKey5);
         ResourceKey<Biome> registryKey7 = this.pickPeakBiome(i, j, weirdness);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[0],
-            weirdness,
-            0.0F,
-            registryKey7
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness),
-            this.erosionParameters[1],
-            weirdness,
-            0.0F,
-            registryKey3
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[1],
-            weirdness,
-            0.0F,
-            registryKey7
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness),
-            Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[3]),
-            weirdness,
-            0.0F,
-            registryKey
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[2],
-            weirdness,
-            0.0F,
-            registryKey4
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosionParameters[0], weirdness, 0.0F, registryKey7);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), this.erosionParameters[1], weirdness, 0.0F, registryKey3);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[1], weirdness, 0.0F, registryKey7);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[3]), weirdness, 0.0F, registryKey);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[2], weirdness, 0.0F, registryKey4);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.midInlandContinentalness, this.erosionParameters[3], weirdness, 0.0F, registryKey2);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.farInlandContinentalness, this.erosionParameters[3], weirdness, 0.0F, registryKey4);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[4],
-            weirdness,
-            0.0F,
-            NSConfig.hasDrylands ? registryKey2 : registryKey
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness),
-            this.erosionParameters[5],
-            weirdness,
-            0.0F,
-            registryKey6
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[5],
-            weirdness,
-            0.0F,
-            registryKey5
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[6],
-            weirdness,
-            0.0F,
-            registryKey
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosionParameters[4], weirdness, 0.0F, NSConfig.hasDrylands ? registryKey2 : registryKey);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), this.erosionParameters[5], weirdness, 0.0F, registryKey6);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[5], weirdness, 0.0F, registryKey5);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, registryKey);
       }
     }
 
@@ -300,124 +149,28 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
         ResourceKey<Biome> registryKey6 = this.maybePickWindsweptSavannaBiome(i, j, weirdness, registryKey);
         ResourceKey<Biome> registryKey7 = this.pickSlopeBiome(i, j, weirdness);
         ResourceKey<Biome> registryKey8 = this.pickPeakBiome(i, j, weirdness);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            this.coastContinentalness,
-            Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]),
-            weirdness,
-            0.0F,
-            registryKey
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, registryKey);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.nearInlandContinentalness, this.erosionParameters[0], weirdness, 0.0F, registryKey7);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[0],
-            weirdness,
-            0.0F,
-            registryKey8
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[0], weirdness, 0.0F, registryKey8);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.nearInlandContinentalness, this.erosionParameters[1], weirdness, 0.0F, registryKey3);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[1],
-            weirdness,
-            0.0F,
-            registryKey7
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness),
-            Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[3]),
-            weirdness,
-            0.0F,
-            registryKey
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[2],
-            weirdness,
-            0.0F,
-            registryKey4
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[1], weirdness, 0.0F, registryKey7);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[3]), weirdness, 0.0F, registryKey);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[2], weirdness, 0.0F, registryKey4);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.midInlandContinentalness, this.erosionParameters[3], weirdness, 0.0F, registryKey2);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.farInlandContinentalness, this.erosionParameters[3], weirdness, 0.0F, registryKey4);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[4],
-            weirdness,
-            0.0F,
-            registryKey
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness),
-            this.erosionParameters[5],
-            weirdness,
-            0.0F,
-            registryKey6
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[5],
-            weirdness,
-            0.0F,
-            registryKey5
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[6],
-            weirdness,
-            0.0F,
-            registryKey
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosionParameters[4], weirdness, 0.0F, registryKey);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), this.erosionParameters[5], weirdness, 0.0F, registryKey6);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[5], weirdness, 0.0F, registryKey5);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, registryKey);
       }
     }
 
   }
 
   private void addMidSlice(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> parameters, Climate.Parameter weirdness) {
-    this.addSurfaceBiome(parameters,
-        this.defaultParameter,
-        this.defaultParameter,
-        this.coastContinentalness,
-        Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[2]),
-        weirdness,
-        0.0F,
-        Biomes.STONY_SHORE
-    );
-    this.addSurfaceBiome(parameters,
-        Climate.Parameter.span(this.temperatureParameters[1], this.temperatureParameters[2]),
-        this.defaultParameter,
-        Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness),
-        this.erosionParameters[6],
-        weirdness,
-        0.0F,
-        Biomes.SWAMP
-    );
-    this.addSurfaceBiome(parameters,
-        Climate.Parameter.span(this.temperatureParameters[3], this.temperatureParameters[4]),
-        this.defaultParameter,
-        Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness),
-        this.erosionParameters[6],
-        weirdness,
-        0.0F,
-        Biomes.MANGROVE_SWAMP
-    );
+    this.addSurfaceBiome(parameters, this.defaultParameter, this.defaultParameter, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[2]), weirdness, 0.0F, Biomes.STONY_SHORE);
+    this.addSurfaceBiome(parameters, Climate.Parameter.span(this.temperatureParameters[1], this.temperatureParameters[2]), this.defaultParameter, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, Biomes.SWAMP);
+    this.addSurfaceBiome(parameters, Climate.Parameter.span(this.temperatureParameters[3], this.temperatureParameters[4]), this.defaultParameter, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, Biomes.MANGROVE_SWAMP);
 
     for (int i = 0; i < this.temperatureParameters.length; ++i) {
       Climate.Parameter parameterRange = this.temperatureParameters[i];
@@ -433,82 +186,24 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
         ResourceKey<Biome> registryKey7 = this.maybePickWindsweptSavannaBiome(i, j, weirdness, registryKey);
         ResourceKey<Biome> registryKey8 = this.pickShatteredCoastBiome(i, j, weirdness);
         ResourceKey<Biome> registryKey9 = this.pickSlopeBiome(i, j, weirdness);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[0],
-            weirdness,
-            0.0F,
-            registryKey9
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.nearInlandContinentalness, this.midInlandContinentalness),
-            this.erosionParameters[1],
-            weirdness,
-            0.0F,
-            registryKey3
-        );
-        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.farInlandContinentalness, this.erosionParameters[1], weirdness, 0.0F,
-            i == 0 ? registryKey9 : registryKey5);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[0], weirdness, 0.0F, registryKey9);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.nearInlandContinentalness, this.midInlandContinentalness), this.erosionParameters[1], weirdness, 0.0F, registryKey3);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.farInlandContinentalness, this.erosionParameters[1], weirdness, 0.0F, i == 0 ? registryKey9 : registryKey5);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.nearInlandContinentalness, this.erosionParameters[2], weirdness, 0.0F, registryKey);
-        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.midInlandContinentalness, this.erosionParameters[2], weirdness, 0.0F,
-            NSConfig.hasDrylands ? registryKey : registryKey2);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.midInlandContinentalness, this.erosionParameters[2], weirdness, 0.0F, NSConfig.hasDrylands ? registryKey : registryKey2);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.farInlandContinentalness, this.erosionParameters[2], weirdness, 0.0F, registryKey5);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness),
-            this.erosionParameters[3],
-            weirdness,
-            0.0F,
-            registryKey
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[3],
-            weirdness,
-            0.0F,
-            NSConfig.hasDrylands ? registryKey : registryKey2
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.nearInlandContinentalness), this.erosionParameters[3], weirdness, 0.0F, registryKey);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[3], weirdness, 0.0F, NSConfig.hasDrylands ? registryKey : registryKey2);
         if (weirdness.max() < 0L) {
           this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, this.erosionParameters[4], weirdness, 0.0F, registryKey6);
-          this.addSurfaceBiome(parameters,
-              parameterRange,
-              parameterRange2,
-              Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness),
-              this.erosionParameters[4],
-              weirdness,
-              0.0F,
-              registryKey
-          );
+          this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[4], weirdness, 0.0F, registryKey);
         } else {
-          this.addSurfaceBiome(parameters,
-              parameterRange,
-              parameterRange2,
-              Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness),
-              this.erosionParameters[4],
-              weirdness,
-              0.0F,
-              registryKey
-          );
+          this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), this.erosionParameters[4], weirdness, 0.0F, registryKey);
         }
 
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, this.erosionParameters[5], weirdness, 0.0F, registryKey8);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.nearInlandContinentalness, this.erosionParameters[5], weirdness, 0.0F, registryKey7);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[5],
-            weirdness,
-            0.0F,
-            registryKey4
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[5], weirdness, 0.0F, registryKey4);
         if (weirdness.max() < 0L) {
           this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, registryKey6);
         } else {
@@ -516,15 +211,7 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
         }
 
         if (i == 0) {
-          this.addSurfaceBiome(parameters,
-              parameterRange,
-              parameterRange2,
-              Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness),
-              this.erosionParameters[6],
-              weirdness,
-              0.0F,
-              registryKey
-          );
+          this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, registryKey);
         }
       }
     }
@@ -532,33 +219,9 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
   }
 
   private void addLowSlice(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> parameters, Climate.Parameter weirdness) {
-    this.addSurfaceBiome(parameters,
-        this.defaultParameter,
-        this.defaultParameter,
-        this.coastContinentalness,
-        Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[2]),
-        weirdness,
-        0.0F,
-        Biomes.STONY_SHORE
-    );
-    this.addSurfaceBiome(parameters,
-        Climate.Parameter.span(this.temperatureParameters[1], this.temperatureParameters[2]),
-        this.defaultParameter,
-        Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness),
-        this.erosionParameters[6],
-        weirdness,
-        0.0F,
-        Biomes.SWAMP
-    );
-    this.addSurfaceBiome(parameters,
-        Climate.Parameter.span(this.temperatureParameters[3], this.temperatureParameters[4]),
-        this.defaultParameter,
-        Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness),
-        this.erosionParameters[6],
-        weirdness,
-        0.0F,
-        Biomes.MANGROVE_SWAMP
-    );
+    this.addSurfaceBiome(parameters, this.defaultParameter, this.defaultParameter, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[2]), weirdness, 0.0F, Biomes.STONY_SHORE);
+    this.addSurfaceBiome(parameters, Climate.Parameter.span(this.temperatureParameters[1], this.temperatureParameters[2]), this.defaultParameter, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, Biomes.SWAMP);
+    this.addSurfaceBiome(parameters, Climate.Parameter.span(this.temperatureParameters[3], this.temperatureParameters[4]), this.defaultParameter, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, Biomes.MANGROVE_SWAMP);
 
     for (int i = 0; i < this.temperatureParameters.length; ++i) {
       Climate.Parameter parameterRange = this.temperatureParameters[i];
@@ -571,82 +234,18 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
         ResourceKey<Biome> registryKey4 = this.pickBeachBiome(i, j);
         ResourceKey<Biome> registryKey5 = this.maybePickWindsweptSavannaBiome(i, j, weirdness, registryKey);
         ResourceKey<Biome> registryKey6 = this.pickShatteredCoastBiome(i, j, weirdness);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            this.nearInlandContinentalness,
-            Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]),
-            weirdness,
-            0.0F,
-            NSConfig.hasDrylands ? registryKey : registryKey2
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]),
-            weirdness,
-            0.0F,
-            registryKey3
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            this.nearInlandContinentalness,
-            Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[3]),
-            weirdness,
-            0.0F,
-            registryKey
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[3]),
-            weirdness,
-            0.0F,
-            NSConfig.hasDrylands ? registryKey : registryKey2
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            this.coastContinentalness,
-            Climate.Parameter.span(this.erosionParameters[3], this.erosionParameters[4]),
-            weirdness,
-            0.0F,
-            registryKey4
-        );
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[4],
-            weirdness,
-            0.0F,
-            registryKey
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, NSConfig.hasDrylands ? registryKey : registryKey2);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, registryKey3);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[3]), weirdness, 0.0F, registryKey);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[3]), weirdness, 0.0F, NSConfig.hasDrylands ? registryKey : registryKey2);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[3], this.erosionParameters[4]), weirdness, 0.0F, registryKey4);
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[4], weirdness, 0.0F, registryKey);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, this.erosionParameters[5], weirdness, 0.0F, registryKey6);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.nearInlandContinentalness, this.erosionParameters[5], weirdness, 0.0F, registryKey5);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            this.erosionParameters[5],
-            weirdness,
-            0.0F,
-            registryKey
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[5], weirdness, 0.0F, registryKey);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, registryKey4);
         if (i == 0) {
-          this.addSurfaceBiome(parameters,
-              parameterRange,
-              parameterRange2,
-              Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness),
-              this.erosionParameters[6],
-              weirdness,
-              0.0F,
-              registryKey
-          );
+          this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, registryKey);
         }
       }
     }
@@ -654,91 +253,17 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
   }
 
   private void addValleys(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> parameters, Climate.Parameter weirdness) {
-    this.addSurfaceBiome(parameters,
-        this.frozenTemperature,
-        this.defaultParameter,
-        this.coastContinentalness,
-        Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]),
-        weirdness,
-        0.0F,
-        weirdness.max() < 0L ? Biomes.STONY_SHORE : Biomes.FROZEN_RIVER
-    );
-    this.addSurfaceBiome(parameters,
-        this.nonFrozenTemperatureParameters,
-        this.defaultParameter,
-        this.coastContinentalness,
-        Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]),
-        weirdness,
-        0.0F,
-        weirdness.max() < 0L ? Biomes.STONY_SHORE : Biomes.RIVER
-    );
-    this.addSurfaceBiome(parameters,
-        this.frozenTemperature,
-        this.defaultParameter,
-        this.nearInlandContinentalness,
-        Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]),
-        weirdness,
-        0.0F,
-        Biomes.FROZEN_RIVER
-    );
-    this.addSurfaceBiome(parameters,
-        this.nonFrozenTemperatureParameters,
-        this.defaultParameter,
-        this.nearInlandContinentalness,
-        Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]),
-        weirdness,
-        0.0F,
-        Biomes.RIVER
-    );
-    this.addSurfaceBiome(parameters,
-        this.frozenTemperature,
-        this.defaultParameter,
-        Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness),
-        Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[5]),
-        weirdness,
-        0.0F,
-        Biomes.FROZEN_RIVER
-    );
-    this.addSurfaceBiome(parameters,
-        this.nonFrozenTemperatureParameters,
-        this.defaultParameter,
-        Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness),
-        Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[5]),
-        weirdness,
-        0.0F,
-        Biomes.RIVER
-    );
-    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F,
-        Biomes.FROZEN_RIVER);
-    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F,
-        Biomes.RIVER);
-    this.addSurfaceBiome(parameters,
-        Climate.Parameter.span(this.temperatureParameters[1], this.temperatureParameters[2]),
-        this.defaultParameter,
-        Climate.Parameter.span(this.riverContinentalness, this.farInlandContinentalness),
-        this.erosionParameters[6],
-        weirdness,
-        0.0F,
-        Biomes.SWAMP
-    );
-    this.addSurfaceBiome(parameters,
-        Climate.Parameter.span(this.temperatureParameters[3], this.temperatureParameters[4]),
-        this.defaultParameter,
-        Climate.Parameter.span(this.riverContinentalness, this.farInlandContinentalness),
-        this.erosionParameters[6],
-        weirdness,
-        0.0F,
-        Biomes.MANGROVE_SWAMP
-    );
-    this.addSurfaceBiome(parameters,
-        this.frozenTemperature,
-        this.defaultParameter,
-        Climate.Parameter.span(this.riverContinentalness, this.farInlandContinentalness),
-        this.erosionParameters[6],
-        weirdness,
-        0.0F,
-        Biomes.FROZEN_RIVER
-    );
+    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, weirdness.max() < 0L ? Biomes.STONY_SHORE : Biomes.FROZEN_RIVER);
+    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, weirdness.max() < 0L ? Biomes.STONY_SHORE : Biomes.RIVER);
+    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, Biomes.FROZEN_RIVER);
+    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, Biomes.RIVER);
+    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[5]), weirdness, 0.0F, Biomes.FROZEN_RIVER);
+    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[5]), weirdness, 0.0F, Biomes.RIVER);
+    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, Biomes.FROZEN_RIVER);
+    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, Biomes.RIVER);
+    this.addSurfaceBiome(parameters, Climate.Parameter.span(this.temperatureParameters[1], this.temperatureParameters[2]), this.defaultParameter, Climate.Parameter.span(this.riverContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, Biomes.SWAMP);
+    this.addSurfaceBiome(parameters, Climate.Parameter.span(this.temperatureParameters[3], this.temperatureParameters[4]), this.defaultParameter, Climate.Parameter.span(this.riverContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, Biomes.MANGROVE_SWAMP);
+    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, Climate.Parameter.span(this.riverContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, Biomes.FROZEN_RIVER);
 
     for (int i = 0; i < this.temperatureParameters.length; ++i) {
       Climate.Parameter parameterRange = this.temperatureParameters[i];
@@ -746,15 +271,7 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
       for (int j = 0; j < this.humidityParameters.length; ++j) {
         Climate.Parameter parameterRange2 = this.humidityParameters[j];
         ResourceKey<Biome> registryKey = NSConfig.hasDrylands ? this.pickMiddleBiome(i, j, weirdness) : this.pickMiddleBiomeOrBadlandsIfHot(i, j, weirdness);
-        this.addSurfaceBiome(parameters,
-            parameterRange,
-            parameterRange2,
-            Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness),
-            Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]),
-            weirdness,
-            0.0F,
-            registryKey
-        );
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.midInlandContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, registryKey);
       }
     }
 
@@ -840,12 +357,8 @@ public class TerraFlavaParameters extends OverworldBiomeBuilder {
     return registryKey == null ? this.pickMiddleBiome(temperature, humidity, weirdness) : registryKey;
   }
 
-  private void addSurfaceBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> parameters, Climate.Parameter temperature,
-      Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter erosion, Climate.Parameter weirdness,
-      float offset, ResourceKey<Biome> biome) {
-    parameters.accept(
-        Pair.of(Climate.parameters(temperature, humidity, continentalness, erosion, Climate.Parameter.point(0.0F), weirdness, offset), biome));
-    parameters.accept(
-        Pair.of(Climate.parameters(temperature, humidity, continentalness, erosion, Climate.Parameter.point(1.0F), weirdness, offset), biome));
+  private void addSurfaceBiome(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> parameters, Climate.Parameter temperature, Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter erosion, Climate.Parameter weirdness, float offset, ResourceKey<Biome> biome) {
+    parameters.accept(Pair.of(Climate.parameters(temperature, humidity, continentalness, erosion, Climate.Parameter.point(0.0F), weirdness, offset), biome));
+    parameters.accept(Pair.of(Climate.parameters(temperature, humidity, continentalness, erosion, Climate.Parameter.point(1.0F), weirdness, offset), biome));
   }
 }

@@ -14,6 +14,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -29,8 +30,7 @@ public class MahoganyTrunkPlacer extends TrunkPlacer {
     return NSWorldGen.MAHOGANY_TRUNK_PLACER.get();
   }
 
-  public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos,
-      TreeConfiguration config) {
+  public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos, TreeConfiguration config) {
     BlockPos blockPos = startPos.below();
     setDirtAt(world, replacer, random, blockPos, config);
     setDirtAt(world, replacer, random, blockPos.east(), config);
@@ -52,11 +52,9 @@ public class MahoganyTrunkPlacer extends TrunkPlacer {
             this.generateExtraBranch(world, replacer, random, config, nodes, startPos, i, direction.getClockWise(), random.nextIntBetweenInclusive(6, 9), 1);
           }
           if (random.nextFloat() < .75) {
-            this.generateExtraBranch(world, replacer, random, config, nodes, startPos.relative(direction.getClockWise(), 1), i, direction.getClockWise().getClockWise(),
-                random.nextIntBetweenInclusive(6, 9), 1);
+            this.generateExtraBranch(world, replacer, random, config, nodes, startPos.relative(direction.getClockWise(), 1), i, direction.getClockWise().getClockWise(), random.nextIntBetweenInclusive(6, 9), 1);
           }
-          this.generateExtraBranch(world, replacer, random, config, nodes, startPos, i, direction.getClockWise().getClockWise().getClockWise(),
-              random.nextIntBetweenInclusive(6, 9), 1);
+          this.generateExtraBranch(world, replacer, random, config, nodes, startPos, i, direction.getClockWise().getClockWise().getClockWise(), random.nextIntBetweenInclusive(6, 9), 1);
         }
       }
     }
@@ -68,8 +66,12 @@ public class MahoganyTrunkPlacer extends TrunkPlacer {
     return nodes;
   }
 
-  private void generateExtraBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliagePlacer.FoliageAttachment> nodes,
-      BlockPos pos, int yOffset, Direction direction, int length, int foliageRadius) {
+  private void setLog(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, BlockPos.MutableBlockPos tmpPos, TreeConfiguration config, BlockPos startPos, int dx, int dy, int dz) {
+    tmpPos.setWithOffset(startPos, dx, dy, dz);
+    this.placeLogIfFree(world, replacer, random, tmpPos, config);
+  }
+
+  private void generateExtraBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliagePlacer.FoliageAttachment> nodes, BlockPos pos, int yOffset, Direction direction, int length, int foliageRadius) {
     int j = pos.getX();
     int k = pos.getZ();
     BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
@@ -115,8 +117,7 @@ public class MahoganyTrunkPlacer extends TrunkPlacer {
 
   }
 
-  private void generateSecondaryBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliagePlacer.FoliageAttachment> nodes,
-      BlockPos pos, int yOffset, Direction direction) {
+  private void generateSecondaryBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliagePlacer.FoliageAttachment> nodes, BlockPos pos, int yOffset, Direction direction) {
     int j = pos.getX();
     int k = pos.getZ();
     BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
@@ -132,11 +133,5 @@ public class MahoganyTrunkPlacer extends TrunkPlacer {
     }
 
 
-  }
-
-  private void setLog(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, BlockPos.MutableBlockPos tmpPos, TreeConfiguration config, BlockPos startPos, int dx,
-      int dy, int dz) {
-    tmpPos.setWithOffset(startPos, dx, dy, dz);
-    this.placeLogIfFree(world, replacer, random, tmpPos, config);
   }
 }

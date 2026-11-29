@@ -36,10 +36,8 @@ public class HugeBrownMushroomFeature extends HugeMushroomFeature {
             boolean bl9 = bl3 || bl5 && k == 1 - i;
             boolean bl10 = bl4 || bl5 && k == i - 1;
             BlockState blockState = config.capProvider.getState(random, start);
-            if (blockState.hasProperty(HugeMushroomBlock.WEST) && blockState.hasProperty(HugeMushroomBlock.EAST) && blockState.hasProperty(HugeMushroomBlock.NORTH) && blockState.hasProperty(
-                HugeMushroomBlock.SOUTH)) {
-              blockState = blockState.setValue(HugeMushroomBlock.WEST, bl7).setValue(HugeMushroomBlock.EAST, bl8).setValue(HugeMushroomBlock.NORTH,
-                  bl9).setValue(HugeMushroomBlock.SOUTH, bl10);
+            if (blockState.hasProperty(HugeMushroomBlock.WEST) && blockState.hasProperty(HugeMushroomBlock.EAST) && blockState.hasProperty(HugeMushroomBlock.NORTH) && blockState.hasProperty(HugeMushroomBlock.SOUTH)) {
+              blockState = blockState.setValue(HugeMushroomBlock.WEST, bl7).setValue(HugeMushroomBlock.EAST, bl8).setValue(HugeMushroomBlock.NORTH, bl9).setValue(HugeMushroomBlock.SOUTH, bl10);
             }
 
             this.setBlock(world, mutable, blockState);

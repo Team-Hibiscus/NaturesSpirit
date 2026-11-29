@@ -22,6 +22,11 @@ public class CoconutHalfItem extends Item {
   }
 
   @Override
+  public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
+    return ItemUtils.startUsingInstantly(world, user, hand);
+  }
+
+  @Override
   public ItemStack finishUsingItem(ItemStack stack, Level world, LivingEntity user) {
     super.finishUsingItem(stack, world, user);
     if (user instanceof ServerPlayer serverPlayerEntity) {
@@ -45,10 +50,5 @@ public class CoconutHalfItem extends Item {
 
       return stack;
     }
-  }
-
-  @Override
-  public InteractionResultHolder<ItemStack> use(Level world, Player user, InteractionHand hand) {
-    return ItemUtils.startUsingInstantly(world, user, hand);
   }
 }

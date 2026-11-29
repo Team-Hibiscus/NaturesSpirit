@@ -32,66 +32,7 @@ public class ReplaceableRavineCarver extends WorldCarver<ReplaceableRavineCarver
     super(codec);
   }
 
-  public boolean isStartChunk(ReplaceableRavineCarverConfig replaceableRavineCarverConfig, RandomSource random) {
-    return random.nextFloat() <= replaceableRavineCarverConfig.probability;
-  }
-
-  public boolean carve(CarvingContext carverContext, ReplaceableRavineCarverConfig replaceableRavineCarverConfig, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> function,
-      RandomSource random, Aquifer aquiferSampler, ChunkPos chunkPos, CarvingMask carvingMask) {
-    int i = (this.getRange() * 2 - 1) * 16;
-    double d = chunkPos.getBlockX(random.nextInt(16));
-    int j = replaceableRavineCarverConfig.y.sample(random, carverContext);
-    double e = chunkPos.getBlockZ(random.nextInt(16));
-    float f = random.nextFloat() * 6.2831855F;
-    float g = replaceableRavineCarverConfig.verticalRotation.sample(random);
-    double h = replaceableRavineCarverConfig.yScale.sample(random);
-    float k = replaceableRavineCarverConfig.shape.thickness.sample(random);
-    int l = (int) ((float) i * replaceableRavineCarverConfig.shape.distanceFactor.sample(random));
-    boolean m = false;
-    this.carveEllipsoid(carverContext, replaceableRavineCarverConfig, chunk, function, random.nextLong(), aquiferSampler, d, j, e, k, f, g, 0, l, h, carvingMask);
-    return true;
-  }
-
-  private void carveEllipsoid(CarvingContext context, ReplaceableRavineCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, long seed,
-      Aquifer aquiferSampler, double x, double y, double z, float width, float yaw, float pitch, int branchStartIndex, int branchCount, double yawPitchRatio,
-      CarvingMask mask) {
-    RandomSource random = RandomSource.create(seed);
-    float[] fs = this.createHorizontalStretchFactors(context, config, random);
-    float f = 0.0F;
-    float g = 0.0F;
-
-    for (int i = branchStartIndex; i < branchCount; ++i) {
-      double d = 1.5 + (double) (Mth.sin((float) i * 3.1415927F / (float) branchCount) * width);
-      double e = d * yawPitchRatio;
-      d *= config.shape.horizontalRadiusFactor.sample(random);
-      e = this.getVerticalScale(config, random, e, (float) branchCount, (float) i);
-      float h = Mth.cos(pitch);
-      float j = Mth.sin(pitch);
-      x += Mth.cos(yaw) * h;
-      y += j;
-      z += Mth.sin(yaw) * h;
-      pitch *= 0.7F;
-      pitch += g * 0.05F;
-      yaw += f * 0.05F;
-      g *= 0.8F;
-      f *= 0.5F;
-      g += (random.nextFloat() - random.nextFloat()) * random.nextFloat() * 2.0F;
-      f += (random.nextFloat() - random.nextFloat()) * random.nextFloat() * 4.0F;
-      if (random.nextInt(4) != 0) {
-        if (!canReach(chunk.getPos(), x, z, i, branchCount, width)) {
-          return;
-        }
-
-        this.carveEllipsoid(context, config, chunk, posToBiome, aquiferSampler, x, y, z, d, e, mask, (contextx, scaledRelativeX, scaledRelativeY, scaledRelativeZ, yx) -> {
-          return this.isPositionExcluded(contextx, fs, scaledRelativeX, scaledRelativeY, scaledRelativeZ, yx);
-        });
-      }
-    }
-
-  }
-
-  protected boolean carveBlock(CarvingContext context, ReplaceableRavineCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, CarvingMask mask,
-      BlockPos.MutableBlockPos pos, BlockPos.MutableBlockPos tmp, Aquifer aquiferSampler, MutableBoolean replacedGrassy) {
+  protected boolean carveBlock(CarvingContext context, ReplaceableRavineCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, CarvingMask mask, BlockPos.MutableBlockPos pos, BlockPos.MutableBlockPos tmp, Aquifer aquiferSampler, MutableBoolean replacedGrassy) {
     BlockState blockState = chunk.getBlockState(pos);
     if (blockState.is(Blocks.GRASS_BLOCK) || blockState.is(Blocks.MYCELIUM) || blockState.is(NSBlocks.RED_MOSS_BLOCK.get())) {
       replacedGrassy.setTrue();
@@ -126,34 +67,60 @@ public class ReplaceableRavineCarver extends WorldCarver<ReplaceableRavineCarver
     }
   }
 
-  @Nullable
-  private BlockState getState(CarvingContext context, ReplaceableRavineCarverConfig config, BlockPos pos, Aquifer sampler, ChunkAccess chunk) {
-    if (pos.getY() <= config.lavaLevel.resolveY(context)) {
-      return LAVA.createLegacyBlock();
-    } else {
-      BlockState blockState = sampler.computeSubstance(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()), 0.0);
-      if (blockState == null) {
-        return isDebugEnabled(config) ? config.debugSettings.getBarrierState() : Blocks.ICE.defaultBlockState();
-      } else {
-        return isDebugEnabled(config) ? getDebugState(config, blockState) : (
-            chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, pos.getX(), pos.getZ()) == pos.getY() ? Blocks.ICE.defaultBlockState() : blockState);
+  public boolean carve(CarvingContext carverContext, ReplaceableRavineCarverConfig replaceableRavineCarverConfig, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> function, RandomSource random, Aquifer aquiferSampler, ChunkPos chunkPos, CarvingMask carvingMask) {
+    int i = (this.getRange() * 2 - 1) * 16;
+    double d = chunkPos.getBlockX(random.nextInt(16));
+    int j = replaceableRavineCarverConfig.y.sample(random, carverContext);
+    double e = chunkPos.getBlockZ(random.nextInt(16));
+    float f = random.nextFloat() * 6.2831855F;
+    float g = replaceableRavineCarverConfig.verticalRotation.sample(random);
+    double h = replaceableRavineCarverConfig.yScale.sample(random);
+    float k = replaceableRavineCarverConfig.shape.thickness.sample(random);
+    int l = (int) ((float) i * replaceableRavineCarverConfig.shape.distanceFactor.sample(random));
+    boolean m = false;
+    this.carveEllipsoid(carverContext, replaceableRavineCarverConfig, chunk, function, random.nextLong(), aquiferSampler, d, j, e, k, f, g, 0, l, h, carvingMask);
+    return true;
+  }
+
+  public boolean isStartChunk(ReplaceableRavineCarverConfig replaceableRavineCarverConfig, RandomSource random) {
+    return random.nextFloat() <= replaceableRavineCarverConfig.probability;
+  }
+
+  private void carveEllipsoid(CarvingContext context, ReplaceableRavineCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, long seed, Aquifer aquiferSampler, double x, double y, double z, float width, float yaw, float pitch, int branchStartIndex, int branchCount, double yawPitchRatio, CarvingMask mask) {
+    RandomSource random = RandomSource.create(seed);
+    float[] fs = this.createHorizontalStretchFactors(context, config, random);
+    float f = 0.0F;
+    float g = 0.0F;
+
+    for (int i = branchStartIndex; i < branchCount; ++i) {
+      double d = 1.5 + (double) (Mth.sin((float) i * 3.1415927F / (float) branchCount) * width);
+      double e = d * yawPitchRatio;
+      d *= config.shape.horizontalRadiusFactor.sample(random);
+      e = this.getVerticalScale(config, random, e, (float) branchCount, (float) i);
+      float h = Mth.cos(pitch);
+      float j = Mth.sin(pitch);
+      x += Mth.cos(yaw) * h;
+      y += j;
+      z += Mth.sin(yaw) * h;
+      pitch *= 0.7F;
+      pitch += g * 0.05F;
+      yaw += f * 0.05F;
+      g *= 0.8F;
+      f *= 0.5F;
+      g += (random.nextFloat() - random.nextFloat()) * random.nextFloat() * 2.0F;
+      f += (random.nextFloat() - random.nextFloat()) * random.nextFloat() * 4.0F;
+      if (random.nextInt(4) != 0) {
+        if (!canReach(chunk.getPos(), x, z, i, branchCount, width)) {
+          return;
+        }
+
+        this.carveEllipsoid(context, config, chunk, posToBiome, aquiferSampler, x, y, z, d, e, mask, (contextx, scaledRelativeX, scaledRelativeY, scaledRelativeZ, yx) -> {
+              return this.isPositionExcluded(contextx, fs, scaledRelativeX, scaledRelativeY, scaledRelativeZ, yx);
+            }
+        );
       }
     }
-  }
 
-  private static BlockState getDebugState(CarverConfiguration config, BlockState state) {
-    if (state.is(Blocks.AIR)) {
-      return config.debugSettings.getAirState();
-    } else if (state.is(Blocks.WATER)) {
-      BlockState blockState = config.debugSettings.getWaterState();
-      return blockState.hasProperty(BlockStateProperties.WATERLOGGED) ? blockState.setValue(BlockStateProperties.WATERLOGGED, true) : blockState;
-    } else {
-      return state.is(Blocks.LAVA) ? config.debugSettings.getLavaState() : state;
-    }
-  }
-
-  private static boolean isDebugEnabled(CarverConfiguration config) {
-    return config.debugSettings.isDebugMode();
   }
 
   private float[] createHorizontalStretchFactors(CarvingContext context, ReplaceableRavineCarverConfig config, RandomSource random) {
@@ -181,5 +148,34 @@ public class ReplaceableRavineCarver extends WorldCarver<ReplaceableRavineCarver
   private boolean isPositionExcluded(CarvingContext context, float[] horizontalStretchFactors, double scaledRelativeX, double scaledRelativeY, double scaledRelativeZ, int y) {
     int i = y - context.getMinGenY();
     return (scaledRelativeX * scaledRelativeX + scaledRelativeZ * scaledRelativeZ) * (double) horizontalStretchFactors[i - 1] + scaledRelativeY * scaledRelativeY / 6.0 >= 1.0;
+  }
+
+  private static boolean isDebugEnabled(CarverConfiguration config) {
+    return config.debugSettings.isDebugMode();
+  }
+
+  @Nullable
+  private BlockState getState(CarvingContext context, ReplaceableRavineCarverConfig config, BlockPos pos, Aquifer sampler, ChunkAccess chunk) {
+    if (pos.getY() <= config.lavaLevel.resolveY(context)) {
+      return LAVA.createLegacyBlock();
+    } else {
+      BlockState blockState = sampler.computeSubstance(new DensityFunction.SinglePointContext(pos.getX(), pos.getY(), pos.getZ()), 0.0);
+      if (blockState == null) {
+        return isDebugEnabled(config) ? config.debugSettings.getBarrierState() : Blocks.ICE.defaultBlockState();
+      } else {
+        return isDebugEnabled(config) ? getDebugState(config, blockState) : (chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, pos.getX(), pos.getZ()) == pos.getY() ? Blocks.ICE.defaultBlockState() : blockState);
+      }
+    }
+  }
+
+  private static BlockState getDebugState(CarverConfiguration config, BlockState state) {
+    if (state.is(Blocks.AIR)) {
+      return config.debugSettings.getAirState();
+    } else if (state.is(Blocks.WATER)) {
+      BlockState blockState = config.debugSettings.getWaterState();
+      return blockState.hasProperty(BlockStateProperties.WATERLOGGED) ? blockState.setValue(BlockStateProperties.WATERLOGGED, true) : blockState;
+    } else {
+      return state.is(Blocks.LAVA) ? config.debugSettings.getLavaState() : state;
+    }
   }
 }

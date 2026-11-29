@@ -11,12 +11,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.AbstractCauldronBlock;
@@ -49,11 +46,6 @@ public class MilkCauldronBlock extends AbstractCauldronBlock {
   }
 
   @Override
-  public boolean isRandomlyTicking(@NotNull BlockState state) {
-    return state.getValue(AGE_INTO_CHEESE);
-  }
-
-  @Override
   public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
     if (stack.is(NSTags.Items.CHEESE_MAKER) && !state.getValue(AGE_INTO_CHEESE)) {
       world.setBlock(pos, state.setValue(AGE_INTO_CHEESE, true), Block.UPDATE_CLIENTS);
@@ -66,15 +58,7 @@ public class MilkCauldronBlock extends AbstractCauldronBlock {
         double g = random.nextGaussian() * 0.02D;
         double h = random.nextGaussian() * 0.02D;
         double j = random.nextGaussian() * 0.02D;
-        world.addParticle(
-                NSParticleTypes.MILK_PARTICLE.get(),
-                (double) pos.getX() + 0.13124999403953552D + 0.737500011920929D * random.nextDouble(),
-                (double) pos.getY() + d + 1D + random.nextDouble() * (1D - d),
-                (double) pos.getZ() + 0.13124999403953552D + 0.737500011920929D * random.nextDouble(),
-                g,
-                h,
-                j
-        );
+        world.addParticle(NSParticleTypes.MILK_PARTICLE.get(), (double) pos.getX() + 0.13124999403953552D + 0.737500011920929D * random.nextDouble(), (double) pos.getY() + d + 1D + random.nextDouble() * (1D - d), (double) pos.getZ() + 0.13124999403953552D + 0.737500011920929D * random.nextDouble(), g, h, j);
       }
       if (!player.isCreative() && !player.isSpectator()) {
         player.getItemInHand(player.getUsedItemHand()).shrink(1);
@@ -82,6 +66,26 @@ public class MilkCauldronBlock extends AbstractCauldronBlock {
       return ItemInteractionResult.SUCCESS;
     }
     return super.useItemOn(stack, state, world, pos, player, hand, hit);
+  }
+
+  @Override
+  public boolean isFull(BlockState state) {
+    return true;
+  }
+
+  @Override
+  public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state) {
+    return new ItemStack(Blocks.CAULDRON);
+  }
+
+  @Override
+  protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder) {
+    builder.add(AGE_INTO_CHEESE);
+  }
+
+  @Override
+  public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos) {
+    return 3;
   }
 
   @Override
@@ -93,22 +97,7 @@ public class MilkCauldronBlock extends AbstractCauldronBlock {
   }
 
   @Override
-  public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state) {
-    return new ItemStack(Blocks.CAULDRON);
-  }
-
-  @Override
-  public boolean isFull(BlockState state) {
-    return true;
-  }
-
-  @Override
-  public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos) {
-    return 3;
-  }
-
-  @Override
-  protected void createBlockStateDefinition(StateDefinition.@NotNull Builder<Block, BlockState> builder) {
-    builder.add(AGE_INTO_CHEESE);
+  public boolean isRandomlyTicking(@NotNull BlockState state) {
+    return state.getValue(AGE_INTO_CHEESE);
   }
 }

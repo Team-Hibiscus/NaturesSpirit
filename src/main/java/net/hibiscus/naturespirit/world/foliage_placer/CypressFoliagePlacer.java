@@ -30,8 +30,7 @@ public class CypressFoliagePlacer extends FoliagePlacer {
     return NSWorldGen.CYPRESS_FOLIAGE_PLACER_TYPE.get();
   }
 
-  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius,
-      int offset) {
+  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
     BlockPos blockPos = treeNode.pos();
     BlockPos.MutableBlockPos mutable = blockPos.mutable();
     boolean nextBoolean = random.nextBoolean();
@@ -86,23 +85,7 @@ public class CypressFoliagePlacer extends FoliagePlacer {
 
   }
 
-  protected void placeLeavesRow(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
-    int i = giantTrunk ? 1 : 0;
-    BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
-
-    for (int j = -radius; j <= radius + i; ++j) {
-      for (int k = -radius; k <= radius + i; ++k) {
-        if (!this.shouldSkipLocationSigned(random, j, y, k, radius, giantTrunk)) {
-          mutable.setWithOffset(centerPos, j, y, k);
-          tryPlaceLeaf(world, placer, random, config, mutable);
-        }
-      }
-    }
-
-  }
-
-  protected void generateDiagonalSqaure(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y,
-      boolean giantTrunk) {
+  protected void generateDiagonalSqaure(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
     int i = giantTrunk ? 1 : 0;
     BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
 
@@ -131,6 +114,10 @@ public class CypressFoliagePlacer extends FoliagePlacer {
     return this.isInvalidForLeaves2(random, i, y, j, radius, giantTrunk);
   }
 
+  protected boolean isInvalidForLeaves2(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
+    int trunkHeight = this.trunkHeight.sample(random);
+    return (dx > 1 || dz > 1) && dx != 0 && dz != 0 && trunkHeight - y != trunkHeight;
+  }
 
   public int foliageHeight(RandomSource random, int trunkHeight, TreeConfiguration config) {
     return Math.max(8, trunkHeight - this.trunkHeight.sample(random));
@@ -140,8 +127,18 @@ public class CypressFoliagePlacer extends FoliagePlacer {
     return dx == radius && dz == radius && radius > 0;
   }
 
-  protected boolean isInvalidForLeaves2(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
-    int trunkHeight = this.trunkHeight.sample(random);
-    return (dx > 1 || dz > 1) && dx != 0 && dz != 0 && trunkHeight - y != trunkHeight;
+  protected void placeLeavesRow(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
+    int i = giantTrunk ? 1 : 0;
+    BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
+
+    for (int j = -radius; j <= radius + i; ++j) {
+      for (int k = -radius; k <= radius + i; ++k) {
+        if (!this.shouldSkipLocationSigned(random, j, y, k, radius, giantTrunk)) {
+          mutable.setWithOffset(centerPos, j, y, k);
+          tryPlaceLeaf(world, placer, random, config, mutable);
+        }
+      }
+    }
+
   }
 }

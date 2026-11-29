@@ -30,8 +30,7 @@ public class CoconutFoliagePlacer extends FoliagePlacer {
     return NSWorldGen.COCONUT_FOLIAGE_PLACER_TYPE.get();
   }
 
-  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius,
-      int offset) {
+  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
     BlockPos blockPos = treeNode.pos();
     BlockPos.MutableBlockPos mutable = blockPos.mutable();
 
@@ -94,19 +93,6 @@ public class CoconutFoliagePlacer extends FoliagePlacer {
 
   }
 
-  protected void placeLeavesRow(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
-    int i = giantTrunk ? 1 : 0;
-    BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
-
-    for (int j = -radius; j <= radius + i; ++j) {
-      for (int k = -radius; k <= radius + i; ++k) {
-        mutable.setWithOffset(centerPos, j, y, k);
-        tryPlaceLeaf(world, placer, random, config, mutable);
-      }
-    }
-
-  }
-
   protected static boolean placeFoliageBlock2(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos pos) {
     if (!TreeFeature.validTreePos(world, pos)) {
       return false;
@@ -124,12 +110,24 @@ public class CoconutFoliagePlacer extends FoliagePlacer {
     }
   }
 
-
   public int foliageHeight(RandomSource random, int trunkHeight, TreeConfiguration config) {
     return 2;
   }
 
   protected boolean shouldSkipLocation(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
     return false;
+  }
+
+  protected void placeLeavesRow(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
+    int i = giantTrunk ? 1 : 0;
+    BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
+
+    for (int j = -radius; j <= radius + i; ++j) {
+      for (int k = -radius; k <= radius + i; ++k) {
+        mutable.setWithOffset(centerPos, j, y, k);
+        tryPlaceLeaf(world, placer, random, config, mutable);
+      }
+    }
+
   }
 }

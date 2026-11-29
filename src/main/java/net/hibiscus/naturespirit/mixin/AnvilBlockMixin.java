@@ -1,6 +1,5 @@
 package net.hibiscus.naturespirit.mixin;
 
-import net.hibiscus.naturespirit.NatureSpirit;
 import net.hibiscus.naturespirit.config.NSConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.item.FallingBlockEntity;
@@ -20,11 +19,7 @@ public class AnvilBlockMixin {
   private void onLanding(Level world, BlockPos pos, BlockState fallingBlockState, BlockState currentStateInPos, FallingBlockEntity fallingBlockEntity, CallbackInfo info) {
     if (NSConfig.deepslateGenerator) {
       if (world.getBlockState(pos.below()).is(Blocks.STONE) && world.getBlockState(pos.below(2)).is(Blocks.MAGMA_BLOCK)) {
-        world.setBlock(
-            pos.below(),
-            Blocks.DEEPSLATE.defaultBlockState(),
-            AnvilBlock.UPDATE_CLIENTS
-        );
+        world.setBlock(pos.below(), Blocks.DEEPSLATE.defaultBlockState(), AnvilBlock.UPDATE_CLIENTS);
       }
     }
   }

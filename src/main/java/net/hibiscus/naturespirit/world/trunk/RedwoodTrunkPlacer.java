@@ -12,6 +12,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -30,8 +31,7 @@ public class RedwoodTrunkPlacer extends TrunkPlacer {
     return NSWorldGen.REDWOOD_TRUNK_PLACER.get();
   }
 
-  public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos,
-      TreeConfiguration config) {
+  public List<FoliagePlacer.FoliageAttachment> placeTrunk(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos, TreeConfiguration config) {
     BlockPos blockPos = startPos.below();
     setDirtAt(world, replacer, random, blockPos.north().east(), config);
     setDirtAt(world, replacer, random, blockPos.north().west(), config);
@@ -61,8 +61,7 @@ public class RedwoodTrunkPlacer extends TrunkPlacer {
     return ImmutableList.of(new FoliagePlacer.FoliageAttachment(startPos.above(height), 0, false));
   }
 
-  private void setLog(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, BlockPos.MutableBlockPos tmpPos, TreeConfiguration config, BlockPos startPos, int dx,
-      int dy, int dz) {
+  private void setLog(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, BlockPos.MutableBlockPos tmpPos, TreeConfiguration config, BlockPos startPos, int dx, int dy, int dz) {
     tmpPos.setWithOffset(startPos, dx, dy, dz);
     this.placeLogIfFree(world, replacer, random, tmpPos, config);
   }

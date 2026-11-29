@@ -25,8 +25,7 @@ public class SugiFoliagePlacer extends FoliagePlacer {
     return NSWorldGen.SUGI_FOLIAGE_PLACER_TYPE.get();
   }
 
-  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight,
-      int radius, int offset) {
+  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
     boolean bl = treeNode.doubleTrunk();
     BlockPos blockPos = treeNode.pos().above(offset);
     this.placeLeavesRow(world, placer, random, config, blockPos, radius + treeNode.radiusOffset(), -1, false);

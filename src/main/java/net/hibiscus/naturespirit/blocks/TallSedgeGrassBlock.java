@@ -32,15 +32,6 @@ public class TallSedgeGrassBlock extends DoublePlantBlock implements SimpleWater
   }
 
   @Override
-  protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-    if (level.getFluidState(pos.above()).is(FluidTags.WATER)) {
-      return state.isFaceSturdy(level, pos, Direction.UP) && !state.is(Blocks.MAGMA_BLOCK);
-    } else {
-      return state.is(BlockTags.DIRT) || state.is(Blocks.FARMLAND) || state.is(Blocks.CLAY);
-    }
-  }
-
-  @Override
   public BlockState getStateForPlacement(BlockPlaceContext context) {
     FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
     return super.getStateForPlacement(context) != null ? this.defaultBlockState().setValue(WATERLOGGED, fluidState.is(FluidTags.WATER) && fluidState.getAmount() == 8) : null;
@@ -55,11 +46,19 @@ public class TallSedgeGrassBlock extends DoublePlantBlock implements SimpleWater
       BlockPos blockPos = pos.below();
       BlockPos blockPos2 = pos.above();
       if (state.getValue(WATERLOGGED)) {
-        return super.canSurvive(state, level, pos) && level.getBlockState(blockPos).isFaceSturdy(level, blockPos, Direction.UP) && !level.getFluidState(blockPos2)
-            .is(FluidTags.WATER);
+        return super.canSurvive(state, level, pos) && level.getBlockState(blockPos).isFaceSturdy(level, blockPos, Direction.UP) && !level.getFluidState(blockPos2).is(FluidTags.WATER);
       } else {
         return super.canSurvive(state, level, pos) && this.mayPlaceOn(level.getBlockState(blockPos), level, blockPos);
       }
+    }
+  }
+
+  @Override
+  protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+    if (level.getFluidState(pos.above()).is(FluidTags.WATER)) {
+      return state.isFaceSturdy(level, pos, Direction.UP) && !state.is(Blocks.MAGMA_BLOCK);
+    } else {
+      return state.is(BlockTags.DIRT) || state.is(Blocks.FARMLAND) || state.is(Blocks.CLAY);
     }
   }
 

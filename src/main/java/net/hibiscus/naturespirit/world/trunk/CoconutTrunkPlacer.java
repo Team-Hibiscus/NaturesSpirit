@@ -26,6 +26,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -33,12 +34,13 @@ public class CoconutTrunkPlacer extends TrunkPlacer {
 
   public static final MapCodec<CoconutTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
     return trunkPlacerParts(instance).and(instance.group(IntProvider.POSITIVE_CODEC.fieldOf("trunk_steps").forGetter((trunkPlacer) -> {
-      return trunkPlacer.trunkSteps;
-    }), Codec.floatRange(0.0F, 1.0F).fieldOf("fork_probability").forGetter((trunkPlacer) -> {
-      return trunkPlacer.forkProbability;
-    }), RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("can_grow_through").forGetter((trunkPlacer) -> {
-      return trunkPlacer.canGrowThrough;
-    }))).apply(instance, CoconutTrunkPlacer::new);
+          return trunkPlacer.trunkSteps;
+        }), Codec.floatRange(0.0F, 1.0F).fieldOf("fork_probability").forGetter((trunkPlacer) -> {
+          return trunkPlacer.forkProbability;
+        }), RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("can_grow_through").forGetter((trunkPlacer) -> {
+          return trunkPlacer.canGrowThrough;
+        })
+    )).apply(instance, CoconutTrunkPlacer::new);
   });
   private final IntProvider trunkSteps;
   private final float forkProbability;
@@ -109,7 +111,8 @@ public class CoconutTrunkPlacer extends TrunkPlacer {
 
   protected boolean validTreePos(LevelSimulatedReader world, BlockPos pos) {
     return super.validTreePos(world, pos) || world.isStateAtPosition(pos, (state) -> {
-      return state.is(this.canGrowThrough);
-    });
+          return state.is(this.canGrowThrough);
+        }
+    );
   }
 }

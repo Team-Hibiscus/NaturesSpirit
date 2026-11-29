@@ -24,8 +24,7 @@ public class LargePumpkinFeature extends Feature<BlockPileConfiguration> {
     Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(worldAccess.getRandom());
     Direction direction2 = direction.getClockWise();
     BlockState blockState = blockPileFeatureConfig.stateProvider.getState(context.random(), origin);
-    if (worldAccess.isEmptyBlock(origin.above()) && worldAccess.isEmptyBlock(origin.relative(direction).above()) && worldAccess.isEmptyBlock(origin.relative(direction2).above()) && worldAccess.isEmptyBlock(
-        origin.relative(direction2).relative(direction).above())) {
+    if (worldAccess.isEmptyBlock(origin.above()) && worldAccess.isEmptyBlock(origin.relative(direction).above()) && worldAccess.isEmptyBlock(origin.relative(direction2).above()) && worldAccess.isEmptyBlock(origin.relative(direction2).relative(direction).above())) {
 
       worldAccess.setBlock(origin, blockState, 1);
       worldAccess.setBlock(origin.relative(direction), blockState, 1);

@@ -26,6 +26,26 @@ public abstract class CoralBlockBlockMixin extends Block {
     super(settings);
   }
 
+  @Override
+  public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+    if (NSConfig.calciteGenerator) {
+      if (naturespirit$findColumnEnd(world, pos).isPresent()) {
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+          if (random.nextInt(25) == 0) {
+            if (world.getBlockState(pos.relative(direction, 1)).is(Blocks.WATER)) {
+              world.setBlock(pos.relative(direction, 1), NSBlocks.SMALL_CALCITE_BUD.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, direction).setValue(AmethystClusterBlock.WATERLOGGED, true), Block.UPDATE_CLIENTS);
+            } else if (world.getBlockState(pos.relative(direction, 1)).is(NSBlocks.SMALL_CALCITE_BUD.get())) {
+              world.setBlock(pos.relative(direction, 1), NSBlocks.LARGE_CALCITE_BUD.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, direction).setValue(AmethystClusterBlock.WATERLOGGED, world.getBlockState(pos.relative(direction, 1)).getFluidState().is(Fluids.WATER)), Block.UPDATE_CLIENTS);
+            } else if (world.getBlockState(pos.relative(direction, 1)).is(NSBlocks.LARGE_CALCITE_BUD.get())) {
+              world.setBlock(pos.relative(direction, 1), NSBlocks.CALCITE_CLUSTER.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, direction).setValue(AmethystClusterBlock.WATERLOGGED, world.getBlockState(pos.relative(direction, 1)).getFluidState().is(Fluids.WATER)), Block.UPDATE_CLIENTS);
+            }
+          }
+        }
+      }
+    }
+
+  }
+
   @Unique
   private static Optional<BlockPos> naturespirit$findColumnEnd(BlockGetter world, BlockPos pos) {
     BlockPos.MutableBlockPos mutable = pos.mutable();
@@ -39,41 +59,6 @@ public abstract class CoralBlockBlockMixin extends Block {
     } while (blockState.is(BlockTags.CORAL_BLOCKS) && i < 10);
 
     return blockState.is(Blocks.BUBBLE_COLUMN) ? Optional.of(mutable) : Optional.empty();
-  }
-
-  @Override
-  public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-    if (NSConfig.calciteGenerator) {
-      if (naturespirit$findColumnEnd(world, pos).isPresent()) {
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-          if (random.nextInt(25) == 0) {
-            if (world.getBlockState(pos.relative(direction, 1)).is(Blocks.WATER)) {
-              world.setBlock(pos.relative(direction, 1),
-                  NSBlocks.SMALL_CALCITE_BUD.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, direction).setValue(AmethystClusterBlock.WATERLOGGED, true),
-                  Block.UPDATE_CLIENTS
-              );
-            } else if (world.getBlockState(pos.relative(direction, 1)).is(NSBlocks.SMALL_CALCITE_BUD.get())) {
-              world.setBlock(pos.relative(direction, 1),
-                  NSBlocks.LARGE_CALCITE_BUD.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, direction)
-                      .setValue(AmethystClusterBlock.WATERLOGGED, world.getBlockState(pos.relative(direction,
-                          1
-                      )).getFluidState().is(Fluids.WATER)),
-                  Block.UPDATE_CLIENTS
-              );
-            } else if (world.getBlockState(pos.relative(direction, 1)).is(NSBlocks.LARGE_CALCITE_BUD.get())) {
-              world.setBlock(pos.relative(direction, 1),
-                  NSBlocks.CALCITE_CLUSTER.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, direction)
-                      .setValue(AmethystClusterBlock.WATERLOGGED, world.getBlockState(pos.relative(direction,
-                          1
-                      )).getFluidState().is(Fluids.WATER)),
-                  Block.UPDATE_CLIENTS
-              );
-            }
-          }
-        }
-      }
-    }
-
   }
 
   @Override

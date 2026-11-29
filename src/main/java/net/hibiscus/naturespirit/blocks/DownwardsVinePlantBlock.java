@@ -28,22 +28,19 @@ public class DownwardsVinePlantBlock extends GrowingPlantBodyBlock {
   }
 
   @Override
-  protected GrowingPlantHeadBlock getHeadBlock() {
-    return (GrowingPlantHeadBlock) headBlock.get();
-  }
-
-  @Override
   public boolean canSurvive(BlockState state, LevelReader levelReader, BlockPos pos) {
     BlockPos blockPos = pos.relative(this.growthDirection.getOpposite());
     BlockState blockState = levelReader.getBlockState(blockPos);
     if (!this.canAttachTo(blockState)) {
       return false;
     } else {
-      return blockState.is(this.getBodyBlock()) || blockState.is(this.getHeadBlock()) || blockState.isFaceSturdy(levelReader,
-          blockPos,
-          this.growthDirection
-      ) || blockState.is(BlockTags.LEAVES);
+      return blockState.is(this.getBodyBlock()) || blockState.is(this.getHeadBlock()) || blockState.isFaceSturdy(levelReader, blockPos, this.growthDirection) || blockState.is(BlockTags.LEAVES);
     }
+  }
+
+  @Override
+  protected GrowingPlantHeadBlock getHeadBlock() {
+    return (GrowingPlantHeadBlock) headBlock.get();
   }
 
   @Override

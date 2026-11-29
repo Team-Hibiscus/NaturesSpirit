@@ -12,50 +12,40 @@ import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 
-public record PizzaToppingVariant(
-        int hunger, float saturation, ResourceLocation itemId, ResourceLocation texturePath, String translationKey
-) {
+public record PizzaToppingVariant(int hunger, float saturation, ResourceLocation itemId, ResourceLocation texturePath, String translationKey) {
 
-    public static final Codec<PizzaToppingVariant> CODEC = RecordCodecBuilder.create((instance) -> instance.group(
-                    ExtraCodecs.intRange(0, 20).fieldOf("hunger").forGetter(PizzaToppingVariant::hunger),
-                    ExtraCodecs.POSITIVE_FLOAT.fieldOf("saturation").forGetter(PizzaToppingVariant::saturation),
-                    ResourceLocation.CODEC.fieldOf("item").forGetter(PizzaToppingVariant::itemId),
-                    ResourceLocation.CODEC.fieldOf("texture_path").forGetter(PizzaToppingVariant::texturePath),
-                    ExtraCodecs.NON_EMPTY_STRING.fieldOf("translation_key").forGetter(PizzaToppingVariant::translationKey)
-            ).apply(instance, PizzaToppingVariant::new)
-    );
-    public static final StreamCodec<ByteBuf, PizzaToppingVariant> PACKET_CODEC;
-    public static final Codec<Holder<PizzaToppingVariant>> ENTRY_CODEC;
-    public static final StreamCodec<RegistryFriendlyByteBuf, Holder<PizzaToppingVariant>> ENTRY_PACKET_CODEC;
+  public static final Codec<PizzaToppingVariant> CODEC = RecordCodecBuilder.create((instance) -> instance.group(ExtraCodecs.intRange(0, 20).fieldOf("hunger").forGetter(PizzaToppingVariant::hunger), ExtraCodecs.POSITIVE_FLOAT.fieldOf("saturation").forGetter(PizzaToppingVariant::saturation), ResourceLocation.CODEC.fieldOf("item").forGetter(PizzaToppingVariant::itemId), ResourceLocation.CODEC.fieldOf("texture_path").forGetter(PizzaToppingVariant::texturePath), ExtraCodecs.NON_EMPTY_STRING.fieldOf("translation_key").forGetter(PizzaToppingVariant::translationKey)).apply(instance, PizzaToppingVariant::new));
+  public static final StreamCodec<ByteBuf, PizzaToppingVariant> PACKET_CODEC;
+  public static final Codec<Holder<PizzaToppingVariant>> ENTRY_CODEC;
+  public static final StreamCodec<RegistryFriendlyByteBuf, Holder<PizzaToppingVariant>> ENTRY_PACKET_CODEC;
 
-    public PizzaToppingVariant(int hunger, float saturation, ResourceLocation itemId, ResourceLocation texturePath, String translationKey) {
-        this.hunger = hunger;
-        this.saturation = saturation;
-        this.itemId = itemId;
-        this.texturePath = texturePath;
-        this.translationKey = translationKey;
-    }
+  static {
+    PACKET_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, PizzaToppingVariant::hunger, ByteBufCodecs.FLOAT, PizzaToppingVariant::saturation, ResourceLocation.STREAM_CODEC, PizzaToppingVariant::itemId, ResourceLocation.STREAM_CODEC, PizzaToppingVariant::texturePath, ByteBufCodecs.STRING_UTF8, PizzaToppingVariant::translationKey, PizzaToppingVariant::new);
+    ENTRY_CODEC = RegistryFileCodec.create(NatureSpirit.PIZZA_TOPPING_VARIANT, CODEC);
+    ENTRY_PACKET_CODEC = ByteBufCodecs.holder(NatureSpirit.PIZZA_TOPPING_VARIANT, PACKET_CODEC);
+  }
 
-    public int hunger() {
-        return this.hunger;
-    }
+  public PizzaToppingVariant(int hunger, float saturation, ResourceLocation itemId, ResourceLocation texturePath, String translationKey) {
+    this.hunger = hunger;
+    this.saturation = saturation;
+    this.itemId = itemId;
+    this.texturePath = texturePath;
+    this.translationKey = translationKey;
+  }
 
-    public float saturation() {
-        return this.saturation;
-    }
+  public int hunger() {
+    return this.hunger;
+  }
 
-    public ResourceLocation texturePath() {
-        return this.texturePath;
-    }
+  public float saturation() {
+    return this.saturation;
+  }
 
-    public ResourceLocation itemId() {
-        return this.itemId;
-    }
+  public ResourceLocation texturePath() {
+    return this.texturePath;
+  }
 
-    static {
-        PACKET_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, PizzaToppingVariant::hunger, ByteBufCodecs.FLOAT, PizzaToppingVariant::saturation, ResourceLocation.STREAM_CODEC,
-                PizzaToppingVariant::itemId, ResourceLocation.STREAM_CODEC, PizzaToppingVariant::texturePath, ByteBufCodecs.STRING_UTF8, PizzaToppingVariant::translationKey, PizzaToppingVariant::new);
-        ENTRY_CODEC = RegistryFileCodec.create(NatureSpirit.PIZZA_TOPPING_VARIANT, CODEC);
-        ENTRY_PACKET_CODEC = ByteBufCodecs.holder(NatureSpirit.PIZZA_TOPPING_VARIANT, PACKET_CODEC);
-    }
+  public ResourceLocation itemId() {
+    return this.itemId;
+  }
 }

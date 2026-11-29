@@ -41,10 +41,6 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
     this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false).setValue(HALF, DoubleBlockHalf.LOWER));
   }
 
-  public boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
-    return false;
-  }
-
   public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
     return true;
   }
@@ -55,6 +51,14 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 
   public void performBonemeal(ServerLevel serverLevel, RandomSource randomSource, BlockPos blockPos, BlockState blockState) {
     popResource(serverLevel, blockPos, new ItemStack(this));
+  }
+
+  public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+    if (state.getValue(WATERLOGGED)) {
+      world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
+    }
+
+    return direction == Direction.DOWN && !this.canSurvive(state, world, pos) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
   }
 
   protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
@@ -85,15 +89,6 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
     }
   }
 
-  public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
-    if (state.getValue(WATERLOGGED)) {
-      world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
-    }
-
-    return direction == Direction.DOWN && !this.canSurvive(state, world, pos) ? Blocks.AIR.defaultBlockState()
-        : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
-  }
-
   protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
     builder.add(WATERLOGGED);
     builder.add(HALF);
@@ -101,5 +96,9 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 
   public FluidState getFluidState(BlockState state) {
     return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+  }
+
+  public boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
+    return false;
   }
 }

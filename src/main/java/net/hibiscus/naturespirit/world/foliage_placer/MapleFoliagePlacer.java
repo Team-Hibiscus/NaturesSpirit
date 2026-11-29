@@ -21,12 +21,13 @@ public class MapleFoliagePlacer extends FoliagePlacer {
 
   public static final MapCodec<MapleFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
     return foliagePlacerParts(instance).and(instance.group(IntProvider.codec(4, 16).fieldOf("height").forGetter((foliagePlacer) -> {
-      return foliagePlacer.height;
-    }), Codec.floatRange(0.0F, 1.0F).fieldOf("hanging_leaves_chance").forGetter((foliagePlacer) -> {
-      return foliagePlacer.hangingLeavesChance;
-    }), Codec.floatRange(0.0F, 1.0F).fieldOf("hanging_leaves_extension_chance").forGetter((foliagePlacer) -> {
-      return foliagePlacer.hangingLeavesExtensionChance;
-    }))).apply(instance, MapleFoliagePlacer::new);
+          return foliagePlacer.height;
+        }), Codec.floatRange(0.0F, 1.0F).fieldOf("hanging_leaves_chance").forGetter((foliagePlacer) -> {
+          return foliagePlacer.hangingLeavesChance;
+        }), Codec.floatRange(0.0F, 1.0F).fieldOf("hanging_leaves_extension_chance").forGetter((foliagePlacer) -> {
+          return foliagePlacer.hangingLeavesExtensionChance;
+        })
+    )).apply(instance, MapleFoliagePlacer::new);
   });
   private final IntProvider height;
   private final float hangingLeavesChance;
@@ -43,8 +44,7 @@ public class MapleFoliagePlacer extends FoliagePlacer {
     return NSWorldGen.MAPLE_FOLIAGE_PLACER_TYPE.get();
   }
 
-  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius,
-      int offset) {
+  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
     boolean bl = treeNode.doubleTrunk();
     BlockPos blockPos = treeNode.pos().above(offset);
     int i = radius + treeNode.radiusOffset() - 1;

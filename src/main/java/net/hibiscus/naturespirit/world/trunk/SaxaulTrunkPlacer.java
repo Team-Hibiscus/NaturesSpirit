@@ -27,6 +27,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -34,22 +35,22 @@ public class SaxaulTrunkPlacer extends TrunkPlacer {
 
   public static final MapCodec<SaxaulTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
     return trunkPlacerParts(instance).and(instance.group(IntProvider.POSITIVE_CODEC.fieldOf("extra_branch_steps").forGetter((trunkPlacer) -> {
-      return trunkPlacer.extraBranchSteps;
-    }), Codec.floatRange(0.0F, 1.0F).fieldOf("place_branch_per_log_probability").forGetter((trunkPlacer) -> {
-      return trunkPlacer.placeBranchPerLogProbability;
-    }), IntProvider.NON_NEGATIVE_CODEC.fieldOf("extra_branch_length").forGetter((trunkPlacer) -> {
-      return trunkPlacer.extraBranchLength;
-    }), RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("can_grow_through").forGetter((trunkPlacer) -> {
-      return trunkPlacer.canGrowThrough;
-    }))).apply(instance, SaxaulTrunkPlacer::new);
+          return trunkPlacer.extraBranchSteps;
+        }), Codec.floatRange(0.0F, 1.0F).fieldOf("place_branch_per_log_probability").forGetter((trunkPlacer) -> {
+          return trunkPlacer.placeBranchPerLogProbability;
+        }), IntProvider.NON_NEGATIVE_CODEC.fieldOf("extra_branch_length").forGetter((trunkPlacer) -> {
+          return trunkPlacer.extraBranchLength;
+        }), RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("can_grow_through").forGetter((trunkPlacer) -> {
+          return trunkPlacer.canGrowThrough;
+        })
+    )).apply(instance, SaxaulTrunkPlacer::new);
   });
   private final IntProvider extraBranchSteps;
   private final float placeBranchPerLogProbability;
   private final IntProvider extraBranchLength;
   private final HolderSet<Block> canGrowThrough;
 
-  public SaxaulTrunkPlacer(int baseHeight, int firstRandomHeight, int secondRandomHeight, IntProvider extraBranchSteps, float placeBranchPerLogProbability,
-      IntProvider extraBranchLength, HolderSet<Block> canGrowThrough) {
+  public SaxaulTrunkPlacer(int baseHeight, int firstRandomHeight, int secondRandomHeight, IntProvider extraBranchSteps, float placeBranchPerLogProbability, IntProvider extraBranchLength, HolderSet<Block> canGrowThrough) {
     super(baseHeight, firstRandomHeight, secondRandomHeight);
     this.extraBranchSteps = extraBranchSteps;
     this.placeBranchPerLogProbability = placeBranchPerLogProbability;
@@ -70,8 +71,7 @@ public class SaxaulTrunkPlacer extends TrunkPlacer {
     Direction directionUnvalidated = Plane.HORIZONTAL.getRandomDirection(random);
     Direction direction = directionUnvalidated == trunkOffset.getOpposite() ? directionUnvalidated.getOpposite() : directionUnvalidated;
     Direction forkedDirectionUnvalidated = Plane.HORIZONTAL.getRandomDirection(random);
-    Direction forkedDirection =
-        forkedDirectionUnvalidated == direction || forkedDirectionUnvalidated == trunkOffset ? forkedDirectionUnvalidated.getOpposite() : forkedDirectionUnvalidated;
+    Direction forkedDirection = forkedDirectionUnvalidated == direction || forkedDirectionUnvalidated == trunkOffset ? forkedDirectionUnvalidated.getOpposite() : forkedDirectionUnvalidated;
 
     for (int i = 0; i < height; ++i) {
       int j = startPos.getY() + i;
@@ -117,8 +117,7 @@ public class SaxaulTrunkPlacer extends TrunkPlacer {
     return list;
   }
 
-  private void generateExtraBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliageAttachment> nodes, BlockPos pos,
-      int yOffset, Direction direction, int length) {
+  private void generateExtraBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliageAttachment> nodes, BlockPos pos, int yOffset, Direction direction, int length) {
     int j = pos.getX();
     int k = pos.getZ();
     MutableBlockPos mutable = new MutableBlockPos();
@@ -159,8 +158,7 @@ public class SaxaulTrunkPlacer extends TrunkPlacer {
 
   }
 
-  private void generateSecondaryBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliageAttachment> nodes, BlockPos pos,
-      int yOffset, Direction direction) {
+  private void generateSecondaryBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliageAttachment> nodes, BlockPos pos, int yOffset, Direction direction) {
     int j = pos.getX();
     int k = pos.getZ();
     MutableBlockPos mutable = new MutableBlockPos();

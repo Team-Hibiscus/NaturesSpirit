@@ -27,6 +27,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -34,22 +35,22 @@ public class PaloVerdeTrunkPlacer extends TrunkPlacer {
 
   public static final MapCodec<PaloVerdeTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
     return trunkPlacerParts(instance).and(instance.group(IntProvider.POSITIVE_CODEC.fieldOf("extra_branch_steps").forGetter((trunkPlacer) -> {
-      return trunkPlacer.extraBranchSteps;
-    }), Codec.floatRange(0.0F, 1.0F).fieldOf("place_branch_per_log_probability").forGetter((trunkPlacer) -> {
-      return trunkPlacer.placeBranchPerLogProbability;
-    }), IntProvider.NON_NEGATIVE_CODEC.fieldOf("extra_branch_length").forGetter((trunkPlacer) -> {
-      return trunkPlacer.extraBranchLength;
-    }), RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("can_grow_through").forGetter((trunkPlacer) -> {
-      return trunkPlacer.canGrowThrough;
-    }))).apply(instance, PaloVerdeTrunkPlacer::new);
+          return trunkPlacer.extraBranchSteps;
+        }), Codec.floatRange(0.0F, 1.0F).fieldOf("place_branch_per_log_probability").forGetter((trunkPlacer) -> {
+          return trunkPlacer.placeBranchPerLogProbability;
+        }), IntProvider.NON_NEGATIVE_CODEC.fieldOf("extra_branch_length").forGetter((trunkPlacer) -> {
+          return trunkPlacer.extraBranchLength;
+        }), RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("can_grow_through").forGetter((trunkPlacer) -> {
+          return trunkPlacer.canGrowThrough;
+        })
+    )).apply(instance, PaloVerdeTrunkPlacer::new);
   });
   private final IntProvider extraBranchSteps;
   private final float placeBranchPerLogProbability;
   private final IntProvider extraBranchLength;
   private final HolderSet<Block> canGrowThrough;
 
-  public PaloVerdeTrunkPlacer(int baseHeight, int firstRandomHeight, int secondRandomHeight, IntProvider extraBranchSteps, float placeBranchPerLogProbability,
-      IntProvider extraBranchLength, HolderSet<Block> canGrowThrough) {
+  public PaloVerdeTrunkPlacer(int baseHeight, int firstRandomHeight, int secondRandomHeight, IntProvider extraBranchSteps, float placeBranchPerLogProbability, IntProvider extraBranchLength, HolderSet<Block> canGrowThrough) {
     super(baseHeight, firstRandomHeight, secondRandomHeight);
     this.extraBranchSteps = extraBranchSteps;
     this.placeBranchPerLogProbability = placeBranchPerLogProbability;
@@ -132,8 +133,7 @@ public class PaloVerdeTrunkPlacer extends TrunkPlacer {
     return list;
   }
 
-  private void generateExtraBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliageAttachment> nodes, BlockPos pos,
-      int height, int yOffset, Direction direction, int length, int steps) {
+  private void generateExtraBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliageAttachment> nodes, BlockPos pos, int height, int yOffset, Direction direction, int length, int steps) {
     int i = yOffset + length;
     int j = pos.getX();
     int k = pos.getZ();
@@ -165,7 +165,8 @@ public class PaloVerdeTrunkPlacer extends TrunkPlacer {
 
   protected boolean validTreePos(LevelSimulatedReader world, BlockPos pos) {
     return super.validTreePos(world, pos) || world.isStateAtPosition(pos, (state) -> {
-      return state.is(this.canGrowThrough);
-    });
+          return state.is(this.canGrowThrough);
+        }
+    );
   }
 }

@@ -15,28 +15,28 @@ import static net.hibiscus.naturespirit.NatureSpirit.MOD_ID;
 
 public class FancyWoodSet extends BarkWoodSet {
 
-    public FancyWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
-        super(name, sideColor, topColor, boatType);
-    }
+  public FancyWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
+    super(name, sideColor, topColor, boatType);
+  }
 
-    @Override
-    protected Supplier<BlockSetType> createBlockSetType() {
-        return Suppliers.memoize(() -> BlockSetType.register(new BlockSetType(MOD_ID + ":" + getName(), true,true, true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.CHERRY_WOOD, SoundEvents.CHERRY_WOOD_DOOR_CLOSE, SoundEvents.CHERRY_WOOD_DOOR_OPEN, SoundEvents.CHERRY_WOOD_TRAPDOOR_CLOSE, SoundEvents.CHERRY_WOOD_TRAPDOOR_OPEN, SoundEvents.CHERRY_WOOD_PRESSURE_PLATE_CLICK_OFF, SoundEvents.CHERRY_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.CHERRY_WOOD_BUTTON_CLICK_OFF, SoundEvents.CHERRY_WOOD_BUTTON_CLICK_ON)));
-    }
+  @Override
+  protected Supplier<BlockSetType> createBlockSetType() {
+    return Suppliers.memoize(() -> BlockSetType.register(new BlockSetType(MOD_ID + ":" + getName(), true, true, true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.CHERRY_WOOD, SoundEvents.CHERRY_WOOD_DOOR_CLOSE, SoundEvents.CHERRY_WOOD_DOOR_OPEN, SoundEvents.CHERRY_WOOD_TRAPDOOR_CLOSE, SoundEvents.CHERRY_WOOD_TRAPDOOR_OPEN, SoundEvents.CHERRY_WOOD_PRESSURE_PLATE_CLICK_OFF, SoundEvents.CHERRY_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.CHERRY_WOOD_BUTTON_CLICK_OFF, SoundEvents.CHERRY_WOOD_BUTTON_CLICK_ON)));
+  }
 
-    @Override
-    protected Block getBase() {
-        return Blocks.CHERRY_PLANKS;
-    }
+  @Override
+  protected Block getBase() {
+    return Blocks.CHERRY_PLANKS;
+  }
 
-    @Override
-    protected Block getSignBase() {
-        return Blocks.CHERRY_SIGN;
-    }
+  @Override
+  protected Block getSignBase() {
+    return Blocks.CHERRY_SIGN;
+  }
 
-    @Override
-    protected Block getHangingSignBase() {
-        return Blocks.CHERRY_HANGING_SIGN;
-    }
+  @Override
+  protected Block getHangingSignBase() {
+    return Blocks.CHERRY_HANGING_SIGN;
+  }
 }
 

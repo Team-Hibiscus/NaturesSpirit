@@ -29,8 +29,7 @@ public class LarchFoliagePlacer extends FoliagePlacer {
     return NSWorldGen.LARCH_FOLIAGE_PLACER_TYPE.get();
   }
 
-  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius,
-      int offset) {
+  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
     BlockPos blockPos = treeNode.pos();
     BlockPos.MutableBlockPos mutable = blockPos.mutable();
     int layers = (trunkHeight - 6) / 2;
@@ -72,6 +71,21 @@ public class LarchFoliagePlacer extends FoliagePlacer {
     }
   }
 
+  protected void generateCross(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
+    int i = giantTrunk ? 1 : 0;
+    BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
+
+    for (int j = -radius; j <= radius + i; ++j) {
+      for (int k = -radius; k <= radius + i; ++k) {
+        if (!this.validateCross(random, j, y, k, radius, giantTrunk)) {
+          mutable.setWithOffset(centerPos, j, y, k);
+          tryPlaceLeaf(world, placer, random, config, mutable);
+        }
+      }
+    }
+
+  }
+
   protected void generateDiagonal(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
     int i = giantTrunk ? 1 : 0;
     BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
@@ -102,21 +116,6 @@ public class LarchFoliagePlacer extends FoliagePlacer {
 
   }
 
-  protected void generateCross(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
-    int i = giantTrunk ? 1 : 0;
-    BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
-
-    for (int j = -radius; j <= radius + i; ++j) {
-      for (int k = -radius; k <= radius + i; ++k) {
-        if (!this.validateCross(random, j, y, k, radius, giantTrunk)) {
-          mutable.setWithOffset(centerPos, j, y, k);
-          tryPlaceLeaf(world, placer, random, config, mutable);
-        }
-      }
-    }
-
-  }
-
   protected void generatePlus(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
     int i = giantTrunk ? 1 : 0;
     BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
@@ -132,20 +131,10 @@ public class LarchFoliagePlacer extends FoliagePlacer {
 
   }
 
-
-  public int foliageHeight(RandomSource random, int trunkHeight, TreeConfiguration config) {
-    return Math.max(8, trunkHeight - this.trunkHeight.sample(random));
-  }
-
-  @Override
-  protected boolean shouldSkipLocation(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
-    return false;
-  }
-
-  protected boolean validateCircle(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
+  protected boolean validateCross(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
     dx = Math.abs(dx);
     dz = Math.abs(dz);
-    return dx == radius && dz == radius && radius > 0;
+    return (dx > 0 || dz > 0) && dx != 0 && dz != 0;
   }
 
   protected boolean validateDiagonal(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
@@ -154,15 +143,24 @@ public class LarchFoliagePlacer extends FoliagePlacer {
     return (dx > 1 || dz > 1) && dx != 0 && dz != 0;
   }
 
-  protected boolean validateCross(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
+  protected boolean validateCircle(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
     dx = Math.abs(dx);
     dz = Math.abs(dz);
-    return (dx > 0 || dz > 0) && dx != 0 && dz != 0;
+    return dx == radius && dz == radius && radius > 0;
   }
 
   protected boolean validatePlus(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
     dx = Math.abs(dx);
     dz = Math.abs(dz);
     return (dx >= radius - 1 && dz >= radius - 1) && dx > 1 && dz > 1;
+  }
+
+  public int foliageHeight(RandomSource random, int trunkHeight, TreeConfiguration config) {
+    return Math.max(8, trunkHeight - this.trunkHeight.sample(random));
+  }
+
+  @Override
+  protected boolean shouldSkipLocation(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
+    return false;
   }
 }

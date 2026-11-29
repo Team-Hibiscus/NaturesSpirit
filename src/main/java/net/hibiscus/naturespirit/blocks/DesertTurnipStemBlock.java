@@ -9,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -32,16 +31,7 @@ public class DesertTurnipStemBlock extends BushBlock implements BonemealableBloc
 
   static {
     AGE = BlockStateProperties.AGE_7;
-    AGE_TO_SHAPE = new VoxelShape[]{
-        Block.box(0D, 0D, 0D, 16D, 2D, 16D),
-        Block.box(0D, 0D, 0D, 16D, 4D, 16D),
-        Block.box(0D, 0D, 0D, 16D, 6D, 16D),
-        Block.box(0D, 0D, 0D, 16D, 8D, 16D),
-        Block.box(0D, 0D, 0D, 16D, 10D, 16D),
-        Block.box(0D, 0D, 0D, 16D, 12D, 16D),
-        Block.box(0D, 0D, 0D, 16D, 14D, 16D),
-        Block.box(0D, 0D, 0D, 16D, 16D, 16D)
-    };
+    AGE_TO_SHAPE = new VoxelShape[]{Block.box(0D, 0D, 0D, 16D, 2D, 16D), Block.box(0D, 0D, 0D, 16D, 4D, 16D), Block.box(0D, 0D, 0D, 16D, 6D, 16D), Block.box(0D, 0D, 0D, 16D, 8D, 16D), Block.box(0D, 0D, 0D, 16D, 10D, 16D), Block.box(0D, 0D, 0D, 16D, 12D, 16D), Block.box(0D, 0D, 0D, 16D, 14D, 16D), Block.box(0D, 0D, 0D, 16D, 16D, 16D)};
   }
 
   private final Block rootBlock;
@@ -54,50 +44,6 @@ public class DesertTurnipStemBlock extends BushBlock implements BonemealableBloc
     this.vegetableBlock = vegetableBlock;
     this.pickBlockItem = NSBlocks.DESERT_TURNIP;
     this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
-  }
-
-  protected static float getAvailableMoisture(Block block, BlockGetter world, BlockPos pos) {
-    float f = 1F;
-    BlockPos blockPos = pos.below();
-
-    for (int i = -1; i <= 1; ++i) {
-      for (int j = -1; j <= 1; ++j) {
-        float g = 0F;
-        BlockState blockState = world.getBlockState(blockPos.offset(i, 0, j));
-        if (blockState.is(Blocks.FARMLAND)) {
-          g = 1F;
-          if (blockState.getValue(FarmBlock.MOISTURE) > 0) {
-            g = 3F;
-          }
-        }
-
-        if (i != 0 || j != 0) {
-          g /= 4F;
-        }
-
-        f += g;
-      }
-    }
-
-    BlockPos blockPos2 = pos.north();
-    BlockPos blockPos3 = pos.south();
-    BlockPos blockPos4 = pos.west();
-    BlockPos blockPos5 = pos.east();
-    boolean bl = world.getBlockState(blockPos4).is(block) || world.getBlockState(blockPos5).is(block);
-    boolean bl2 = world.getBlockState(blockPos2).is(block) || world.getBlockState(blockPos3).is(block);
-    if (bl && bl2) {
-      f /= 2F;
-    } else {
-      boolean bl3 =
-          world.getBlockState(blockPos4.north()).is(block) || world.getBlockState(blockPos5.north()).is(block) || world.getBlockState(blockPos5.south()).is(block) || world
-              .getBlockState(blockPos4.south())
-              .is(block);
-      if (bl3) {
-        f /= 2F;
-      }
-    }
-
-    return f;
   }
 
   @Override
@@ -154,9 +100,55 @@ public class DesertTurnipStemBlock extends BushBlock implements BonemealableBloc
     }
   }
 
+  protected static float getAvailableMoisture(Block block, BlockGetter world, BlockPos pos) {
+    float f = 1F;
+    BlockPos blockPos = pos.below();
+
+    for (int i = -1; i <= 1; ++i) {
+      for (int j = -1; j <= 1; ++j) {
+        float g = 0F;
+        BlockState blockState = world.getBlockState(blockPos.offset(i, 0, j));
+        if (blockState.is(Blocks.FARMLAND)) {
+          g = 1F;
+          if (blockState.getValue(FarmBlock.MOISTURE) > 0) {
+            g = 3F;
+          }
+        }
+
+        if (i != 0 || j != 0) {
+          g /= 4F;
+        }
+
+        f += g;
+      }
+    }
+
+    BlockPos blockPos2 = pos.north();
+    BlockPos blockPos3 = pos.south();
+    BlockPos blockPos4 = pos.west();
+    BlockPos blockPos5 = pos.east();
+    boolean bl = world.getBlockState(blockPos4).is(block) || world.getBlockState(blockPos5).is(block);
+    boolean bl2 = world.getBlockState(blockPos2).is(block) || world.getBlockState(blockPos3).is(block);
+    if (bl && bl2) {
+      f /= 2F;
+    } else {
+      boolean bl3 = world.getBlockState(blockPos4.north()).is(block) || world.getBlockState(blockPos5.north()).is(block) || world.getBlockState(blockPos5.south()).is(block) || world.getBlockState(blockPos4.south()).is(block);
+      if (bl3) {
+        f /= 2F;
+      }
+    }
+
+    return f;
+  }
+
   @Override
   public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state) {
     return new ItemStack(this.pickBlockItem.get());
+  }
+
+  @Override
+  protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    builder.add(AGE);
   }
 
   @Override
@@ -176,10 +168,5 @@ public class DesertTurnipStemBlock extends BushBlock implements BonemealableBloc
     if (i == MAX_AGE) {
       blockState.randomTick(world, pos, world.random);
     }
-  }
-
-  @Override
-  protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-    builder.add(AGE);
   }
 }
