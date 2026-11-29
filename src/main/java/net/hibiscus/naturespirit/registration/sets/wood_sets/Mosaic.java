@@ -6,7 +6,9 @@ import net.minecraft.world.level.block.StairBlock;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 public interface Mosaic {
-    DeferredBlock<Block> getMosaic();
-    DeferredBlock<StairBlock> getMosaicStairs();
-    DeferredBlock<SlabBlock> getMosaicSlab();
+  DeferredBlock<Block> getMosaic();
+
+  DeferredBlock<StairBlock> getMosaicStairs();
+
+  DeferredBlock<SlabBlock> getMosaicSlab();
 }

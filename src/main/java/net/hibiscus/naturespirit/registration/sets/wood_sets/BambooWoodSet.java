@@ -14,33 +14,33 @@ import java.util.function.Supplier;
 import static net.hibiscus.naturespirit.NatureSpirit.MOD_ID;
 
 public class BambooWoodSet extends LogWoodSet {
-    public BambooWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
-        super(name, sideColor, topColor, boatType);
-    }
+  public BambooWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
+    super(name, sideColor, topColor, boatType);
+  }
 
-    @Override
-    public String getLogName() {
-        return getName() + "_block";
-    }
+  @Override
+  public String getLogName() {
+    return getName() + "_block";
+  }
 
-    @Override
-    protected Supplier<BlockSetType> createBlockSetType() {
-        return Suppliers.memoize(() -> BlockSetType.register(new BlockSetType(MOD_ID + ":" + getName(), true,true, true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.BAMBOO_WOOD, SoundEvents.BAMBOO_WOOD_DOOR_CLOSE, SoundEvents.BAMBOO_WOOD_DOOR_OPEN, SoundEvents.BAMBOO_WOOD_TRAPDOOR_CLOSE, SoundEvents.BAMBOO_WOOD_TRAPDOOR_OPEN, SoundEvents.BAMBOO_WOOD_PRESSURE_PLATE_CLICK_OFF, SoundEvents.BAMBOO_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_OFF, SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_ON)));
-    }
+  @Override
+  protected Supplier<BlockSetType> createBlockSetType() {
+    return Suppliers.memoize(() -> BlockSetType.register(new BlockSetType(MOD_ID + ":" + getName(), true, true, true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.BAMBOO_WOOD, SoundEvents.BAMBOO_WOOD_DOOR_CLOSE, SoundEvents.BAMBOO_WOOD_DOOR_OPEN, SoundEvents.BAMBOO_WOOD_TRAPDOOR_CLOSE, SoundEvents.BAMBOO_WOOD_TRAPDOOR_OPEN, SoundEvents.BAMBOO_WOOD_PRESSURE_PLATE_CLICK_OFF, SoundEvents.BAMBOO_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_OFF, SoundEvents.BAMBOO_WOOD_BUTTON_CLICK_ON)));
+  }
 
-    @Override
-    protected Block getBase() {
-        return Blocks.BAMBOO_PLANKS;
-    }
+  @Override
+  protected Block getBase() {
+    return Blocks.BAMBOO_PLANKS;
+  }
 
-    @Override
-    protected Block getSignBase() {
-        return Blocks.BAMBOO_SIGN;
-    }
+  @Override
+  protected Block getSignBase() {
+    return Blocks.BAMBOO_SIGN;
+  }
 
-    @Override
-    protected Block getHangingSignBase() {
-        return  Blocks.BAMBOO_HANGING_SIGN;
-    }
+  @Override
+  protected Block getHangingSignBase() {
+    return Blocks.BAMBOO_HANGING_SIGN;
+  }
 
 }

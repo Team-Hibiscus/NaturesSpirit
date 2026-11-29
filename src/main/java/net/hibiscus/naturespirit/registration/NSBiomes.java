@@ -85,8 +85,6 @@ public class NSBiomes {
   public static final ResourceKey<Biome> RED_BEACH = register("red_beach");
 
 
-
-
   private static ResourceKey<Biome> register(String name) {
     System.out.println("Registered Resource Key for biome: " + name);
     ResourceKey<Biome> registryKey = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, name));

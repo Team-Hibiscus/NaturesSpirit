@@ -11,37 +11,39 @@ import static net.hibiscus.naturespirit.registration.NSRegistryHelper.registerBl
 
 public class BarkWoodSet extends LogWoodSet {
 
-    private DeferredBlock<RotatedPillarBlock> wood;
-    private DeferredBlock<RotatedPillarBlock> strippedWood;
+  private DeferredBlock<RotatedPillarBlock> wood;
+  private DeferredBlock<RotatedPillarBlock> strippedWood;
 
-    public BarkWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
-        super(name, sideColor, topColor, boatType);
-    }
+  public BarkWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
+    super(name, sideColor, topColor, boatType);
+  }
 
-    @Override
-    public void registerWood() {
-        wood = createWood();
-        strippedWood = createStrippedWood();
-        super.registerWood();
-    }
+  @Override
+  public void registerWood() {
+    wood = createWood();
+    strippedWood = createStrippedWood();
+    super.registerWood();
+  }
 
-    public DeferredBlock<RotatedPillarBlock> getWood() {
-        return wood;
-    }
-    public DeferredBlock<RotatedPillarBlock> getStrippedWood() {
-        return strippedWood;
-    }
+  private DeferredBlock<RotatedPillarBlock> createWood() {
+    String blockID = getBarkName();
+    return registerBlock(blockID, () -> log(sideColor, sideColor));
+  }
 
-    protected String getBarkName() {
-        return getName() + "_wood";
-    }
+  private DeferredBlock<RotatedPillarBlock> createStrippedWood() {
+    String blockID = "stripped_" + getBarkName();
+    return registerBlock(blockID, () -> log(topColor, topColor));
+  }
 
-    private DeferredBlock<RotatedPillarBlock> createWood() {
-        String blockID = getBarkName();
-        return registerBlock(blockID, () -> log(sideColor, sideColor));
-    }
-    private DeferredBlock<RotatedPillarBlock> createStrippedWood() {
-        String blockID = "stripped_" + getBarkName();
-        return registerBlock(blockID, () -> log(topColor, topColor));
-    }
+  protected String getBarkName() {
+    return getName() + "_wood";
+  }
+
+  public DeferredBlock<RotatedPillarBlock> getWood() {
+    return wood;
+  }
+
+  public DeferredBlock<RotatedPillarBlock> getStrippedWood() {
+    return strippedWood;
+  }
 }

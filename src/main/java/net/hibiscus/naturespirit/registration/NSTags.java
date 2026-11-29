@@ -37,9 +37,10 @@ public class NSTags {
     private static TagKey<Item> createTag(String name) {
       return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, name));
     }
-      private static TagKey<Item> createCTag(String name) {
-          return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", name));
-      }
+
+    private static TagKey<Item> createCTag(String name) {
+      return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", name));
+    }
   }
 
   public static class EntityTypes {

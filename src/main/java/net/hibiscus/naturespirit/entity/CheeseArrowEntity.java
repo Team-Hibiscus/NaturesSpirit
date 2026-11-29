@@ -15,7 +15,6 @@ import javax.annotation.Nullable;
 public class CheeseArrowEntity extends AbstractArrow {
 
 
-
   public CheeseArrowEntity(EntityType<? extends CheeseArrowEntity> entityType, Level world) {
     super(entityType, world);
   }
@@ -36,21 +35,21 @@ public class CheeseArrowEntity extends AbstractArrow {
 
   }
 
-  @Override
-  protected ItemStack getDefaultPickupItem() {
-    return new ItemStack(NSBlocks.CHEESE_ARROW.get());
-  }
-
   protected void doPostHurtEffects(LivingEntity target) {
     super.doPostHurtEffects(target);
     target.removeAllEffects();
+  }
+
+  public void addAdditionalSaveData(CompoundTag nbt) {
+    super.addAdditionalSaveData(nbt);
   }
 
   public void readAdditionalSaveData(CompoundTag nbt) {
     super.readAdditionalSaveData(nbt);
   }
 
-  public void addAdditionalSaveData(CompoundTag nbt) {
-    super.addAdditionalSaveData(nbt);
+  @Override
+  protected ItemStack getDefaultPickupItem() {
+    return new ItemStack(NSBlocks.CHEESE_ARROW.get());
   }
 }

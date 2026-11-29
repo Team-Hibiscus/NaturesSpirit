@@ -10,6 +10,13 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 public class StoneSet {
 
 
+  private final String name;
+  private final MapColor mapColor;
+  private final boolean hasTiles;
+  private final boolean hasCobbled;
+  private final boolean hasCracked;
+  private final boolean hasMossy;
+  private final float hardness;
   private DeferredBlock<Block> cobbled;
   private DeferredBlock<StairBlock> cobbledStairs;
   private DeferredBlock<SlabBlock> cobbledSlab;
@@ -40,19 +47,22 @@ public class StoneSet {
   private DeferredBlock<StairBlock> mossyBricksStairs;
   private DeferredBlock<SlabBlock> mossyBricksSlab;
   private DeferredBlock<WallBlock> mossyBricksWall;
-
-  private final String name;
-  private final MapColor mapColor;
-  private final boolean hasTiles;
-  private final boolean hasCobbled;
-  private final boolean hasCracked;
-  private final boolean hasMossy;
   private boolean isRotatable;
-  private final float hardness;
+
+  public StoneSet(String name, MapColor mapColor, float hardness, boolean hasCobbled, boolean hasCracked, boolean hasMossy, boolean hasTiles) {
+    this.name = name;
+    this.mapColor = mapColor;
+    this.hardness = hardness;
+    this.hasTiles = hasTiles;
+    this.hasCobbled = hasCobbled;
+    this.hasCracked = hasCracked;
+    this.hasMossy = hasMossy;
+    registerStone();
+  }
 
   private void registerStone() {
 
-    base = isRotatable ? createRotatable(getName(), () -> Blocks.ANDESITE) : createBasic(getName(),() -> Blocks.ANDESITE);
+    base = isRotatable ? createRotatable(getName(), () -> Blocks.ANDESITE) : createBasic(getName(), () -> Blocks.ANDESITE);
     baseStairs = createStairs(getName(), base);
     baseSlab = createSlab(getName(), base);
     chiseled = createBasic("chiseled_" + getName(), () -> Blocks.CHISELED_STONE_BRICKS);
@@ -100,33 +110,8 @@ public class StoneSet {
     }
   }
 
-  public StoneSet(String name, MapColor mapColor, float hardness, boolean hasCobbled, boolean hasCracked, boolean hasMossy,
-      boolean hasTiles) {
-    this.name = name;
-    this.mapColor = mapColor;
-    this.hardness = hardness;
-    this.hasTiles = hasTiles;
-    this.hasCobbled = hasCobbled;
-    this.hasCracked = hasCracked;
-    this.hasMossy = hasMossy;
-    registerStone();
-  }
-
-  public StoneSet(String name, MapColor mapColor, float hardness, boolean hasCobbled, boolean hasCracked, boolean hasMossy, boolean hasTiles,
-      boolean isRotatable) {
-    this.name = name;
-    this.mapColor = mapColor;
-    this.hardness = hardness;
-    this.hasTiles = hasTiles;
-    this.hasCobbled = hasCobbled;
-    this.hasCracked = hasCracked;
-    this.hasMossy = hasMossy;
-    this.isRotatable = isRotatable;
-    registerStone();
-  }
-
-  private <T extends Block> DeferredBlock<T> createBlockWithItem(String blockID, Supplier<T> block) {
-      return NSRegistryHelper.registerBlock(blockID, block);
+  private DeferredBlock<RotatedPillarBlock> createRotatable(String name, Supplier<Block> template) {
+    return createBlockWithItem(name, () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(template.get()).destroyTime(hardness).mapColor(getMapColor())));
   }
 
   public String getName() {
@@ -137,10 +122,6 @@ public class StoneSet {
     return createBlockWithItem(name, () -> new Block(BlockBehaviour.Properties.ofFullCopy(template.get()).destroyTime(hardness).mapColor(getMapColor())));
   }
 
-  private DeferredBlock<RotatedPillarBlock> createRotatable(String name, Supplier<Block> template) {
-    return createBlockWithItem(name, () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(template.get()).destroyTime(hardness).mapColor(getMapColor())));
-  }
-
   private DeferredBlock<StairBlock> createStairs(String name, DeferredBlock<? extends Block> template) {
     return createBlockWithItem(name + "_stairs", () -> new StairBlock(template.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(template.get())));
   }
@@ -149,24 +130,44 @@ public class StoneSet {
     return createBlockWithItem(name + "_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(template.get())));
   }
 
+  public boolean hasCobbled() {
+    return hasCobbled;
+  }
+
   private DeferredBlock<WallBlock> createWall(String name, DeferredBlock<Block> template) {
     return createBlockWithItem(name + "_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(template.get()).forceSolidOn()));
   }
 
-  public boolean hasTiles() {
-    return hasTiles;
+  public boolean hasMossy() {
+    return hasMossy;
   }
 
   public boolean hasCracked() {
     return hasCracked;
   }
 
-  public boolean hasCobbled() {
-    return hasCobbled;
+  public boolean hasTiles() {
+    return hasTiles;
   }
 
-  public boolean hasMossy() {
-    return hasMossy;
+  private <T extends Block> DeferredBlock<T> createBlockWithItem(String blockID, Supplier<T> block) {
+    return NSRegistryHelper.registerBlock(blockID, block);
+  }
+
+  public MapColor getMapColor() {
+    return mapColor;
+  }
+
+  public StoneSet(String name, MapColor mapColor, float hardness, boolean hasCobbled, boolean hasCracked, boolean hasMossy, boolean hasTiles, boolean isRotatable) {
+    this.name = name;
+    this.mapColor = mapColor;
+    this.hardness = hardness;
+    this.hasTiles = hasTiles;
+    this.hasCobbled = hasCobbled;
+    this.hasCracked = hasCracked;
+    this.hasMossy = hasMossy;
+    this.isRotatable = isRotatable;
+    registerStone();
   }
 
   public boolean isRotatable() {
@@ -289,9 +290,5 @@ public class StoneSet {
 
   public DeferredBlock<WallBlock> getMossyCobbledWall() {
     return mossyCobbledWall;
-  }
-
-  public MapColor getMapColor() {
-    return mapColor;
   }
 }

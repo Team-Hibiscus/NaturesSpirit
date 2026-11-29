@@ -2,9 +2,7 @@ package net.hibiscus.naturespirit.registration;
 
 import com.mojang.serialization.MapCodec;
 import dev.worldgen.lithostitched.api.registry.LithostitchedRegistries;
-import dev.worldgen.lithostitched.impl.registry.LithostitchedRegistrar;
 import dev.worldgen.lithostitched.impl.worldgen.bandlands.Bandlands;
-import net.hibiscus.naturespirit.NatureSpirit;
 import net.hibiscus.naturespirit.world.carver.ReplaceableCaveCarver;
 import net.hibiscus.naturespirit.world.carver.ReplaceableCaveCarverConfig;
 import net.hibiscus.naturespirit.world.carver.ReplaceableRavineCarver;
@@ -14,8 +12,6 @@ import net.hibiscus.naturespirit.world.foliage_placer.*;
 import net.hibiscus.naturespirit.world.misc.AdvancedSteepCondition;
 import net.hibiscus.naturespirit.world.tree_decorator.*;
 import net.hibiscus.naturespirit.world.trunk.*;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

@@ -12,21 +12,17 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 
 public class NSItemGroups {
-public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
-        DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NatureSpirit.MOD_ID);
+  public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NatureSpirit.MOD_ID);
 
-    static {
-            CREATIVE_MODE_TABS.register("ns_item_group",
-                    () -> CreativeModeTab.builder().icon(() -> new ItemStack(NSBlocks.REDWOOD_WOOD_SET.getSapling().get()))
-                            .title(Component.translatable("itemGroup.natures_spirit.item_group"))
-                            .displayItems((pParameters, pOutput) -> {
-                                if (NSConfig.creativeTab) {
-                                    pOutput.acceptAll(NSBlocks.ITEMS.getEntries().stream().map(itemRegistryObject -> new ItemStack(itemRegistryObject.get())).toList());
-                                    if (ModList.get().isLoaded("arts_and_crafts")) {
-                                        pOutput.acceptAll(NSArtsAndCraftsCompat.ANC_ITEMS.getEntries().stream().map(itemRegistryObject -> new ItemStack(itemRegistryObject.get())).toList());
-                                    }
-                                }
-                            })
-                            .build());
-    }
+  static {
+    CREATIVE_MODE_TABS.register("ns_item_group", () -> CreativeModeTab.builder().icon(() -> new ItemStack(NSBlocks.REDWOOD_WOOD_SET.getSapling().get())).title(Component.translatable("itemGroup.natures_spirit.item_group")).displayItems((pParameters, pOutput) -> {
+          if (NSConfig.creativeTab) {
+            pOutput.acceptAll(NSBlocks.ITEMS.getEntries().stream().map(itemRegistryObject -> new ItemStack(itemRegistryObject.get())).toList());
+            if (ModList.get().isLoaded("arts_and_crafts")) {
+              pOutput.acceptAll(NSArtsAndCraftsCompat.ANC_ITEMS.getEntries().stream().map(itemRegistryObject -> new ItemStack(itemRegistryObject.get())).toList());
+            }
+          }
+        }).build()
+    );
+  }
 }

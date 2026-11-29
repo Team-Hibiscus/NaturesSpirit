@@ -1,7 +1,6 @@
 package net.hibiscus.naturespirit.config;
+
 import net.hibiscus.naturespirit.NatureSpirit;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.biome.Biome;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.config.IConfigSpec;

@@ -30,15 +30,9 @@ public class CoconutHitCriterion extends SimpleCriterionTrigger<CoconutHitCriter
     this.trigger(player, (conditions) -> conditions.test(lootContext));
   }
 
-  public record Conditions(
-          Optional<ContextAwarePredicate> player, Optional<ContextAwarePredicate> projectile
-  ) implements SimpleCriterionTrigger.SimpleInstance {
+  public record Conditions(Optional<ContextAwarePredicate> player, Optional<ContextAwarePredicate> projectile) implements SimpleCriterionTrigger.SimpleInstance {
 
-    public static final Codec<CoconutHitCriterion.Conditions> CODEC = RecordCodecBuilder.create((instance) ->
-            instance.group(
-                    EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(Conditions::player),
-                    EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("projectile").forGetter(Conditions::projectile)
-            ).apply(instance, Conditions::new));
+    public static final Codec<CoconutHitCriterion.Conditions> CODEC = RecordCodecBuilder.create((instance) -> instance.group(EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(Conditions::player), EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("projectile").forGetter(Conditions::projectile)).apply(instance, Conditions::new));
 
     public static Criterion<CoconutHitCriterion.Conditions> create(Optional<ContextAwarePredicate> projectile) {
       return NSCriteria.COCONUT_HIT_CRITERION.get().createCriterion(new CoconutHitCriterion.Conditions(Optional.empty(), projectile));
