@@ -48,19 +48,23 @@ public class NSClient {
     event.register(
             (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
                     blockPos
-            ) : -1, NSBlocks.SUGI.getLeaves().get());
+            ) : -1, NSBlocks.SUGI_TREE_SET.getLeaves().get());
+      event.register(
+              (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
+                      blockPos
+              ) : -1, NSBlocks.COCONUT_TREE_SET.getLeaves().get());
     event.register(
             (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
                     blockPos
-            ) : -1, NSBlocks.MAHOGANY.getLeaves().get());
+            ) : -1, NSBlocks.MAHOGANY_TREE_SET.getLeaves().get());
     event.register(
             (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
                     blockPos
-            ) : -1, NSBlocks.LARCH.getLeaves().get());
+            ) : -1, NSBlocks.LARCH_TREE_SET.getLeaves().get());
     event.register(
             (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageFoliageColor(blockAndTintGetter,
                     blockPos
-            ) : -1, NSBlocks.ASPEN.getLeaves().get());
+            ) : -1, NSBlocks.ASPEN_TREE_SET.getLeaves().get());
     event.register(
             (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter,
                     blockPos
@@ -89,33 +93,34 @@ public class NSClient {
 
   @SubscribeEvent
   public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
-    event.register((stack, tintIndex) -> FoliageColor.getDefaultColor(), NSBlocks.SUGI.getLeaves().get());
-    event.register((stack, tintIndex) -> FoliageColor.getDefaultColor(), NSBlocks.LARCH.getLeaves().get());
-    event.register((stack, tintIndex) -> FoliageColor.getDefaultColor(), NSBlocks.MAHOGANY.getLeaves().get());
-    event.register((stack, tintIndex) -> FoliageColor.getDefaultColor(), NSBlocks.ASPEN.getLeaves().get());
+    event.register((stack, tintIndex) -> FoliageColor.getDefaultColor(), NSBlocks.SUGI_TREE_SET.getLeaves().get());
+    event.register((stack, tintIndex) -> FoliageColor.getDefaultColor(), NSBlocks.COCONUT_TREE_SET.getLeaves().get());
+    event.register((stack, tintIndex) -> FoliageColor.getDefaultColor(), NSBlocks.LARCH_TREE_SET.getLeaves().get());
+    event.register((stack, tintIndex) -> FoliageColor.getDefaultColor(), NSBlocks.MAHOGANY_TREE_SET.getLeaves().get());
+    event.register((stack, tintIndex) -> FoliageColor.getDefaultColor(), NSBlocks.ASPEN_TREE_SET.getLeaves().get());
     event.register((stack, tintIndex) -> GrassColor.getDefaultColor(), NSBlocks.LUSH_FERN.get());
     event.register((stack, tintIndex) -> GrassColor.getDefaultColor(), NSBlocks.LARGE_LUSH_FERN.get());
   }
 
   @SubscribeEvent
   public static void registerClient(FMLClientSetupEvent event) {
-    Sheets.addWoodType(NSBlocks.REDWOOD.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.SUGI.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.WISTERIA.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.FIR.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.WILLOW.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.ASPEN.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.MAPLE.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.CYPRESS.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.OLIVE.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.JOSHUA.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.GHAF.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.PALO_VERDE.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.COCONUT.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.CEDAR.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.LARCH.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.MAHOGANY.getWoodType().get());
-    Sheets.addWoodType(NSBlocks.SAXAUL.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.REDWOOD_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.SUGI_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.WISTERIA_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.FIR_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.WILLOW_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.ASPEN_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.MAPLE_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.CYPRESS_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.OLIVE_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.JOSHUA_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.GHAF_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.PALO_VERDE_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.COCONUT_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.CEDAR_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.LARCH_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.MAHOGANY_WOOD_SET.getWoodType().get());
+    Sheets.addWoodType(NSBlocks.SAXAUL_WOOD_SET.getWoodType().get());
     ItemBlockRenderTypes.setRenderLayer(NSBlocks.PIZZA_BLOCK.get(), RenderType.cutout());
     ItemBlockRenderTypes.setRenderLayer(NSBlocks.LARGE_CALCITE_BUD.get(), RenderType.cutout());
     ItemBlockRenderTypes.setRenderLayer(NSBlocks.SMALL_CALCITE_BUD.get(), RenderType.cutout());
@@ -123,9 +128,6 @@ public class NSClient {
 
     for (DeferredBlock<? extends Block> block : NSRegistryHelper.RenderLayerHashMap.values()) {
       ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout());
-    }
-    for (DeferredBlock<? extends Block> block : NSRegistryHelper.LeavesHashMap.values()) {
-      ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutoutMipped());
     }
 
     ItemBlockRenderTypes.setRenderLayer(NSBlocks.COCONUT_THATCH_CARPET.get(), RenderType.cutout());

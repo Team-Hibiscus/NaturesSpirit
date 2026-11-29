@@ -3,11 +3,8 @@ package net.hibiscus.naturespirit.entity;
 import net.hibiscus.naturespirit.registration.NSBlocks;
 import net.hibiscus.naturespirit.registration.NSEntityTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.entity.vehicle.ChestBoat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
@@ -29,23 +26,23 @@ public class NSChestBoatEntity extends ChestBoat {
     @Override
     public Item getDropItem() {
         return switch (getNSVariant()) {
-            case REDWOOD -> NSBlocks.REDWOOD.getChestBoatItem().get();
-            case SUGI -> NSBlocks.SUGI.getChestBoatItem().get();
-            case WISTERIA -> NSBlocks.WISTERIA.getChestBoatItem().get();
-            case FIR -> NSBlocks.FIR.getChestBoatItem().get();
-            case WILLOW -> NSBlocks.WILLOW.getChestBoatItem().get();
-            case ASPEN -> NSBlocks.ASPEN.getChestBoatItem().get();
-            case MAPLE -> NSBlocks.MAPLE.getChestBoatItem().get();
-            case CYPRESS -> NSBlocks.CYPRESS.getChestBoatItem().get();
-            case OLIVE -> NSBlocks.OLIVE.getChestBoatItem().get();
-            case JOSHUA -> NSBlocks.JOSHUA.getChestBoatItem().get();
-            case GHAF -> NSBlocks.GHAF.getChestBoatItem().get();
-            case PALO_VERDE -> NSBlocks.PALO_VERDE.getChestBoatItem().get();
-            case COCONUT -> NSBlocks.COCONUT.getChestBoatItem().get();
-            case CEDAR -> NSBlocks.CEDAR.getChestBoatItem().get();
-            case LARCH -> NSBlocks.LARCH.getChestBoatItem().get();
-            case MAHOGANY -> NSBlocks.MAHOGANY.getChestBoatItem().get();
-            case SAXAUL -> NSBlocks.SAXAUL.getChestBoatItem().get();
+            case REDWOOD -> NSBlocks.REDWOOD_WOOD_SET.getChestBoatItem().get();
+            case SUGI -> NSBlocks.SUGI_WOOD_SET.getChestBoatItem().get();
+            case WISTERIA -> NSBlocks.WISTERIA_WOOD_SET.getChestBoatItem().get();
+            case FIR -> NSBlocks.FIR_WOOD_SET.getChestBoatItem().get();
+            case WILLOW -> NSBlocks.WILLOW_WOOD_SET.getChestBoatItem().get();
+            case ASPEN -> NSBlocks.ASPEN_WOOD_SET.getChestBoatItem().get();
+            case MAPLE -> NSBlocks.MAPLE_WOOD_SET.getChestBoatItem().get();
+            case CYPRESS -> NSBlocks.CYPRESS_WOOD_SET.getChestBoatItem().get();
+            case OLIVE -> NSBlocks.OLIVE_WOOD_SET.getChestBoatItem().get();
+            case JOSHUA -> NSBlocks.JOSHUA_WOOD_SET.getChestBoatItem().get();
+            case GHAF -> NSBlocks.GHAF_WOOD_SET.getChestBoatItem().get();
+            case PALO_VERDE -> NSBlocks.PALO_VERDE_WOOD_SET.getChestBoatItem().get();
+            case COCONUT -> NSBlocks.COCONUT_WOOD_SET.getChestBoatItem().get();
+            case CEDAR -> NSBlocks.CEDAR_WOOD_SET.getChestBoatItem().get();
+            case LARCH -> NSBlocks.LARCH_WOOD_SET.getChestBoatItem().get();
+            case MAHOGANY -> NSBlocks.MAHOGANY_WOOD_SET.getChestBoatItem().get();
+            case SAXAUL -> NSBlocks.SAXAUL_WOOD_SET.getChestBoatItem().get();
             default -> super.getDropItem();
         };
     }

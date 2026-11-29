@@ -6,10 +6,10 @@ import net.hibiscus.naturespirit.blocks.block_entities.PizzaToppingVariant;
 import net.hibiscus.naturespirit.config.NSConfig;
 import net.hibiscus.naturespirit.registration.*;
 import net.hibiscus.naturespirit.registration.compat.NSArtsAndCraftsCompat;
-import net.hibiscus.naturespirit.registration.sets.WoodSet;
 import net.hibiscus.naturespirit.compat.terrablender.*;
 import net.hibiscus.naturespirit.blocks.NSCauldronBehavior;
 import net.hibiscus.naturespirit.registration.NSVillagers;
+import net.hibiscus.naturespirit.registration.sets.wood_sets.*;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -51,7 +51,7 @@ public class NatureSpirit {
     public NatureSpirit() {
         IEventBus modEventBus = ModLoadingContext.get().getActiveContainer().getEventBus();
         modEventBus.addListener(this::commonSetup);
-        NSBlocks.BLOCKS.register(modEventBus);
+        NSBlocks.registerBlocks(modEventBus);
         NSDataComponents.DATA_COMPONENTS.register(modEventBus);
         NSBlocks.ITEMS.register(modEventBus);
         NSBlocks.BLOCK_ENTITIES.register(modEventBus);
@@ -127,64 +127,65 @@ public class NatureSpirit {
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.BLUE_IRIS.getFlowerBlock().getId(), NSBlocks.BLUE_IRIS.getPottedFlowerBlock());
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.BLACK_IRIS.getFlowerBlock().getId(), NSBlocks.BLACK_IRIS.getPottedFlowerBlock());
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.RUBY_BLOSSOMS.getFlowerBlock().getId(), NSBlocks.RUBY_BLOSSOMS.getPottedFlowerBlock());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.REDWOOD.getSapling().getId(), NSBlocks.REDWOOD.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.SUGI.getSapling().getId(), NSBlocks.SUGI.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.WISTERIA.getPurpleSapling().getId(), NSBlocks.WISTERIA.getPottedPurpleSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.WISTERIA.getWhiteSapling().getId(), NSBlocks.WISTERIA.getPottedWhiteSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.WISTERIA.getBlueSapling().getId(), NSBlocks.WISTERIA.getPottedBlueSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.WISTERIA.getPinkSapling().getId(), NSBlocks.WISTERIA.getPottedPinkSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.FIR.getSapling().getId(), NSBlocks.FIR.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.WILLOW.getSapling().getId(), NSBlocks.WILLOW.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.ASPEN.getSapling().getId(), NSBlocks.ASPEN.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.MAPLE.getRedSapling().getId(), NSBlocks.MAPLE.getPottedRedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.MAPLE.getOrangeSapling().getId(), NSBlocks.MAPLE.getPottedOrangeSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.MAPLE.getYellowSapling().getId(), NSBlocks.MAPLE.getPottedYellowSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.CYPRESS.getSapling().getId(), NSBlocks.CYPRESS.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.OLIVE.getSapling().getId(), NSBlocks.OLIVE.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.JOSHUA.getSapling().getId(), NSBlocks.JOSHUA.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.GHAF.getSapling().getId(), NSBlocks.GHAF.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.PALO_VERDE.getSapling().getId(), NSBlocks.PALO_VERDE.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.CEDAR.getSapling().getId(), NSBlocks.CEDAR.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.LARCH.getSapling().getId(), NSBlocks.LARCH.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.MAHOGANY.getSapling().getId(), NSBlocks.MAHOGANY.getPottedSapling());
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.SAXAUL.getSapling().getId(), NSBlocks.SAXAUL.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.REDWOOD_TREE_SET.getSapling().getId(), NSBlocks.REDWOOD_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.SUGI_TREE_SET.getSapling().getId(), NSBlocks.SUGI_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.PURPLE_WISTERIA_TREE_SET.getSapling().getId(), NSBlocks.PURPLE_WISTERIA_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.WHITE_WISTERIA_TREE_SET.getSapling().getId(), NSBlocks.WHITE_WISTERIA_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.BLUE_WISTERIA_TREE_SET.getSapling().getId(), NSBlocks.BLUE_WISTERIA_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.PINK_WISTERIA_TREE_SET.getSapling().getId(), NSBlocks.PINK_WISTERIA_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.FIR_TREE_SET.getSapling().getId(), NSBlocks.FIR_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.WILLOW_TREE_SET.getSapling().getId(), NSBlocks.WILLOW_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.ASPEN_TREE_SET.getSapling().getId(), NSBlocks.ASPEN_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.RED_MAPLE_TREE_SET.getSapling().getId(), NSBlocks.RED_MAPLE_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.ORANGE_MAPLE_TREE_SET.getSapling().getId(), NSBlocks.ORANGE_MAPLE_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.YELLOW_MAPLE_TREE_SET.getSapling().getId(), NSBlocks.YELLOW_MAPLE_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.CYPRESS_TREE_SET.getSapling().getId(), NSBlocks.CYPRESS_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.OLIVE_TREE_SET.getSapling().getId(), NSBlocks.OLIVE_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.JOSHUA_TREE_SET.getSapling().getId(), NSBlocks.JOSHUA_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.GHAF_TREE_SET.getSapling().getId(), NSBlocks.GHAF_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.PALO_VERDE_TREE_SET.getSapling().getId(), NSBlocks.PALO_VERDE_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.CEDAR_TREE_SET.getSapling().getId(), NSBlocks.CEDAR_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.LARCH_TREE_SET.getSapling().getId(), NSBlocks.LARCH_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.MAHOGANY_TREE_SET.getSapling().getId(), NSBlocks.MAHOGANY_TREE_SET.getPottedSapling());
+            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(NSBlocks.SAXAUL_TREE_SET.getSapling().getId(), NSBlocks.SAXAUL_TREE_SET.getPottedSapling());
+
             NSCauldronBehavior.registerBehavior();
 
             HashMap<Block, Block> strippables = new HashMap<>(AxeItem.STRIPPABLES);
-            strippables.put(NSBlocks.REDWOOD.getLog().get(), NSBlocks.REDWOOD.getStrippedLog().get());
-            strippables.put(NSBlocks.SUGI.getLog().get(), NSBlocks.SUGI.getStrippedLog().get());
-            strippables.put(NSBlocks.WISTERIA.getLog().get(), NSBlocks.WISTERIA.getStrippedLog().get());
-            strippables.put(NSBlocks.FIR.getLog().get(), NSBlocks.FIR.getStrippedLog().get());
-            strippables.put(NSBlocks.WILLOW.getLog().get(), NSBlocks.WILLOW.getStrippedLog().get());
-            strippables.put(NSBlocks.ASPEN.getLog().get(), NSBlocks.ASPEN.getStrippedLog().get());
-            strippables.put(NSBlocks.MAPLE.getLog().get(), NSBlocks.MAPLE.getStrippedLog().get());
-            strippables.put(NSBlocks.CYPRESS.getLog().get(), NSBlocks.CYPRESS.getStrippedLog().get());
-            strippables.put(NSBlocks.OLIVE.getLog().get(), NSBlocks.OLIVE.getStrippedLog().get());
-            strippables.put(NSBlocks.GHAF.getLog().get(), NSBlocks.GHAF.getStrippedLog().get());
-            strippables.put(NSBlocks.PALO_VERDE.getLog().get(), NSBlocks.PALO_VERDE.getStrippedLog().get());
-            strippables.put(NSBlocks.CEDAR.getLog().get(), NSBlocks.CEDAR.getStrippedLog().get());
-            strippables.put(NSBlocks.COCONUT.getLog().get(), NSBlocks.COCONUT.getStrippedLog().get());
-            strippables.put(NSBlocks.LARCH.getLog().get(), NSBlocks.LARCH.getStrippedLog().get());
-            strippables.put(NSBlocks.MAHOGANY.getLog().get(), NSBlocks.MAHOGANY.getStrippedLog().get());
-            strippables.put(NSBlocks.SAXAUL.getLog().get(), NSBlocks.SAXAUL.getStrippedLog().get());
-            strippables.put(NSBlocks.REDWOOD.getWood().get(), NSBlocks.REDWOOD.getStrippedWood().get());
-            strippables.put(NSBlocks.SUGI.getWood().get(), NSBlocks.SUGI.getStrippedWood().get());
-            strippables.put(NSBlocks.WISTERIA.getWood().get(), NSBlocks.WISTERIA.getStrippedWood().get());
-            strippables.put(NSBlocks.FIR.getWood().get(), NSBlocks.FIR.getStrippedWood().get());
-            strippables.put(NSBlocks.WILLOW.getWood().get(), NSBlocks.WILLOW.getStrippedWood().get());
-            strippables.put(NSBlocks.ASPEN.getWood().get(), NSBlocks.ASPEN.getStrippedWood().get());
-            strippables.put(NSBlocks.MAPLE.getWood().get(), NSBlocks.MAPLE.getStrippedWood().get());
-            strippables.put(NSBlocks.CYPRESS.getWood().get(), NSBlocks.CYPRESS.getStrippedWood().get());
-            strippables.put(NSBlocks.OLIVE.getWood().get(), NSBlocks.OLIVE.getStrippedWood().get());
-            strippables.put(NSBlocks.GHAF.getWood().get(), NSBlocks.GHAF.getStrippedWood().get());
-            strippables.put(NSBlocks.PALO_VERDE.getWood().get(), NSBlocks.PALO_VERDE.getStrippedWood().get());
-            strippables.put(NSBlocks.CEDAR.getWood().get(), NSBlocks.CEDAR.getStrippedWood().get());
-            strippables.put(NSBlocks.COCONUT.getWood().get(), NSBlocks.COCONUT.getStrippedWood().get());
-            strippables.put(NSBlocks.LARCH.getWood().get(), NSBlocks.LARCH.getStrippedWood().get());
-            strippables.put(NSBlocks.MAHOGANY.getWood().get(), NSBlocks.MAHOGANY.getStrippedWood().get());
-            strippables.put(NSBlocks.SAXAUL.getWood().get(), NSBlocks.SAXAUL.getStrippedWood().get());
+            strippables.put(NSBlocks.REDWOOD_WOOD_SET.getLog().get(), NSBlocks.REDWOOD_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.SUGI_WOOD_SET.getLog().get(), NSBlocks.SUGI_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.WISTERIA_WOOD_SET.getLog().get(), NSBlocks.WISTERIA_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.FIR_WOOD_SET.getLog().get(), NSBlocks.FIR_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.WILLOW_WOOD_SET.getLog().get(), NSBlocks.WILLOW_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.ASPEN_WOOD_SET.getLog().get(), NSBlocks.ASPEN_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.MAPLE_WOOD_SET.getLog().get(), NSBlocks.MAPLE_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.CYPRESS_WOOD_SET.getLog().get(), NSBlocks.CYPRESS_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.OLIVE_WOOD_SET.getLog().get(), NSBlocks.OLIVE_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.GHAF_WOOD_SET.getLog().get(), NSBlocks.GHAF_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.PALO_VERDE_WOOD_SET.getLog().get(), NSBlocks.PALO_VERDE_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.CEDAR_WOOD_SET.getLog().get(), NSBlocks.CEDAR_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.COCONUT_WOOD_SET.getLog().get(), NSBlocks.COCONUT_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.LARCH_WOOD_SET.getLog().get(), NSBlocks.LARCH_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.MAHOGANY_WOOD_SET.getLog().get(), NSBlocks.MAHOGANY_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.SAXAUL_WOOD_SET.getLog().get(), NSBlocks.SAXAUL_WOOD_SET.getStrippedLog().get());
+            strippables.put(NSBlocks.REDWOOD_WOOD_SET.getWood().get(), NSBlocks.REDWOOD_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.SUGI_WOOD_SET.getWood().get(), NSBlocks.SUGI_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.WISTERIA_WOOD_SET.getWood().get(), NSBlocks.WISTERIA_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.FIR_WOOD_SET.getWood().get(), NSBlocks.FIR_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.WILLOW_WOOD_SET.getWood().get(), NSBlocks.WILLOW_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.ASPEN_WOOD_SET.getWood().get(), NSBlocks.ASPEN_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.MAPLE_WOOD_SET.getWood().get(), NSBlocks.MAPLE_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.CYPRESS_WOOD_SET.getWood().get(), NSBlocks.CYPRESS_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.OLIVE_WOOD_SET.getWood().get(), NSBlocks.OLIVE_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.GHAF_WOOD_SET.getWood().get(), NSBlocks.GHAF_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.PALO_VERDE_WOOD_SET.getWood().get(), NSBlocks.PALO_VERDE_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.CEDAR_WOOD_SET.getWood().get(), NSBlocks.CEDAR_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.COCONUT_WOOD_SET.getWood().get(), NSBlocks.COCONUT_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.LARCH_WOOD_SET.getWood().get(), NSBlocks.LARCH_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.MAHOGANY_WOOD_SET.getWood().get(), NSBlocks.MAHOGANY_WOOD_SET.getStrippedWood().get());
+            strippables.put(NSBlocks.SAXAUL_WOOD_SET.getWood().get(), NSBlocks.SAXAUL_WOOD_SET.getStrippedWood().get());
             strippables.put(NSBlocks.ALLUAUDIA_BUNDLE.get(), NSBlocks.STRIPPED_ALLUAUDIA_BUNDLE.get());
-            strippables.put(NSBlocks.JOSHUA.getBundle().get(), NSBlocks.JOSHUA.getStrippedBundle().get());
+            strippables.put(NSBlocks.JOSHUA_WOOD_SET.getBundle().get(), NSBlocks.JOSHUA_WOOD_SET.getStrippedBundle().get());
             AxeItem.STRIPPABLES = strippables;
         });
     }
@@ -207,103 +208,103 @@ public class NatureSpirit {
         genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 1), new ItemStack(NSBlocks.ANEMONE.getFlowerBlock().get(), 2), 12, 1, 0.5F));
         genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 1), new ItemStack(NSBlocks.LOTUS_FLOWER_ITEM.get(), 2), 12, 1, 0.5F));
 
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.REDWOOD.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.SUGI.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.WISTERIA.getPurpleSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.WISTERIA.getWhiteSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.WISTERIA.getBlueSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.WISTERIA.getPinkSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.FIR.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.WILLOW.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.ASPEN.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.MAPLE.getRedSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.MAPLE.getOrangeSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.MAPLE.getYellowSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.CYPRESS.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.OLIVE.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.JOSHUA.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.GHAF.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.PALO_VERDE.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.CEDAR.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.LARCH.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.MAHOGANY.getSapling().get(), 5), 8, 1, 0.5F));
-        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.SAXAUL.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.REDWOOD_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.SUGI_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.PURPLE_WISTERIA_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.WHITE_WISTERIA_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.BLUE_WISTERIA_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.PINK_WISTERIA_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.FIR_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.WILLOW_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.ASPEN_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.RED_MAPLE_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.ORANGE_MAPLE_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.YELLOW_MAPLE_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.CYPRESS_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.OLIVE_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.JOSHUA_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.GHAF_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.PALO_VERDE_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.CEDAR_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.LARCH_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.MAHOGANY_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
+        genericTrades.add((pTrader, pRandom) -> new MerchantOffer(new ItemCost(Items.EMERALD, 5), new ItemStack(NSBlocks.SAXAUL_TREE_SET.getSapling().get(), 5), 8, 1, 0.5F));
     }
 
     public void blockTypes(BlockEntityTypeAddBlocksEvent event) {
         event.modify(BlockEntityType.SIGN,
-            NSBlocks.REDWOOD.getSign().get(),
-            NSBlocks.REDWOOD.getWallSign().get(),
-            NSBlocks.SUGI.getSign().get(),
-            NSBlocks.SUGI.getWallSign().get(),
-            NSBlocks.WISTERIA.getSign().get(),
-            NSBlocks.WISTERIA.getWallSign().get(),
-            NSBlocks.FIR.getSign().get(),
-            NSBlocks.FIR.getWallSign().get(),
-            NSBlocks.WILLOW.getSign().get(),
-            NSBlocks.WILLOW.getWallSign().get(),
-            NSBlocks.ASPEN.getSign().get(),
-            NSBlocks.ASPEN.getWallSign().get(),
-            NSBlocks.MAPLE.getSign().get(),
-            NSBlocks.MAPLE.getWallSign().get(),
-            NSBlocks.CYPRESS.getSign().get(),
-            NSBlocks.CYPRESS.getWallSign().get(),
-            NSBlocks.OLIVE.getSign().get(),
-            NSBlocks.OLIVE.getWallSign().get(),
-            NSBlocks.JOSHUA.getSign().get(),
-            NSBlocks.JOSHUA.getWallSign().get(),
-            NSBlocks.GHAF.getSign().get(),
-            NSBlocks.GHAF.getWallSign().get(),
-            NSBlocks.PALO_VERDE.getSign().get(),
-            NSBlocks.PALO_VERDE.getWallSign().get(),
-            NSBlocks.COCONUT.getSign().get(),
-            NSBlocks.COCONUT.getWallSign().get(),
-            NSBlocks.CEDAR.getSign().get(),
-            NSBlocks.CEDAR.getWallSign().get(),
-            NSBlocks.LARCH.getSign().get(),
-            NSBlocks.LARCH.getWallSign().get(),
-            NSBlocks.MAHOGANY.getSign().get(),
-            NSBlocks.MAHOGANY.getWallSign().get(),
-            NSBlocks.SAXAUL.getSign().get(),
-            NSBlocks.SAXAUL.getWallSign().get(),
+            NSBlocks.REDWOOD_WOOD_SET.getSign().get(),
+            NSBlocks.REDWOOD_WOOD_SET.getWallSign().get(),
+            NSBlocks.SUGI_WOOD_SET.getSign().get(),
+            NSBlocks.SUGI_WOOD_SET.getWallSign().get(),
+            NSBlocks.WISTERIA_WOOD_SET.getSign().get(),
+            NSBlocks.WISTERIA_WOOD_SET.getWallSign().get(),
+            NSBlocks.FIR_WOOD_SET.getSign().get(),
+            NSBlocks.FIR_WOOD_SET.getWallSign().get(),
+            NSBlocks.WILLOW_WOOD_SET.getSign().get(),
+            NSBlocks.WILLOW_WOOD_SET.getWallSign().get(),
+            NSBlocks.ASPEN_WOOD_SET.getSign().get(),
+            NSBlocks.ASPEN_WOOD_SET.getWallSign().get(),
+            NSBlocks.MAPLE_WOOD_SET.getSign().get(),
+            NSBlocks.MAPLE_WOOD_SET.getWallSign().get(),
+            NSBlocks.CYPRESS_WOOD_SET.getSign().get(),
+            NSBlocks.CYPRESS_WOOD_SET.getWallSign().get(),
+            NSBlocks.OLIVE_WOOD_SET.getSign().get(),
+            NSBlocks.OLIVE_WOOD_SET.getWallSign().get(),
+            NSBlocks.JOSHUA_WOOD_SET.getSign().get(),
+            NSBlocks.JOSHUA_WOOD_SET.getWallSign().get(),
+            NSBlocks.GHAF_WOOD_SET.getSign().get(),
+            NSBlocks.GHAF_WOOD_SET.getWallSign().get(),
+            NSBlocks.PALO_VERDE_WOOD_SET.getSign().get(),
+            NSBlocks.PALO_VERDE_WOOD_SET.getWallSign().get(),
+            NSBlocks.COCONUT_WOOD_SET.getSign().get(),
+            NSBlocks.COCONUT_WOOD_SET.getWallSign().get(),
+            NSBlocks.CEDAR_WOOD_SET.getSign().get(),
+            NSBlocks.CEDAR_WOOD_SET.getWallSign().get(),
+            NSBlocks.LARCH_WOOD_SET.getSign().get(),
+            NSBlocks.LARCH_WOOD_SET.getWallSign().get(),
+            NSBlocks.MAHOGANY_WOOD_SET.getSign().get(),
+            NSBlocks.MAHOGANY_WOOD_SET.getWallSign().get(),
+            NSBlocks.SAXAUL_WOOD_SET.getSign().get(),
+            NSBlocks.SAXAUL_WOOD_SET.getWallSign().get(),
             NSBlocks.PAPER_SIGN.get(),
             NSBlocks.PAPER_WALL_SIGN.get()
         );
         event.modify(BlockEntityType.HANGING_SIGN,
-                NSBlocks.REDWOOD.getHangingSign().get(),
-                NSBlocks.REDWOOD.getHangingWallSign().get(),
-                NSBlocks.SUGI.getHangingSign().get(),
-                NSBlocks.SUGI.getHangingWallSign().get(),
-                NSBlocks.WISTERIA.getHangingSign().get(),
-                NSBlocks.WISTERIA.getHangingWallSign().get(),
-                NSBlocks.FIR.getHangingSign().get(),
-                NSBlocks.FIR.getHangingWallSign().get(),
-                NSBlocks.WILLOW.getHangingSign().get(),
-                NSBlocks.WILLOW.getHangingWallSign().get(),
-                NSBlocks.ASPEN.getHangingSign().get(),
-                NSBlocks.ASPEN.getHangingWallSign().get(),
-                NSBlocks.MAPLE.getHangingSign().get(),
-                NSBlocks.MAPLE.getHangingWallSign().get(),
-                NSBlocks.CYPRESS.getHangingSign().get(),
-                NSBlocks.CYPRESS.getHangingWallSign().get(),
-                NSBlocks.OLIVE.getHangingSign().get(),
-                NSBlocks.OLIVE.getHangingWallSign().get(),
-                NSBlocks.JOSHUA.getHangingSign().get(),
-                NSBlocks.JOSHUA.getHangingWallSign().get(),
-                NSBlocks.GHAF.getHangingSign().get(),
-                NSBlocks.GHAF.getHangingWallSign().get(),
-                NSBlocks.PALO_VERDE.getHangingSign().get(),
-                NSBlocks.PALO_VERDE.getHangingWallSign().get(),
-                NSBlocks.COCONUT.getHangingSign().get(),
-                NSBlocks.COCONUT.getHangingWallSign().get(),
-                NSBlocks.CEDAR.getHangingSign().get(),
-                NSBlocks.CEDAR.getHangingWallSign().get(),
-                NSBlocks.LARCH.getHangingSign().get(),
-                NSBlocks.LARCH.getHangingWallSign().get(),
-                NSBlocks.MAHOGANY.getHangingSign().get(),
-                NSBlocks.MAHOGANY.getHangingWallSign().get(),
-                NSBlocks.SAXAUL.getHangingSign().get(),
-                NSBlocks.SAXAUL.getHangingWallSign().get(),
+                NSBlocks.REDWOOD_WOOD_SET.getHangingSign().get(),
+                NSBlocks.REDWOOD_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.SUGI_WOOD_SET.getHangingSign().get(),
+                NSBlocks.SUGI_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.WISTERIA_WOOD_SET.getHangingSign().get(),
+                NSBlocks.WISTERIA_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.FIR_WOOD_SET.getHangingSign().get(),
+                NSBlocks.FIR_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.WILLOW_WOOD_SET.getHangingSign().get(),
+                NSBlocks.WILLOW_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.ASPEN_WOOD_SET.getHangingSign().get(),
+                NSBlocks.ASPEN_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.MAPLE_WOOD_SET.getHangingSign().get(),
+                NSBlocks.MAPLE_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.CYPRESS_WOOD_SET.getHangingSign().get(),
+                NSBlocks.CYPRESS_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.OLIVE_WOOD_SET.getHangingSign().get(),
+                NSBlocks.OLIVE_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.JOSHUA_WOOD_SET.getHangingSign().get(),
+                NSBlocks.JOSHUA_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.GHAF_WOOD_SET.getHangingSign().get(),
+                NSBlocks.GHAF_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.PALO_VERDE_WOOD_SET.getHangingSign().get(),
+                NSBlocks.PALO_VERDE_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.COCONUT_WOOD_SET.getHangingSign().get(),
+                NSBlocks.COCONUT_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.CEDAR_WOOD_SET.getHangingSign().get(),
+                NSBlocks.CEDAR_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.LARCH_WOOD_SET.getHangingSign().get(),
+                NSBlocks.LARCH_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.MAHOGANY_WOOD_SET.getHangingSign().get(),
+                NSBlocks.MAHOGANY_WOOD_SET.getHangingWallSign().get(),
+                NSBlocks.SAXAUL_WOOD_SET.getHangingSign().get(),
+                NSBlocks.SAXAUL_WOOD_SET.getHangingWallSign().get(),
                 NSBlocks.PAPER_HANGING_SIGN.get(),
                 NSBlocks.PAPER_WALL_HANGING_SIGN.get()
         );
@@ -314,25 +315,29 @@ public class NatureSpirit {
             ArrayList<ItemLike> wood = new ArrayList<>();
             wood.add(Items.BAMBOO_BUTTON);
             for(WoodSet woodset: NSBlocks.getWoodSets()) {
-                wood.add(woodset.getLog().get());
-                if (woodset.getWoodPreset() == WoodSet.WoodPreset.JOSHUA) {
-                    wood.addAll(List.of(woodset.getBundle().get(), woodset.getStrippedLog().get(), woodset.getStrippedBundle().get(), woodset.getPlanks().get()));
-                } else if (!woodset.hasBark()) {
-                    wood.addAll(List.of(woodset.getStrippedLog().get(), woodset.getPlanks().get()));
-                } else {
-                    wood.addAll(List.of(woodset.getWood().get(), woodset.getStrippedLog().get(), woodset.getStrippedWood().get(), woodset.getPlanks().get()));
+                if (woodset instanceof LogWoodSet logWoodSet) {
+
+                    wood.add(logWoodSet.getLog().get());
+
+                    if (logWoodSet instanceof BarkWoodSet barkWoodSet) {
+                        wood.addAll(List.of(barkWoodSet.getWood().get(), barkWoodSet.getStrippedLog().get(), barkWoodSet.getStrippedWood().get()));
+                    } else {
+                        wood.add(logWoodSet.getStrippedLog().get());
+                    }
+
+                } else if (woodset instanceof JoshuaWoodSet joshuaWoodSet) {
+                    wood.addAll(List.of(joshuaWoodSet.getJoshuaLog(), joshuaWoodSet.getBundle().get(), joshuaWoodSet.getStrippedJoshuaLog().get(), joshuaWoodSet.getStrippedBundle().get()));
                 }
-                if (woodset.hasMosaic()) {
-                    wood.addAll(List.of(woodset.getMosaic().get(), woodset.getStairs().get(), woodset.getMosaicStairs().get(), woodset.getSlab().get(), woodset.getMosaicSlab().get(),
-                            woodset.getFence().get(), woodset.getFenceGate().get(),
-                            woodset.getDoor().get(), woodset.getTrapDoor().get(),
-                            woodset.getPressurePlate().get(), woodset.getButton().get()));
+
+                wood.add(woodset.getPlanks().get());
+
+                if (woodset instanceof Mosaic mosaic) {
+                    wood.addAll(List.of(mosaic.getMosaic().get(), woodset.getStairs().get(), mosaic.getMosaicStairs().get(), woodset.getSlab().get(), mosaic.getMosaicSlab().get()));
                 } else {
-                    wood.addAll(List.of(woodset.getStairs().get(), woodset.getSlab().get(),
-                            woodset.getFence().get(), woodset.getFenceGate().get(),
-                            woodset.getDoor().get(), woodset.getTrapDoor().get(),
-                            woodset.getPressurePlate().get(), woodset.getButton().get()));
+                    wood.addAll(List.of(woodset.getStairs().get(), woodset.getSlab().get()));
                 }
+
+                wood.addAll(List.of(woodset.getFence().get(), woodset.getFenceGate().get(), woodset.getDoor().get(), woodset.getTrapDoor().get(), woodset.getPressurePlate().get(), woodset.getButton().get()));
             }
             addAllAfterFirst(event, wood, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             addAllAfterFirst(event, new ArrayList<> (List.of(Items.WARPED_BUTTON, NSBlocks.PAPER_BLOCK, NSBlocks.PAPER_PANEL, NSBlocks.PAPER_DOOR, NSBlocks.PAPER_TRAPDOOR, NSBlocks.FRAMED_PAPER_BLOCK, NSBlocks.FRAMED_PAPER_PANEL, NSBlocks.FRAMED_PAPER_DOOR, NSBlocks.FRAMED_PAPER_TRAPDOOR, NSBlocks.BLOOMING_PAPER_BLOCK, NSBlocks.BLOOMING_PAPER_PANEL, NSBlocks.BLOOMING_PAPER_DOOR, NSBlocks.BLOOMING_PAPER_TRAPDOOR, NSBlocks.XERIC_THATCH, NSBlocks.XERIC_THATCH_STAIRS, NSBlocks.XERIC_THATCH_SLAB, NSBlocks.XERIC_THATCH_CARPET, NSBlocks.COCONUT_THATCH, NSBlocks.COCONUT_THATCH_STAIRS, NSBlocks.COCONUT_THATCH_SLAB, NSBlocks.COCONUT_THATCH_CARPET, NSBlocks.EVERGREEN_THATCH, NSBlocks.EVERGREEN_THATCH_STAIRS, NSBlocks.EVERGREEN_THATCH_SLAB, NSBlocks.EVERGREEN_THATCH_CARPET)), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
@@ -397,23 +402,23 @@ public class NatureSpirit {
             event.insertAfter(NSBlocks.CUT_PINK_SANDSTONE.get().asItem().getDefaultInstance(), NSBlocks.CUT_PINK_SANDSTONE_SLAB.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
-            event.insertAfter(Items.CHERRY_LOG.getDefaultInstance(), NSBlocks.REDWOOD.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.REDWOOD.getLog().get().asItem().getDefaultInstance(), NSBlocks.SUGI.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.SUGI.getLog().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.WISTERIA.getLog().get().asItem().getDefaultInstance(), NSBlocks.FIR.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.FIR.getLog().get().asItem().getDefaultInstance(), NSBlocks.WILLOW.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.WILLOW.getLog().get().asItem().getDefaultInstance(), NSBlocks.ASPEN.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.ASPEN.getLog().get().asItem().getDefaultInstance(), NSBlocks.MAPLE.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.MAPLE.getLog().get().asItem().getDefaultInstance(), NSBlocks.CYPRESS.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.CYPRESS.getLog().get().asItem().getDefaultInstance(), NSBlocks.OLIVE.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.OLIVE.getLog().get().asItem().getDefaultInstance(), NSBlocks.JOSHUA.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.JOSHUA.getLog().get().asItem().getDefaultInstance(), NSBlocks.GHAF.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.GHAF.getLog().get().asItem().getDefaultInstance(), NSBlocks.PALO_VERDE.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.PALO_VERDE.getLog().get().asItem().getDefaultInstance(), NSBlocks.COCONUT.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.COCONUT.getLog().get().asItem().getDefaultInstance(), NSBlocks.CEDAR.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.CEDAR.getLog().get().asItem().getDefaultInstance(), NSBlocks.LARCH.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.LARCH.getLog().get().asItem().getDefaultInstance(), NSBlocks.MAHOGANY.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
-            event.insertAfter(NSBlocks.MAHOGANY.getLog().get().asItem().getDefaultInstance(), NSBlocks.SAXAUL.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(Items.CHERRY_LOG.getDefaultInstance(), NSBlocks.REDWOOD_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.REDWOOD_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.SUGI_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.SUGI_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.WISTERIA_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.FIR_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.FIR_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.WILLOW_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.WILLOW_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.ASPEN_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.ASPEN_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.MAPLE_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.MAPLE_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.CYPRESS_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.CYPRESS_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.OLIVE_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.OLIVE_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get().asItem().getDefaultInstance(), NSBlocks.GHAF_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.GHAF_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.PALO_VERDE_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.PALO_VERDE_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.COCONUT_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.COCONUT_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.CEDAR_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.CEDAR_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.LARCH_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.LARCH_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.MAHOGANY_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
+            event.insertAfter(NSBlocks.MAHOGANY_WOOD_SET.getLog().get().asItem().getDefaultInstance(), NSBlocks.SAXAUL_WOOD_SET.getLog().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
 
             event.insertAfter(Items.GOLD_ORE.getDefaultInstance(), NSBlocks.CHERT_GOLD_ORE.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.IRON_ORE.getDefaultInstance(), NSBlocks.CHERT_IRON_ORE.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
@@ -442,11 +447,11 @@ public class NatureSpirit {
             event.insertAfter(Items.SHROOMLIGHT.getDefaultInstance(), NSBlocks.DESERT_TURNIP_ROOT_BLOCK.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(NSBlocks.DESERT_TURNIP_ROOT_BLOCK.get().asItem().getDefaultInstance(), NSBlocks.DESERT_TURNIP_BLOCK.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-            event.insertAfter(Items.VINE.getDefaultInstance(), NSBlocks.WILLOW.getVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WILLOW.getVines().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getWhiteVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getWhiteVines().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getBlueVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getBlueVines().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPinkVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getPinkVines().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPurpleVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.VINE.getDefaultInstance(), NSBlocks.WILLOW_TREE_SET.getVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WILLOW_TREE_SET.getVines().get().asItem().getDefaultInstance(), NSBlocks.WHITE_WISTERIA_TREE_SET.getVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WHITE_WISTERIA_TREE_SET.getVines().get().asItem().getDefaultInstance(), NSBlocks.BLUE_WISTERIA_TREE_SET.getVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.BLUE_WISTERIA_TREE_SET.getVines().get().asItem().getDefaultInstance(), NSBlocks.PINK_WISTERIA_TREE_SET.getVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PINK_WISTERIA_TREE_SET.getVines().get().asItem().getDefaultInstance(), NSBlocks.PURPLE_WISTERIA_TREE_SET.getVines().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.CACTUS.getDefaultInstance(), NSBlocks.ALLUAUDIA.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(NSBlocks.ALLUAUDIA.get().asItem().getDefaultInstance(), NSBlocks.ALLUAUDIA_BUNDLE.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
@@ -522,99 +527,99 @@ public class NatureSpirit {
             event.insertAfter(NSBlocks.LUSH_FERN.get().asItem().getDefaultInstance(), NSBlocks.MELIC_GRASS.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(NSBlocks.MELIC_GRASS.get().asItem().getDefaultInstance(), NSBlocks.FRIGID_GRASS.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-            event.insertAfter(Items.CHERRY_LEAVES.getDefaultInstance(), NSBlocks.REDWOOD.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.REDWOOD.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.REDWOOD.getFrostyLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.REDWOOD.getFrostyLeaves().get().asItem().getDefaultInstance(), NSBlocks.SUGI.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.SUGI.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPurpleLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getPurpleLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getWhiteLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getWhiteLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getBlueLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getBlueLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPinkLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getPinkLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPartPurpleLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getPartPurpleLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPartWhiteLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getPartWhiteLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPartBlueLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getPartBlueLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPartPinkLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getPartPinkLeaves().get().asItem().getDefaultInstance(), NSBlocks.FIR.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.FIR.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.FIR.getFrostyLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.FIR.getFrostyLeaves().get().asItem().getDefaultInstance(), NSBlocks.WILLOW.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WILLOW.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.ASPEN.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.ASPEN.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.ASPEN.getYellowLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.ASPEN.getYellowLeaves().get().asItem().getDefaultInstance(), NSBlocks.MAPLE.getRedLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getRedLeaves().get().asItem().getDefaultInstance(), NSBlocks.MAPLE.getOrangeLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getOrangeLeaves().get().asItem().getDefaultInstance(), NSBlocks.MAPLE.getYellowLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getYellowLeaves().get().asItem().getDefaultInstance(), NSBlocks.CYPRESS.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CYPRESS.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.OLIVE.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.OLIVE.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.JOSHUA.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.JOSHUA.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.GHAF.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.GHAF.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.PALO_VERDE.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.PALO_VERDE.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.CEDAR.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CEDAR.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.COCONUT.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.COCONUT.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.LARCH.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.LARCH.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.MAHOGANY.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAHOGANY.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.SAXAUL.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.CHERRY_LEAVES.getDefaultInstance(), NSBlocks.REDWOOD_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.REDWOOD_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.REDWOOD_TREE_SET.getFrostyLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.REDWOOD_TREE_SET.getFrostyLeaves().get().asItem().getDefaultInstance(), NSBlocks.SUGI_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.SUGI_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA_LEAVES.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WISTERIA_LEAVES.get().asItem().getDefaultInstance(), NSBlocks.PURPLE_WISTERIA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PURPLE_WISTERIA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.WHITE_WISTERIA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WHITE_WISTERIA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.BLUE_WISTERIA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.BLUE_WISTERIA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.PINK_WISTERIA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PINK_WISTERIA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.PURPLE_WISTERIA_TREE_SET.getPartLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PURPLE_WISTERIA_TREE_SET.getPartLeaves().get().asItem().getDefaultInstance(), NSBlocks.WHITE_WISTERIA_TREE_SET.getPartLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WHITE_WISTERIA_TREE_SET.getPartLeaves().get().asItem().getDefaultInstance(), NSBlocks.BLUE_WISTERIA_TREE_SET.getPartLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.BLUE_WISTERIA_TREE_SET.getPartLeaves().get().asItem().getDefaultInstance(), NSBlocks.PINK_WISTERIA_TREE_SET.getPartLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PINK_WISTERIA_TREE_SET.getPartLeaves().get().asItem().getDefaultInstance(), NSBlocks.FIR_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.FIR_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.FIR_TREE_SET.getFrostyLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.FIR_TREE_SET.getFrostyLeaves().get().asItem().getDefaultInstance(), NSBlocks.WILLOW_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WILLOW_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.ASPEN_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.ASPEN_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.YELLOW_ASPEN_LEAVES.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.YELLOW_ASPEN_LEAVES.get().asItem().getDefaultInstance(), NSBlocks.RED_MAPLE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.RED_MAPLE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.ORANGE_MAPLE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.ORANGE_MAPLE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.YELLOW_MAPLE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.YELLOW_MAPLE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.CYPRESS_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CYPRESS_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.OLIVE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.OLIVE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.JOSHUA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.JOSHUA_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.GHAF_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.GHAF_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.PALO_VERDE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PALO_VERDE_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.CEDAR_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CEDAR_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.COCONUT_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.COCONUT_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.LARCH_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.LARCH_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.MAHOGANY_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAHOGANY_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), NSBlocks.SAXAUL_TREE_SET.getLeaves().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-            event.insertAfter(Items.CHERRY_SAPLING.getDefaultInstance(), NSBlocks.REDWOOD.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.REDWOOD.getSapling().get().asItem().getDefaultInstance(), NSBlocks.SUGI.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.SUGI.getSapling().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPurpleSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getPurpleSapling().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getWhiteSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getWhiteSapling().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getBlueSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getBlueSapling().get().asItem().getDefaultInstance(), NSBlocks.WISTERIA.getPinkSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getPinkSapling().get().asItem().getDefaultInstance(), NSBlocks.FIR.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.FIR.getSapling().get().asItem().getDefaultInstance(), NSBlocks.WILLOW.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WILLOW.getSapling().get().asItem().getDefaultInstance(), NSBlocks.ASPEN.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.ASPEN.getSapling().get().asItem().getDefaultInstance(), NSBlocks.MAPLE.getRedSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getRedSapling().get().asItem().getDefaultInstance(), NSBlocks.MAPLE.getOrangeSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getOrangeSapling().get().asItem().getDefaultInstance(), NSBlocks.MAPLE.getYellowSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getYellowSapling().get().asItem().getDefaultInstance(), NSBlocks.CYPRESS.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CYPRESS.getSapling().get().asItem().getDefaultInstance(), NSBlocks.OLIVE.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.OLIVE.getSapling().get().asItem().getDefaultInstance(), NSBlocks.JOSHUA.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.JOSHUA.getSapling().get().asItem().getDefaultInstance(), NSBlocks.GHAF.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.GHAF.getSapling().get().asItem().getDefaultInstance(), NSBlocks.PALO_VERDE.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.PALO_VERDE.getSapling().get().asItem().getDefaultInstance(), NSBlocks.CEDAR.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CEDAR.getSapling().get().asItem().getDefaultInstance(), NSBlocks.LARCH.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.LARCH.getSapling().get().asItem().getDefaultInstance(), NSBlocks.MAHOGANY.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAHOGANY.getSapling().get().asItem().getDefaultInstance(), NSBlocks.SAXAUL.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.SAXAUL.getSapling().get().asItem().getDefaultInstance(), NSBlocks.COCONUT_SPROUT.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.CHERRY_SAPLING.getDefaultInstance(), NSBlocks.REDWOOD_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.REDWOOD_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.SUGI_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.SUGI_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.PURPLE_WISTERIA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PURPLE_WISTERIA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.WHITE_WISTERIA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WHITE_WISTERIA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.BLUE_WISTERIA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.BLUE_WISTERIA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.PINK_WISTERIA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PINK_WISTERIA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.FIR_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.FIR_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.WILLOW_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WILLOW_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.ASPEN_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.ASPEN_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.RED_MAPLE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.RED_MAPLE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.ORANGE_MAPLE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.ORANGE_MAPLE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.YELLOW_MAPLE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.YELLOW_MAPLE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.CYPRESS_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CYPRESS_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.OLIVE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.OLIVE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.JOSHUA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.JOSHUA_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.GHAF_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.GHAF_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.PALO_VERDE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PALO_VERDE_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.CEDAR_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CEDAR_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.LARCH_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.LARCH_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.MAHOGANY_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAHOGANY_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.SAXAUL_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.SAXAUL_TREE_SET.getSapling().get().asItem().getDefaultInstance(), NSBlocks.COCONUT_TREE_SET.getSapling().get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.AMETHYST_CLUSTER.getDefaultInstance(), NSBlocks.SMALL_CALCITE_BUD.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(NSBlocks.SMALL_CALCITE_BUD.get().asItem().getDefaultInstance(), NSBlocks.LARGE_CALCITE_BUD.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(NSBlocks.LARGE_CALCITE_BUD.get().asItem().getDefaultInstance(), NSBlocks.CALCITE_CLUSTER.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.insertAfter(Items.BAMBOO_HANGING_SIGN.getDefaultInstance(), NSBlocks.REDWOOD.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.REDWOOD.getSignItem().get().getDefaultInstance(), NSBlocks.REDWOOD.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.REDWOOD.getHangingSignItem().get().getDefaultInstance(), NSBlocks.SUGI.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.SUGI.getSignItem().get().getDefaultInstance(), NSBlocks.SUGI.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.SUGI.getHangingSignItem().get().getDefaultInstance(), NSBlocks.WISTERIA.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getSignItem().get().getDefaultInstance(), NSBlocks.WISTERIA.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getHangingSignItem().get().getDefaultInstance(), NSBlocks.FIR.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.FIR.getSignItem().get().getDefaultInstance(), NSBlocks.FIR.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.FIR.getHangingSignItem().get().getDefaultInstance(), NSBlocks.WILLOW.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WILLOW.getSignItem().get().getDefaultInstance(), NSBlocks.WILLOW.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WILLOW.getHangingSignItem().get().getDefaultInstance(), NSBlocks.ASPEN.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.ASPEN.getSignItem().get().getDefaultInstance(), NSBlocks.ASPEN.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.ASPEN.getHangingSignItem().get().getDefaultInstance(), NSBlocks.MAPLE.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getSignItem().get().getDefaultInstance(), NSBlocks.MAPLE.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getHangingSignItem().get().getDefaultInstance(), NSBlocks.CYPRESS.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CYPRESS.getSignItem().get().getDefaultInstance(), NSBlocks.CYPRESS.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CYPRESS.getHangingSignItem().get().getDefaultInstance(), NSBlocks.OLIVE.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.OLIVE.getSignItem().get().getDefaultInstance(), NSBlocks.OLIVE.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.OLIVE.getHangingSignItem().get().getDefaultInstance(), NSBlocks.JOSHUA.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.JOSHUA.getSignItem().get().getDefaultInstance(), NSBlocks.JOSHUA.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.JOSHUA.getHangingSignItem().get().getDefaultInstance(), NSBlocks.GHAF.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.GHAF.getSignItem().get().getDefaultInstance(), NSBlocks.GHAF.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.GHAF.getHangingSignItem().get().getDefaultInstance(), NSBlocks.PALO_VERDE.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.PALO_VERDE.getSignItem().get().getDefaultInstance(), NSBlocks.PALO_VERDE.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.PALO_VERDE.getHangingSignItem().get().getDefaultInstance(), NSBlocks.COCONUT.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.COCONUT.getSignItem().get().getDefaultInstance(), NSBlocks.COCONUT.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.COCONUT.getHangingSignItem().get().getDefaultInstance(), NSBlocks.CEDAR.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CEDAR.getSignItem().get().getDefaultInstance(), NSBlocks.CEDAR.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CEDAR.getHangingSignItem().get().getDefaultInstance(), NSBlocks.LARCH.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.LARCH.getSignItem().get().getDefaultInstance(), NSBlocks.LARCH.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.LARCH.getHangingSignItem().get().getDefaultInstance(), NSBlocks.MAHOGANY.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAHOGANY.getSignItem().get().getDefaultInstance(), NSBlocks.MAHOGANY.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAHOGANY.getHangingSignItem().get().getDefaultInstance(), NSBlocks.SAXAUL.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.SAXAUL.getSignItem().get().getDefaultInstance(), NSBlocks.SAXAUL.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.BAMBOO_HANGING_SIGN.getDefaultInstance(), NSBlocks.REDWOOD_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.REDWOOD_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.REDWOOD_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.REDWOOD_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.SUGI_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.SUGI_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.SUGI_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.SUGI_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.WISTERIA_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WISTERIA_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.WISTERIA_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WISTERIA_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.FIR_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.FIR_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.FIR_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.FIR_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.WILLOW_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WILLOW_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.WILLOW_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WILLOW_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.ASPEN_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.ASPEN_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.ASPEN_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.ASPEN_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.MAPLE_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAPLE_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.MAPLE_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAPLE_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.CYPRESS_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CYPRESS_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.CYPRESS_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CYPRESS_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.OLIVE_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.OLIVE_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.OLIVE_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.OLIVE_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.JOSHUA_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.JOSHUA_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.JOSHUA_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.JOSHUA_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.GHAF_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.GHAF_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.GHAF_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.GHAF_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.PALO_VERDE_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PALO_VERDE_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.PALO_VERDE_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PALO_VERDE_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.COCONUT_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.COCONUT_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.COCONUT_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.COCONUT_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.CEDAR_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CEDAR_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.CEDAR_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CEDAR_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.LARCH_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.LARCH_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.LARCH_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.LARCH_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.MAHOGANY_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAHOGANY_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.MAHOGANY_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAHOGANY_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), NSBlocks.SAXAUL_WOOD_SET.getSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.SAXAUL_WOOD_SET.getSignItem().get().getDefaultInstance(), NSBlocks.SAXAUL_WOOD_SET.getHangingSignItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             addAllAfterFirst(event, new ArrayList<> (List.of(Items.WARPED_HANGING_SIGN, NSBlocks.PAPER_SIGN_ITEM, NSBlocks.PAPER_HANGING_SIGN_ITEM)), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.SOUL_LANTERN.getDefaultInstance(), NSBlocks.PAPER_LANTERN.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
@@ -637,40 +642,40 @@ public class NatureSpirit {
 
         }
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.insertAfter(Items.BAMBOO_CHEST_RAFT.getDefaultInstance(), NSBlocks.REDWOOD.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.REDWOOD.getBoatItem().get().getDefaultInstance(), NSBlocks.REDWOOD.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.REDWOOD.getChestBoatItem().get().getDefaultInstance(), NSBlocks.SUGI.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.SUGI.getBoatItem().get().getDefaultInstance(), NSBlocks.SUGI.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.SUGI.getChestBoatItem().get().getDefaultInstance(), NSBlocks.WISTERIA.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getBoatItem().get().getDefaultInstance(), NSBlocks.WISTERIA.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WISTERIA.getChestBoatItem().get().getDefaultInstance(), NSBlocks.FIR.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.FIR.getBoatItem().get().getDefaultInstance(), NSBlocks.FIR.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.FIR.getChestBoatItem().get().getDefaultInstance(), NSBlocks.WILLOW.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WILLOW.getBoatItem().get().getDefaultInstance(), NSBlocks.WILLOW.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.WILLOW.getChestBoatItem().get().getDefaultInstance(), NSBlocks.ASPEN.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.ASPEN.getBoatItem().get().getDefaultInstance(), NSBlocks.ASPEN.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.ASPEN.getChestBoatItem().get().getDefaultInstance(), NSBlocks.MAPLE.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getBoatItem().get().getDefaultInstance(), NSBlocks.MAPLE.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAPLE.getChestBoatItem().get().getDefaultInstance(), NSBlocks.CYPRESS.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CYPRESS.getBoatItem().get().getDefaultInstance(), NSBlocks.CYPRESS.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CYPRESS.getChestBoatItem().get().getDefaultInstance(), NSBlocks.OLIVE.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.OLIVE.getBoatItem().get().getDefaultInstance(), NSBlocks.OLIVE.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.OLIVE.getChestBoatItem().get().getDefaultInstance(), NSBlocks.JOSHUA.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.JOSHUA.getBoatItem().get().getDefaultInstance(), NSBlocks.JOSHUA.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.JOSHUA.getChestBoatItem().get().getDefaultInstance(), NSBlocks.GHAF.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.GHAF.getBoatItem().get().getDefaultInstance(), NSBlocks.GHAF.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.GHAF.getChestBoatItem().get().getDefaultInstance(), NSBlocks.PALO_VERDE.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.PALO_VERDE.getBoatItem().get().getDefaultInstance(), NSBlocks.PALO_VERDE.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.PALO_VERDE.getChestBoatItem().get().getDefaultInstance(), NSBlocks.COCONUT.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.COCONUT.getBoatItem().get().getDefaultInstance(), NSBlocks.COCONUT.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.COCONUT.getChestBoatItem().get().getDefaultInstance(), NSBlocks.CEDAR.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CEDAR.getBoatItem().get().getDefaultInstance(), NSBlocks.CEDAR.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.CEDAR.getChestBoatItem().get().getDefaultInstance(), NSBlocks.LARCH.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.LARCH.getBoatItem().get().getDefaultInstance(), NSBlocks.LARCH.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.LARCH.getChestBoatItem().get().getDefaultInstance(), NSBlocks.MAHOGANY.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAHOGANY.getBoatItem().get().getDefaultInstance(), NSBlocks.MAHOGANY.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.MAHOGANY.getChestBoatItem().get().getDefaultInstance(), NSBlocks.SAXAUL.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(NSBlocks.SAXAUL.getBoatItem().get().getDefaultInstance(), NSBlocks.SAXAUL.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.BAMBOO_CHEST_RAFT.getDefaultInstance(), NSBlocks.REDWOOD_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.REDWOOD_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.REDWOOD_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.REDWOOD_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.SUGI_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.SUGI_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.SUGI_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.SUGI_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.WISTERIA_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WISTERIA_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.WISTERIA_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WISTERIA_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.FIR_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.FIR_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.FIR_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.FIR_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.WILLOW_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WILLOW_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.WILLOW_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.WILLOW_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.ASPEN_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.ASPEN_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.ASPEN_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.ASPEN_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.MAPLE_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAPLE_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.MAPLE_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAPLE_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.CYPRESS_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CYPRESS_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.CYPRESS_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CYPRESS_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.OLIVE_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.OLIVE_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.OLIVE_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.OLIVE_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.JOSHUA_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.JOSHUA_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.JOSHUA_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.JOSHUA_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.GHAF_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.GHAF_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.GHAF_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.GHAF_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.PALO_VERDE_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PALO_VERDE_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.PALO_VERDE_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.PALO_VERDE_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.COCONUT_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.COCONUT_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.COCONUT_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.COCONUT_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.CEDAR_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CEDAR_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.CEDAR_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.CEDAR_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.LARCH_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.LARCH_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.LARCH_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.LARCH_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.MAHOGANY_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAHOGANY_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.MAHOGANY_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.MAHOGANY_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), NSBlocks.SAXAUL_WOOD_SET.getBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(NSBlocks.SAXAUL_WOOD_SET.getBoatItem().get().getDefaultInstance(), NSBlocks.SAXAUL_WOOD_SET.getChestBoatItem().get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         }
         if(event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS){
             event.insertAfter(Items.PINK_TERRACOTTA.getDefaultInstance(), NSBlocks.KAOLIN.get().asItem().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);

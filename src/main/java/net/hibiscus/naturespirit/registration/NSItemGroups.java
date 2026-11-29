@@ -17,7 +17,7 @@ public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
 
     static {
             CREATIVE_MODE_TABS.register("ns_item_group",
-                    () -> CreativeModeTab.builder().icon(() -> new ItemStack(NSBlocks.REDWOOD.getSapling().get()))
+                    () -> CreativeModeTab.builder().icon(() -> new ItemStack(NSBlocks.REDWOOD_WOOD_SET.getSapling().get()))
                             .title(Component.translatable("itemGroup.natures_spirit.item_group"))
                             .displayItems((pParameters, pOutput) -> {
                                 if (NSConfig.creativeTab) {

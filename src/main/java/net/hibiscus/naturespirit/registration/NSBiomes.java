@@ -63,6 +63,7 @@ public class NSBiomes {
   public static final ResourceKey<Biome> BLOOMING_HIGHLANDS = register("blooming_highlands");
   public static final ResourceKey<Biome> CHAPARRAL = register("chaparral");
   public static final ResourceKey<Biome> FLORAL_RIDGES = register("floral_ridges");
+  public static final ResourceKey<Biome> OLD_GROWTH_DARK_FOREST = register("old_growth_dark_forest");
 
   public static final ResourceKey<Biome> SANDY_RIVER = register("sandy_river");
   public static final ResourceKey<Biome> PINK_SANDY_RIVER = register("pink_sandy_river");

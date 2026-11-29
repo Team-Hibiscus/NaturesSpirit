@@ -3,8 +3,6 @@ package net.hibiscus.naturespirit.entity;
 import net.hibiscus.naturespirit.registration.NSBlocks;
 import net.hibiscus.naturespirit.registration.NSEntityTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
@@ -32,23 +30,23 @@ public class NSBoatEntity extends Boat {
     @Override
     public Item getDropItem() {
         return switch (getNSVariant()) {
-            case REDWOOD -> NSBlocks.REDWOOD.getBoatItem().get();
-            case SUGI -> NSBlocks.SUGI.getBoatItem().get();
-            case WISTERIA -> NSBlocks.WISTERIA.getBoatItem().get();
-            case FIR -> NSBlocks.FIR.getBoatItem().get();
-            case WILLOW -> NSBlocks.WILLOW.getBoatItem().get();
-            case ASPEN -> NSBlocks.ASPEN.getBoatItem().get();
-            case MAPLE -> NSBlocks.MAPLE.getBoatItem().get();
-            case CYPRESS -> NSBlocks.CYPRESS.getBoatItem().get();
-            case OLIVE -> NSBlocks.OLIVE.getBoatItem().get();
-            case JOSHUA -> NSBlocks.JOSHUA.getBoatItem().get();
-            case GHAF -> NSBlocks.GHAF.getBoatItem().get();
-            case PALO_VERDE -> NSBlocks.PALO_VERDE.getBoatItem().get();
-            case COCONUT -> NSBlocks.COCONUT.getBoatItem().get();
-            case CEDAR -> NSBlocks.CEDAR.getBoatItem().get();
-            case LARCH -> NSBlocks.LARCH.getBoatItem().get();
-            case MAHOGANY -> NSBlocks.MAHOGANY.getBoatItem().get();
-            case SAXAUL -> NSBlocks.SAXAUL.getBoatItem().get();
+            case REDWOOD -> NSBlocks.REDWOOD_WOOD_SET.getBoatItem().get();
+            case SUGI -> NSBlocks.SUGI_WOOD_SET.getBoatItem().get();
+            case WISTERIA -> NSBlocks.WISTERIA_WOOD_SET.getBoatItem().get();
+            case FIR -> NSBlocks.FIR_WOOD_SET.getBoatItem().get();
+            case WILLOW -> NSBlocks.WILLOW_WOOD_SET.getBoatItem().get();
+            case ASPEN -> NSBlocks.ASPEN_WOOD_SET.getBoatItem().get();
+            case MAPLE -> NSBlocks.MAPLE_WOOD_SET.getBoatItem().get();
+            case CYPRESS -> NSBlocks.CYPRESS_WOOD_SET.getBoatItem().get();
+            case OLIVE -> NSBlocks.OLIVE_WOOD_SET.getBoatItem().get();
+            case JOSHUA -> NSBlocks.JOSHUA_WOOD_SET.getBoatItem().get();
+            case GHAF -> NSBlocks.GHAF_WOOD_SET.getBoatItem().get();
+            case PALO_VERDE -> NSBlocks.PALO_VERDE_WOOD_SET.getBoatItem().get();
+            case COCONUT -> NSBlocks.COCONUT_WOOD_SET.getBoatItem().get();
+            case CEDAR -> NSBlocks.CEDAR_WOOD_SET.getBoatItem().get();
+            case LARCH -> NSBlocks.LARCH_WOOD_SET.getBoatItem().get();
+            case MAHOGANY -> NSBlocks.MAHOGANY_WOOD_SET.getBoatItem().get();
+            case SAXAUL -> NSBlocks.SAXAUL_WOOD_SET.getBoatItem().get();
             default -> super.getDropItem();
         };
     }
@@ -84,23 +82,23 @@ public class NSBoatEntity extends Boat {
     }
 
     public static enum Type implements StringRepresentable {
-        REDWOOD(NSBlocks.REDWOOD.getPlanks().get(), "redwood"),
-        SUGI(NSBlocks.SUGI.getPlanks().get(), "sugi"),
-        WISTERIA(NSBlocks.WISTERIA.getPlanks().get(), "wisteria"),
-        FIR(NSBlocks.FIR.getPlanks().get(), "fir"),
-        WILLOW(NSBlocks.WILLOW.getPlanks().get(), "willow"),
-        ASPEN(NSBlocks.ASPEN.getPlanks().get(), "aspen"),
-        MAPLE(NSBlocks.MAPLE.getPlanks().get(), "maple"),
-        CYPRESS(NSBlocks.CYPRESS.getPlanks().get(), "cypress"),
-        OLIVE(NSBlocks.OLIVE.getPlanks().get(), "olive"),
-        JOSHUA(NSBlocks.JOSHUA.getPlanks().get(), "joshua"),
-        GHAF(NSBlocks.GHAF.getPlanks().get(), "ghaf"),
-        PALO_VERDE(NSBlocks.PALO_VERDE.getPlanks().get(), "palo_verde"),
-        COCONUT(NSBlocks.COCONUT.getPlanks().get(), "coconut"),
-        CEDAR(NSBlocks.CEDAR.getPlanks().get(), "cedar"),
-        LARCH(NSBlocks.LARCH.getPlanks().get(), "larch"),
-        MAHOGANY(NSBlocks.MAHOGANY.getPlanks().get(), "mahogany"),
-        SAXAUL(NSBlocks.SAXAUL.getPlanks().get(), "saxaul");
+        REDWOOD(NSBlocks.REDWOOD_WOOD_SET.getPlanks().get(), "redwood"),
+        SUGI(NSBlocks.SUGI_WOOD_SET.getPlanks().get(), "sugi"),
+        WISTERIA(NSBlocks.WISTERIA_WOOD_SET.getPlanks().get(), "wisteria"),
+        FIR(NSBlocks.FIR_WOOD_SET.getPlanks().get(), "fir"),
+        WILLOW(NSBlocks.WILLOW_WOOD_SET.getPlanks().get(), "willow"),
+        ASPEN(NSBlocks.ASPEN_WOOD_SET.getPlanks().get(), "aspen"),
+        MAPLE(NSBlocks.MAPLE_WOOD_SET.getPlanks().get(), "maple"),
+        CYPRESS(NSBlocks.CYPRESS_WOOD_SET.getPlanks().get(), "cypress"),
+        OLIVE(NSBlocks.OLIVE_WOOD_SET.getPlanks().get(), "olive"),
+        JOSHUA(NSBlocks.JOSHUA_WOOD_SET.getPlanks().get(), "joshua"),
+        GHAF(NSBlocks.GHAF_WOOD_SET.getPlanks().get(), "ghaf"),
+        PALO_VERDE(NSBlocks.PALO_VERDE_WOOD_SET.getPlanks().get(), "palo_verde"),
+        COCONUT(NSBlocks.COCONUT_WOOD_SET.getPlanks().get(), "coconut"),
+        CEDAR(NSBlocks.CEDAR_WOOD_SET.getPlanks().get(), "cedar"),
+        LARCH(NSBlocks.LARCH_WOOD_SET.getPlanks().get(), "larch"),
+        MAHOGANY(NSBlocks.MAHOGANY_WOOD_SET.getPlanks().get(), "mahogany"),
+        SAXAUL(NSBlocks.SAXAUL_WOOD_SET.getPlanks().get(), "saxaul");
 
         private final String name;
         private final Block planks;

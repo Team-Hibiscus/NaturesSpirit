@@ -10,7 +10,11 @@ import net.hibiscus.naturespirit.entity.NSBoatEntity;
 import net.hibiscus.naturespirit.items.*;
 import net.hibiscus.naturespirit.registration.sets.FlowerSet;
 import net.hibiscus.naturespirit.registration.sets.StoneSet;
-import net.hibiscus.naturespirit.registration.sets.WoodSet;
+import net.hibiscus.naturespirit.registration.sets.tree_sets.*;
+import net.hibiscus.naturespirit.registration.sets.wood_sets.BarkWoodSet;
+import net.hibiscus.naturespirit.registration.sets.wood_sets.JoshuaWoodSet;
+import net.hibiscus.naturespirit.registration.sets.wood_sets.MosaicBarkWoodSet;
+import net.hibiscus.naturespirit.registration.sets.wood_sets.WoodSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -32,8 +36,8 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -316,29 +320,32 @@ public class NSBlocks {
   public static final DeferredBlock<DropExperienceBlock> CHERT_EMERALD_ORE = registerBlock("chert_emerald_ore", () -> new DropExperienceBlock(UniformInt.of(3, 7), BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_ORE).mapColor(MapColor.WOOD).strength(.6f)));
   public static final DeferredBlock<DropExperienceBlock> CHERT_COPPER_ORE = registerBlock("chert_copper_ore", () -> new DropExperienceBlock(ConstantInt.of(0), BlockBehaviour.Properties.ofFullCopy(Blocks.COPPER_ORE).mapColor(MapColor.WOOD).strength(.6f)));
 
-  public static final WoodSet REDWOOD = new WoodSet(
+  public static final BarkWoodSet REDWOOD_WOOD_SET = new BarkWoodSet(
           "redwood",
           MapColor.TERRACOTTA_BROWN,
           MapColor.COLOR_RED,
-          () -> NSBoatEntity.Type.REDWOOD,
-          WoodSet.WoodPreset.FROSTABLE,
-          false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_redwood", Optional.of(NSConfiguredFeatures.LARGE_REDWOOD_TREE), Optional.of(NSConfiguredFeatures.REDWOOD_TREE), Optional.empty())
+          () -> NSBoatEntity.Type.REDWOOD
   );
 
-  public static final WoodSet SUGI = new WoodSet(
+    public static final FrostyTreeSet REDWOOD_TREE_SET = new FrostyTreeSet(
+            "redwood",
+            new TreeGrower(NatureSpirit.MOD_ID + "_redwood", Optional.of(NSConfiguredFeatures.LARGE_REDWOOD_TREE), Optional.of(NSConfiguredFeatures.REDWOOD_TREE), Optional.empty())
+    );
+
+  public static final MosaicBarkWoodSet SUGI_WOOD_SET = new MosaicBarkWoodSet(
           "sugi",
-          MapColor.DEEPSLATE,
+          MapColor.COLOR_BROWN,
           MapColor.DIRT,
-          () -> NSBoatEntity.Type.SUGI,
-          WoodSet.WoodPreset.FANCY,
-          true,
-          new TreeGrower(NatureSpirit.MOD_ID + "_sugi", Optional.empty(), Optional.of(NSConfiguredFeatures.SUGI_TREE), Optional.empty())
+          () -> NSBoatEntity.Type.SUGI
   );
+    public static final TreeSet SUGI_TREE_SET = new TreeSet(
+            "sugi",
+            new TreeGrower(NatureSpirit.MOD_ID + "_sugi", Optional.empty(), Optional.of(NSConfiguredFeatures.SUGI_TREE), Optional.empty())
+    );
 
   public static final Supplier<BlockSetType> PAPER_BLOCK_SET = Suppliers.memoize(() -> BlockSetType.register(new BlockSetType(MOD_ID + ":paper", true, true, true, BlockSetType.PressurePlateSensitivity.EVERYTHING, SoundType.CHERRY_WOOD, SoundEvents.CHERRY_WOOD_DOOR_CLOSE, SoundEvents.CHERRY_WOOD_DOOR_OPEN, SoundEvents.CHERRY_WOOD_TRAPDOOR_CLOSE, SoundEvents.CHERRY_WOOD_TRAPDOOR_OPEN, SoundEvents.CHERRY_WOOD_PRESSURE_PLATE_CLICK_OFF, SoundEvents.CHERRY_WOOD_PRESSURE_PLATE_CLICK_ON, SoundEvents.CHERRY_WOOD_BUTTON_CLICK_OFF, SoundEvents.CHERRY_WOOD_BUTTON_CLICK_ON)));
   public static final Supplier<WoodType> PAPER_WOOD_TYPE = Suppliers.memoize(() -> WoodType.register(new WoodType(MOD_ID + ":paper", PAPER_BLOCK_SET.get())));
-  public static final DeferredBlock<Block> PAPER_BLOCK = registerBlock("paper_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(SUGI.getPlanks().get())){
+  public static final DeferredBlock<Block> PAPER_BLOCK = registerBlock("paper_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get())){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return true;
@@ -354,7 +361,7 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final DeferredBlock<IronBarsBlock> PAPER_PANEL = registerBlock("paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI.getPlanks().get()).noOcclusion()){
+  public static final DeferredBlock<IronBarsBlock> PAPER_PANEL = registerBlock("paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get()).noOcclusion()){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return true;
@@ -370,7 +377,7 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final DeferredBlock<DoorBlock> PAPER_DOOR = registerTransparentBlock("paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI.getDoor().get())){
+  public static final DeferredBlock<DoorBlock> PAPER_DOOR = registerTransparentBlock("paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getDoor().get())){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return true;
@@ -402,7 +409,7 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final DeferredBlock<Block> FRAMED_PAPER_BLOCK = registerBlock("framed_paper_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(SUGI.getPlanks().get())){
+  public static final DeferredBlock<Block> FRAMED_PAPER_BLOCK = registerBlock("framed_paper_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get())){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return true;
@@ -418,7 +425,7 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final DeferredBlock<IronBarsBlock> FRAMED_PAPER_PANEL = registerBlock("framed_paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI.getPlanks().get()).noOcclusion()){
+  public static final DeferredBlock<IronBarsBlock> FRAMED_PAPER_PANEL = registerBlock("framed_paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get()).noOcclusion()){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return true;
@@ -434,7 +441,7 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final DeferredBlock<DoorBlock> FRAMED_PAPER_DOOR = registerTransparentBlock("framed_paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI.getDoor().get())){
+  public static final DeferredBlock<DoorBlock> FRAMED_PAPER_DOOR = registerTransparentBlock("framed_paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getDoor().get())){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return true;
@@ -466,7 +473,7 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final DeferredBlock<GlazedTerracottaBlock> BLOOMING_PAPER_BLOCK = registerBlock("blooming_paper_block", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(SUGI.getPlanks().get())){
+  public static final DeferredBlock<GlazedTerracottaBlock> BLOOMING_PAPER_BLOCK = registerBlock("blooming_paper_block", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get())){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return true;
@@ -482,7 +489,7 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final DeferredBlock<IronBarsBlock> BLOOMING_PAPER_PANEL = registerBlock("blooming_paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI.getPlanks().get()).noOcclusion()){
+  public static final DeferredBlock<IronBarsBlock> BLOOMING_PAPER_PANEL = registerBlock("blooming_paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get()).noOcclusion()){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return true;
@@ -498,7 +505,7 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final DeferredBlock<DoorBlock> BLOOMING_PAPER_DOOR = registerTransparentBlock("blooming_paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI.getDoor().get())){
+  public static final DeferredBlock<DoorBlock> BLOOMING_PAPER_DOOR = registerTransparentBlock("blooming_paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getDoor().get())){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
       return true;
@@ -530,77 +537,137 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final DeferredBlock<StandingSignBlock> PAPER_SIGN = registerBlockWithoutItem("paper_sign", () -> new StandingSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI.getSign().get())));
-  public static final DeferredBlock<WallSignBlock> PAPER_WALL_SIGN = registerBlockWithoutItem("paper_wall_sign", () -> new WallSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI.getSign().get()).dropsLike(PAPER_SIGN.get())));
-  public static final DeferredBlock<CeilingHangingSignBlock> PAPER_HANGING_SIGN = registerBlockWithoutItem("paper_hanging_sign", () -> new CeilingHangingSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI.getHangingSign().get())));
-  public static final DeferredBlock<WallHangingSignBlock> PAPER_WALL_HANGING_SIGN = registerBlockWithoutItem("paper_wall_hanging_sign", () -> new WallHangingSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI.getHangingSign().get()).dropsLike(PAPER_HANGING_SIGN.get())));
+  public static final DeferredBlock<StandingSignBlock> PAPER_SIGN = registerBlockWithoutItem("paper_sign", () -> new StandingSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getSign().get())));
+  public static final DeferredBlock<WallSignBlock> PAPER_WALL_SIGN = registerBlockWithoutItem("paper_wall_sign", () -> new WallSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getSign().get()).dropsLike(PAPER_SIGN.get())));
+  public static final DeferredBlock<CeilingHangingSignBlock> PAPER_HANGING_SIGN = registerBlockWithoutItem("paper_hanging_sign", () -> new CeilingHangingSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getHangingSign().get())));
+  public static final DeferredBlock<WallHangingSignBlock> PAPER_WALL_HANGING_SIGN = registerBlockWithoutItem("paper_wall_hanging_sign", () -> new WallHangingSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getHangingSign().get()).dropsLike(PAPER_HANGING_SIGN.get())));
   public static final DeferredItem<SignItem> PAPER_SIGN_ITEM = registerItem("paper_sign", () -> new SignItem(new Item.Properties().stacksTo(16), PAPER_SIGN.get(), PAPER_WALL_SIGN.get()));
   public static final DeferredItem<HangingSignItem> PAPER_HANGING_SIGN_ITEM = registerItem("paper_hanging_sign", () -> new HangingSignItem(PAPER_HANGING_SIGN.get(), PAPER_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
 
-  public static final WoodSet WISTERIA = new WoodSet(
+  public static final MosaicBarkWoodSet WISTERIA_WOOD_SET = new MosaicBarkWoodSet(
       "wisteria",
       MapColor.COLOR_GRAY,
       MapColor.TERRACOTTA_WHITE,
-      () -> NSBoatEntity.Type.WISTERIA,
-      WoodSet.WoodPreset.WISTERIA,
-      true,
-          new TreeGrower(NatureSpirit.MOD_ID + "_wisteria", Optional.empty(), Optional.of(NSConfiguredFeatures.WHITE_WISTERIA_TREE), Optional.empty())
+      () -> NSBoatEntity.Type.WISTERIA
   );
-  public static final WoodSet FIR = new WoodSet(
+  public static final DeferredBlock<LeavesBlock> WISTERIA_LEAVES = registerTransparentBlock("wisteria_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never)){
+      @Override
+      public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+          return true;
+      }
+
+      @Override
+      public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+          return 60;
+      }
+
+      @Override
+      public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+          return 30;
+      }
+  });
+    public static final WisteriaTreeSet BLUE_WISTERIA_TREE_SET = new WisteriaTreeSet(
+            "blue_wisteria",
+            new TreeGrower(NatureSpirit.MOD_ID + "blue_wisteria", Optional.empty(), Optional.of(NSConfiguredFeatures.BLUE_WISTERIA_TREE), Optional.empty())
+    );
+    public static final WisteriaTreeSet PURPLE_WISTERIA_TREE_SET = new WisteriaTreeSet(
+            "purple_wisteria",
+            new TreeGrower(NatureSpirit.MOD_ID + "purple_wisteria", Optional.empty(), Optional.of(NSConfiguredFeatures.PURPLE_WISTERIA_TREE), Optional.empty())
+    );
+    public static final WisteriaTreeSet PINK_WISTERIA_TREE_SET = new WisteriaTreeSet(
+            "pink_wisteria",
+            new TreeGrower(NatureSpirit.MOD_ID + "pink_wisteria", Optional.empty(), Optional.of(NSConfiguredFeatures.PINK_WISTERIA_TREE), Optional.empty())
+    );
+    public static final WisteriaTreeSet WHITE_WISTERIA_TREE_SET = new WisteriaTreeSet(
+            "pink_wisteria",
+            new TreeGrower(NatureSpirit.MOD_ID + "white_wisteria", Optional.empty(), Optional.of(NSConfiguredFeatures.WHITE_WISTERIA_TREE), Optional.empty())
+    );
+  public static final BarkWoodSet FIR_WOOD_SET = new BarkWoodSet(
       "fir",
       MapColor.COLOR_GRAY,
       MapColor.DIRT,
-      () -> NSBoatEntity.Type.FIR,
-      WoodSet.WoodPreset.FROSTABLE,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_fir", Optional.empty(), Optional.of(NSConfiguredFeatures.FIR_TREE), Optional.empty())
+      () -> NSBoatEntity.Type.FIR
   );
-  public static final WoodSet WILLOW = new WoodSet(
+    public static final FrostyTreeSet FIR_TREE_SET = new FrostyTreeSet(
+            "fir",
+            new TreeGrower(NatureSpirit.MOD_ID + "_fir", Optional.empty(), Optional.of(NSConfiguredFeatures.FIR_TREE), Optional.empty())
+    );
+  public static final BarkWoodSet WILLOW_WOOD_SET = new BarkWoodSet(
       "willow",
       MapColor.TERRACOTTA_BLACK,
       MapColor.TERRACOTTA_BROWN,
-      () -> NSBoatEntity.Type.WILLOW,
-      WoodSet.WoodPreset.WILLOW,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_willow", Optional.empty(), Optional.of(NSConfiguredFeatures.WILLOW_TREE), Optional.empty())
+      () -> NSBoatEntity.Type.WILLOW
   );
-  public static final WoodSet ASPEN = new WoodSet(
+    public static final VinesTreeSet WILLOW_TREE_SET = new VinesTreeSet(
+            "willow",
+            new TreeGrower(NatureSpirit.MOD_ID + "_willow", Optional.empty(), Optional.of(NSConfiguredFeatures.WILLOW_TREE), Optional.empty())
+    );
+  public static final BarkWoodSet ASPEN_WOOD_SET = new BarkWoodSet(
       "aspen",
       MapColor.WOOL,
       MapColor.SAND,
-      () -> NSBoatEntity.Type.ASPEN,
-      WoodSet.WoodPreset.ASPEN,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_aspen", .5f, Optional.empty(), Optional.empty(), Optional.of(NSConfiguredFeatures.ASPEN_TREE),
-                  Optional.of(NSConfiguredFeatures.YELLOW_ASPEN_TREE), Optional.empty(), Optional.empty())
+      () -> NSBoatEntity.Type.ASPEN
   );
-  public static final WoodSet MAPLE = new WoodSet(
+    public static final DeferredBlock<LeavesBlock> YELLOW_ASPEN_LEAVES = registerTransparentBlock("yellow_aspen_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never)){
+        @Override
+        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return true;
+        }
+
+        @Override
+        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return 60;
+        }
+
+        @Override
+        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+            return 30;
+        }
+    });
+    public static final TreeSet ASPEN_TREE_SET = new TreeSet(
+            "aspen",
+            new TreeGrower(NatureSpirit.MOD_ID + "_aspen", .5f, Optional.empty(), Optional.empty(), Optional.of(NSConfiguredFeatures.ASPEN_TREE),
+                    Optional.of(NSConfiguredFeatures.YELLOW_ASPEN_TREE), Optional.empty(), Optional.empty())
+    );
+  public static final BarkWoodSet MAPLE_WOOD_SET = new BarkWoodSet(
       "maple",
       MapColor.PODZOL,
       MapColor.COLOR_ORANGE,
-      () -> NSBoatEntity.Type.MAPLE,
-      WoodSet.WoodPreset.MAPLE,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_maple", Optional.empty(), Optional.of(NSConfiguredFeatures.RED_MAPLE_TREE), Optional.empty())
-  );
-  public static final WoodSet CYPRESS = new WoodSet(
+      () -> NSBoatEntity.Type.MAPLE
+    );
+    public static final ParticleTreeSet RED_MAPLE_TREE_SET = new ParticleTreeSet(
+            "red_maple",
+            new TreeGrower(NatureSpirit.MOD_ID + "_maple", Optional.empty(), Optional.of(NSConfiguredFeatures.RED_MAPLE_TREE), Optional.empty()),
+            NSParticleTypes.RED_MAPLE_LEAVES_PARTICLE, 100
+    );
+    public static final ParticleTreeSet ORANGE_MAPLE_TREE_SET = new ParticleTreeSet(
+            "orange_maple",
+            new TreeGrower(NatureSpirit.MOD_ID + "_maple", Optional.empty(), Optional.of(NSConfiguredFeatures.RED_MAPLE_TREE), Optional.empty()),
+            NSParticleTypes.ORANGE_MAPLE_LEAVES_PARTICLE, 100
+    );
+    public static final ParticleTreeSet YELLOW_MAPLE_TREE_SET = new ParticleTreeSet(
+            "yellow_maple",
+            new TreeGrower(NatureSpirit.MOD_ID + "_maple", Optional.empty(), Optional.of(NSConfiguredFeatures.RED_MAPLE_TREE), Optional.empty()),
+            NSParticleTypes.YELLOW_MAPLE_LEAVES_PARTICLE, 100
+    );
+  public static final BarkWoodSet CYPRESS_WOOD_SET = new BarkWoodSet(
       "cypress",
       MapColor.PODZOL,
       MapColor.WOOD,
-      () -> NSBoatEntity.Type.CYPRESS,
-      WoodSet.WoodPreset.DEFAULT,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_cypress", Optional.empty(), Optional.of(NSConfiguredFeatures.CYPRESS_TREE), Optional.empty())
-  );
-  public static final WoodSet OLIVE = new WoodSet(
+      () -> NSBoatEntity.Type.CYPRESS);
+    public static final TreeSet CYPRESS_TREE_SET = new TreeSet(
+            "cypress",
+            new TreeGrower(NatureSpirit.MOD_ID + "_cypress", Optional.empty(), Optional.of(NSConfiguredFeatures.CYPRESS_TREE), Optional.empty())
+    );
+  public static final BarkWoodSet OLIVE_WOOD_SET = new BarkWoodSet(
       "olive",
       MapColor.SAND,
       MapColor.GRASS,
-      () -> NSBoatEntity.Type.OLIVE,
-      WoodSet.WoodPreset.DEFAULT,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_olive", Optional.of(NSConfiguredFeatures.OLIVE_TREE), Optional.empty(), Optional.empty())
-  );
+      () -> NSBoatEntity.Type.OLIVE);
+    public static final TreeSet OLIVE_TREE_SET = new TreeSet(
+            "olive",
+            new TreeGrower(NatureSpirit.MOD_ID + "_olive", Optional.of(NSConfiguredFeatures.OLIVE_TREE), Optional.empty(), Optional.empty())
+    );
   public static final DeferredBlock<OliveBranchBlock> OLIVE_BRANCH = registerTransparentBlock("olive_branch", () -> new OliveBranchBlock(BlockBehaviour.Properties.of().instabreak().noCollission().randomTicks().sound(SoundType.GRASS).noOcclusion().pushReaction(PushReaction.DESTROY)) {
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
@@ -617,24 +684,24 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final WoodSet JOSHUA = new WoodSet(
+  public static final JoshuaWoodSet JOSHUA_WOOD_SET = new JoshuaWoodSet(
       "joshua",
       MapColor.GRASS,
       MapColor.DEEPSLATE,
-      () -> NSBoatEntity.Type.JOSHUA,
-      WoodSet.WoodPreset.JOSHUA,
-      true,
-          new TreeGrower(NatureSpirit.MOD_ID + "_joshua", Optional.empty(), Optional.of(NSConfiguredFeatures.JOSHUA_TREE), Optional.empty())
-  );
-  public static final WoodSet GHAF = new WoodSet(
+      () -> NSBoatEntity.Type.JOSHUA);
+    public static final TreeSet JOSHUA_TREE_SET = new SandyTreeSet(
+            "joshua",
+            new TreeGrower(NatureSpirit.MOD_ID + "_joshua", Optional.empty(), Optional.of(NSConfiguredFeatures.JOSHUA_TREE), Optional.empty())
+    );
+  public static final BarkWoodSet GHAF_WOOD_SET = new BarkWoodSet(
       "ghaf",
       MapColor.COLOR_LIGHT_GRAY,
       MapColor.COLOR_BROWN,
-      () -> NSBoatEntity.Type.GHAF,
-      WoodSet.WoodPreset.SANDY,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_ghaf", Optional.empty(), Optional.of(NSConfiguredFeatures.GHAF_TREE), Optional.empty())
-  );
+      () -> NSBoatEntity.Type.GHAF);
+    public static final TreeSet GHAF_TREE_SET = new TreeSet(
+            "ghaf",
+            new TreeGrower(NatureSpirit.MOD_ID + "_ghaf", Optional.empty(), Optional.of(NSConfiguredFeatures.GHAF_TREE), Optional.empty())
+    );
   public static final DeferredBlock<Block> XERIC_THATCH = registerBlock("xeric_thatch", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.4F).sound(SoundType.GRASS)){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
@@ -699,24 +766,25 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final WoodSet PALO_VERDE = new WoodSet(
+  public static final BarkWoodSet PALO_VERDE_WOOD_SET = new BarkWoodSet(
       "palo_verde",
       MapColor.COLOR_YELLOW,
       MapColor.GLOW_LICHEN,
-      () -> NSBoatEntity.Type.PALO_VERDE,
-      WoodSet.WoodPreset.SANDY,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_palo_verde", Optional.empty(), Optional.of(NSConfiguredFeatures.PALO_VERDE_TREE), Optional.empty())
+      () -> NSBoatEntity.Type.PALO_VERDE
   );
-  public static final WoodSet COCONUT = new WoodSet(
+    public static final TreeSet PALO_VERDE_TREE_SET = new SandyTreeSet(
+            "palo_verde",
+            new TreeGrower(NatureSpirit.MOD_ID + "_coconut", Optional.empty(), Optional.of(NSConfiguredFeatures.COCONUT_TREE), Optional.empty())
+    );
+  public static final MosaicBarkWoodSet COCONUT_WOOD_SET = new MosaicBarkWoodSet(
       "coconut",
       MapColor.CRIMSON_STEM,
       MapColor.COLOR_BROWN,
-      () -> NSBoatEntity.Type.COCONUT,
-      WoodSet.WoodPreset.NO_SAPLING,
-      true,
-          new TreeGrower(NatureSpirit.MOD_ID + "_coconut", Optional.empty(), Optional.of(NSConfiguredFeatures.COCONUT_TREE), Optional.empty())
-  );
+      () -> NSBoatEntity.Type.COCONUT);
+    public static final CoconutTreeSet COCONUT_TREE_SET = new CoconutTreeSet(
+            "coconut",
+            new TreeGrower(NatureSpirit.MOD_ID + "_coconut", Optional.empty(), Optional.of(NSConfiguredFeatures.COCONUT_TREE), Optional.empty())
+    );
   public static final DeferredBlock<Block> COCONUT_THATCH = registerBlock("coconut_thatch", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.4F).sound(SoundType.GRASS)){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
@@ -782,28 +850,27 @@ public class NSBlocks {
     }
   });
   public static final DeferredBlock<CoconutBlock> COCONUT_BLOCK = registerTransparentBlock("coconut", () -> new CoconutBlock(BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.GRASS).noOcclusion().pushReaction(PushReaction.DESTROY)));
-  public static final DeferredBlock<SproutingCoconutBlock> COCONUT_SPROUT = registerTransparentBlock("coconut_sprout", () -> new SproutingCoconutBlock(new TreeGrower(NatureSpirit.MOD_ID + "_coconut", Optional.empty(), Optional.of(NSConfiguredFeatures.COCONUT_TREE), Optional.empty()), BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.GRASS).noOcclusion().pushReaction(PushReaction.DESTROY)));
   public static final FoodProperties COCONUT_COMPONENT = (new FoodProperties.Builder()).nutrition(6).saturationModifier(0.6F).build();
   public static final DeferredItem<Item> COCONUT_SHELL = registerItem("coconut_shell", () -> new Item(new Item.Properties()));
   public static final DeferredItem<CoconutHalfItem> COCONUT_HALF = registerItem("coconut_half", () -> new CoconutHalfItem(new Item.Properties().food(COCONUT_COMPONENT), COCONUT_SHELL.get()));
-  public static final WoodSet CEDAR = new WoodSet(
+  public static final BarkWoodSet CEDAR_WOOD_SET = new BarkWoodSet(
       "cedar",
       MapColor.TERRACOTTA_MAGENTA,
       MapColor.COLOR_GRAY,
-      () -> NSBoatEntity.Type.CEDAR,
-      WoodSet.WoodPreset.DEFAULT,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_cedar", Optional.empty(), Optional.of(NSConfiguredFeatures.CEDAR_TREE), Optional.empty())
-  );
-  public static final WoodSet LARCH = new WoodSet(
+      () -> NSBoatEntity.Type.CEDAR);
+    public static final SandyTreeSet CEDAR_TREE_SET = new SandyTreeSet(
+            "cedar",
+            new TreeGrower(NatureSpirit.MOD_ID + "_cedar", Optional.empty(), Optional.of(NSConfiguredFeatures.CEDAR_TREE), Optional.empty())
+    );
+  public static final BarkWoodSet LARCH_WOOD_SET = new BarkWoodSet(
       "larch",
       MapColor.COLOR_BLUE,
       MapColor.COLOR_LIGHT_GRAY,
-      () -> NSBoatEntity.Type.LARCH,
-      WoodSet.WoodPreset.DEFAULT,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_larch", Optional.empty(), Optional.of(NSConfiguredFeatures.LARCH_TREE), Optional.empty())
-  );
+      () -> NSBoatEntity.Type.LARCH);
+    public static final FrostyTreeSet LARCH_TREE_SET = new FrostyTreeSet(
+            "larch",
+            new TreeGrower(NatureSpirit.MOD_ID + "_larch", Optional.empty(), Optional.of(NSConfiguredFeatures.LARCH_TREE), Optional.empty())
+    );
   public static final DeferredBlock<Block> EVERGREEN_THATCH = registerBlock("evergreen_thatch", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.4F).sound(SoundType.GRASS)){
     @Override
     public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
@@ -868,23 +935,24 @@ public class NSBlocks {
       return 5;
     }
   });
-  public static final WoodSet MAHOGANY = new WoodSet(
+  public static final MosaicBarkWoodSet MAHOGANY_WOOD_SET = new MosaicBarkWoodSet(
       "mahogany",
       MapColor.COLOR_BROWN,
       MapColor.COLOR_LIGHT_GRAY,
-      () -> NSBoatEntity.Type.MAHOGANY, WoodSet.WoodPreset.DEFAULT,
-      true,
-          new TreeGrower(NatureSpirit.MOD_ID + "_mahogany", Optional.of(NSConfiguredFeatures.MAHOGANY_TREE), Optional.empty(), Optional.empty())
-  );
-  public static final WoodSet SAXAUL = new WoodSet(
+      () -> NSBoatEntity.Type.MAHOGANY);
+    public static final TreeSet MAHOGANY_TREE_SET = new TreeSet(
+            "mahogany",
+            new TreeGrower(NatureSpirit.MOD_ID + "_mahogany", Optional.of(NSConfiguredFeatures.MAHOGANY_TREE), Optional.empty(), Optional.empty())
+    );
+  public static final BarkWoodSet SAXAUL_WOOD_SET = new BarkWoodSet(
       "saxaul",
       MapColor.COLOR_LIGHT_GRAY,
       MapColor.COLOR_LIGHT_GRAY,
-      () -> NSBoatEntity.Type.SAXAUL,
-      WoodSet.WoodPreset.SANDY,
-      false,
-          new TreeGrower(NatureSpirit.MOD_ID + "_saxaul", Optional.empty(), Optional.of(NSConfiguredFeatures.SAXAUL_TREE), Optional.empty())
-  );
+      () -> NSBoatEntity.Type.SAXAUL);
+    public static final SandyTreeSet SAXAUL_TREE_SET = new SandyTreeSet(
+            "saxaul",
+            new TreeGrower(NatureSpirit.MOD_ID + "_saxaul", Optional.empty(), Optional.of(NSConfiguredFeatures.SAXAUL_TREE), Optional.empty())
+    );
 
   public static final DeferredBlock<PaperLanternBlock> PAPER_LANTERN = registerTransparentBlock("paper_lantern", () -> new PaperLanternBlock(
           BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).forceSolidOn().strength(0.5F).sound(SoundType.LANTERN).lightLevel((state) -> 15).noOcclusion()
@@ -1708,27 +1776,33 @@ public class NSBlocks {
   );
 
   private static final List<WoodSet> WOOD_SETS = ImmutableList.of(
-          NSBlocks.REDWOOD,
-          NSBlocks.SUGI,
-          NSBlocks.WISTERIA,
-          NSBlocks.FIR,
-          NSBlocks.WILLOW,
-          NSBlocks.ASPEN,
-          NSBlocks.MAPLE,
-          NSBlocks.CYPRESS,
-          NSBlocks.OLIVE,
-          NSBlocks.JOSHUA,
-          NSBlocks.GHAF,
-          NSBlocks.PALO_VERDE,
-          NSBlocks.COCONUT,
-          NSBlocks.CEDAR,
-          NSBlocks.LARCH,
-          NSBlocks.MAHOGANY,
-          NSBlocks.SAXAUL
+          NSBlocks.REDWOOD_WOOD_SET,
+          NSBlocks.SUGI_WOOD_SET,
+          NSBlocks.WISTERIA_WOOD_SET,
+          NSBlocks.FIR_WOOD_SET,
+          NSBlocks.WILLOW_WOOD_SET,
+          NSBlocks.ASPEN_WOOD_SET,
+          NSBlocks.MAPLE_WOOD_SET,
+          NSBlocks.CYPRESS_WOOD_SET,
+          NSBlocks.OLIVE_WOOD_SET,
+          NSBlocks.JOSHUA_WOOD_SET,
+          NSBlocks.GHAF_WOOD_SET,
+          NSBlocks.PALO_VERDE_WOOD_SET,
+          NSBlocks.COCONUT_WOOD_SET,
+          NSBlocks.CEDAR_WOOD_SET,
+          NSBlocks.LARCH_WOOD_SET,
+          NSBlocks.MAHOGANY_WOOD_SET,
+          NSBlocks.SAXAUL_WOOD_SET
   );
 
   public static List<WoodSet> getWoodSets() {
     return WOOD_SETS;
+  }
+
+  public static void registerBlocks(IEventBus modEventBus) {
+      LeavesHashMap.put("wisteria_leaves", WISTERIA_LEAVES);
+      LeavesHashMap.put("yellow_aspen_leaves", YELLOW_ASPEN_LEAVES);
+      BLOCKS.register(modEventBus);
   }
 
 }

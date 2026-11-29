@@ -152,8 +152,8 @@ public class BranchingTrunkBlock extends PipeBlock implements SimpleWaterloggedB
                 BranchingTrunkBlock.WATERLOGGED,
                 state.getValue(BranchingTrunkBlock.WATERLOGGED)
         ).setValue(BranchingTrunkBlock.SHEARED, state.getValue(BranchingTrunkBlock.SHEARED));
-      } else if (state.is(NSBlocks.JOSHUA.getLog().get())) {
-        return NSBlocks.JOSHUA.getStrippedLog().get().defaultBlockState().setValue(BranchingTrunkBlock.DOWN, state.getValue(BranchingTrunkBlock.DOWN)).setValue(
+      } else if (state.is(NSBlocks.JOSHUA_WOOD_SET.getLog().get())) {
+        return NSBlocks.JOSHUA_WOOD_SET.getStrippedLog().get().defaultBlockState().setValue(BranchingTrunkBlock.DOWN, state.getValue(BranchingTrunkBlock.DOWN)).setValue(
                 BranchingTrunkBlock.UP,
                 state.getValue(BranchingTrunkBlock.UP)
         ).setValue(BranchingTrunkBlock.NORTH, state.getValue(BranchingTrunkBlock.NORTH)).setValue(
