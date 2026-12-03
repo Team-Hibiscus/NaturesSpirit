@@ -1,0 +1,23 @@
+package net.hibiscus.natures_spirit.registration;
+
+
+import net.hibiscus.natures_spirit.entity.CheeseArrowEntity;
+import net.hibiscus.natures_spirit.entity.NSBoatEntity;
+import net.hibiscus.natures_spirit.entity.NSChestBoatEntity;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+import java.util.function.Supplier;
+
+import static net.hibiscus.natures_spirit.platform.Services.registry;
+
+
+public class NSEntityTypes {
+
+  public static final Supplier<EntityType<NSBoatEntity>> NS_BOAT = registry().registerEntity("ns_boat", () -> EntityType.Builder.<NSBoatEntity>of(NSBoatEntity::new, MobCategory.MISC).sized(1.375f, 0.5625f).build("ns_boat"));
+  public static final Supplier<EntityType<NSChestBoatEntity>> NS_CHEST_BOAT = registry().registerEntity("ns_chest_boat", () -> EntityType.Builder.<NSChestBoatEntity>of(NSChestBoatEntity::new, MobCategory.MISC).sized(1.375f, 0.5625f).build("ns_chest_boat"));
+  private static final EntityType.Builder<CheeseArrowEntity> CHEESE_ARROW_ENTITY_BUILDER = EntityType.Builder.of(CheeseArrowEntity::new, MobCategory.MISC);
+  public static final Supplier<EntityType<CheeseArrowEntity>> CHEESE_ARROW = registry().registerEntity("cheese_arrow", () -> CHEESE_ARROW_ENTITY_BUILDER.sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("cheese_arrow"));
+  public static void init() {}
+}

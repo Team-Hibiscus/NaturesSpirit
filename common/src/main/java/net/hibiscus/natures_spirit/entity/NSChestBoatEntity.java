@@ -1,0 +1,79 @@
+package net.hibiscus.natures_spirit.entity;
+
+import net.hibiscus.natures_spirit.registration.NSBlocks;
+import net.hibiscus.natures_spirit.registration.NSEntityTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.ChestBoat;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+
+public class NSChestBoatEntity extends ChestBoat {
+
+  public NSChestBoatEntity(Level pLevel, double pX, double pY, double pZ) {
+    this(NSEntityTypes.NS_CHEST_BOAT.get(), pLevel);
+    this.setPos(pX, pY, pZ);
+    this.xo = pX;
+    this.yo = pY;
+    this.zo = pZ;
+  }
+
+  public NSChestBoatEntity(EntityType<? extends ChestBoat> pEntityType, Level pLevel) {
+    super(pEntityType, pLevel);
+  }
+
+  protected void defineSynchedData(SynchedEntityData.Builder p_326198_) {
+    p_326198_.define(DATA_ID_TYPE, NSBoatEntity.Type.REDWOOD.ordinal());
+    p_326198_.define(DATA_ID_PADDLE_LEFT, false);
+    p_326198_.define(DATA_ID_PADDLE_RIGHT, false);
+    p_326198_.define(DATA_ID_BUBBLE_TIME, 0);
+    p_326198_.define(DATA_ID_HURT, 0);
+    p_326198_.define(DATA_ID_HURTDIR, 1);
+    p_326198_.define(DATA_ID_DAMAGE, 0.0F);
+  }
+
+  protected void addAdditionalSaveData(CompoundTag pCompound) {
+    super.addAdditionalSaveData(pCompound);
+    pCompound.putString("Type", this.getNSVariant().getSerializedName());
+  }
+
+  protected void readAdditionalSaveData(CompoundTag pCompound) {
+    super.readAdditionalSaveData(pCompound);
+    if (pCompound.contains("Type", 8)) {
+      this.setVariant(NSBoatEntity.Type.byName(pCompound.getString("Type")));
+    }
+  }
+
+  @Override
+  public Item getDropItem() {
+    return switch (getNSVariant()) {
+      case REDWOOD -> NSBlocks.REDWOOD_WOOD_SET.getChestBoatItem().get();
+      case SUGI -> NSBlocks.SUGI_WOOD_SET.getChestBoatItem().get();
+      case WISTERIA -> NSBlocks.WISTERIA_WOOD_SET.getChestBoatItem().get();
+      case FIR -> NSBlocks.FIR_WOOD_SET.getChestBoatItem().get();
+      case WILLOW -> NSBlocks.WILLOW_WOOD_SET.getChestBoatItem().get();
+      case ASPEN -> NSBlocks.ASPEN_WOOD_SET.getChestBoatItem().get();
+      case MAPLE -> NSBlocks.MAPLE_WOOD_SET.getChestBoatItem().get();
+      case CYPRESS -> NSBlocks.CYPRESS_WOOD_SET.getChestBoatItem().get();
+      case OLIVE -> NSBlocks.OLIVE_WOOD_SET.getChestBoatItem().get();
+      case JOSHUA -> NSBlocks.JOSHUA_WOOD_SET.getChestBoatItem().get();
+      case GHAF -> NSBlocks.GHAF_WOOD_SET.getChestBoatItem().get();
+      case PALO_VERDE -> NSBlocks.PALO_VERDE_WOOD_SET.getChestBoatItem().get();
+      case COCONUT -> NSBlocks.COCONUT_WOOD_SET.getChestBoatItem().get();
+      case CEDAR -> NSBlocks.CEDAR_WOOD_SET.getChestBoatItem().get();
+      case LARCH -> NSBlocks.LARCH_WOOD_SET.getChestBoatItem().get();
+      case MAHOGANY -> NSBlocks.MAHOGANY_WOOD_SET.getChestBoatItem().get();
+      case SAXAUL -> NSBlocks.SAXAUL_WOOD_SET.getChestBoatItem().get();
+      default -> super.getDropItem();
+    };
+  }
+
+  public NSBoatEntity.Type getNSVariant() {
+    return NSBoatEntity.Type.byId(this.entityData.get(DATA_ID_TYPE));
+  }
+
+  public void setVariant(NSBoatEntity.Type pVariant) {
+    this.entityData.set(DATA_ID_TYPE, pVariant.ordinal());
+  }
+}
