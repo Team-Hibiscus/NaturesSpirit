@@ -1,6 +1,6 @@
 package net.hibiscus.naturespirit.mixin;
 
-import net.hibiscus.naturespirit.config.NSConfig;
+import net.hibiscus.naturespirit.NSConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.Level;

@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.GrowingPlantHeadBlock;
 import net.minecraft.world.level.block.NetherVines;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.function.Supplier;
 
@@ -20,9 +19,9 @@ public class DownwardVineBlock extends GrowingPlantHeadBlock {
 
   protected static final VoxelShape SHAPE = Block.box(4D, 9D, 4D, 12D, 16D, 12D);
 
-  private final Supplier<DeferredBlock<DownwardsVinePlantBlock>> vinesPlantBlock;
+  private final Supplier<DownwardsVinePlantBlock> vinesPlantBlock;
 
-  public DownwardVineBlock(Properties properties, Supplier<DeferredBlock<DownwardsVinePlantBlock>> vinesPlantBlock) {
+  public DownwardVineBlock(Properties properties, Supplier<DownwardsVinePlantBlock> vinesPlantBlock) {
     super(properties, Direction.DOWN, SHAPE, false, 0.1D);
     this.vinesPlantBlock = vinesPlantBlock;
   }
@@ -55,6 +54,6 @@ public class DownwardVineBlock extends GrowingPlantHeadBlock {
 
   @Override
   public Block getBodyBlock() {
-    return vinesPlantBlock.get().get();
+    return vinesPlantBlock.get();
   }
 }

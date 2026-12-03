@@ -19,7 +19,6 @@ import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.GrassColor;
 import net.minecraft.world.level.block.Block;
@@ -32,12 +31,13 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.neoforged.neoforge.registries.DeferredBlock;
+
+import java.util.function.Supplier;
 
 @EventBusSubscriber(modid = NatureSpirit.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class NSClient {
 
-  public static final ModelLayerLocation PIZZA_TOPPING = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, "pizza"), "toppings");
+  public static final ModelLayerLocation PIZZA_TOPPING = new ModelLayerLocation(NatureSpirit.id( "pizza"), "toppings");
 
   @SubscribeEvent
   public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
@@ -85,29 +85,12 @@ public class NSClient {
     Sheets.addWoodType(NSBlocks.LARCH_WOOD_SET.getWoodType().get());
     Sheets.addWoodType(NSBlocks.MAHOGANY_WOOD_SET.getWoodType().get());
     Sheets.addWoodType(NSBlocks.SAXAUL_WOOD_SET.getWoodType().get());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.PIZZA_BLOCK.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.LARGE_CALCITE_BUD.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.SMALL_CALCITE_BUD.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.CALCITE_CLUSTER.get(), RenderType.cutout());
 
-    for (DeferredBlock<? extends Block> block : NSRegistryHelper.RenderLayerHashMap.values()) {
+    Sheets.addWoodType(NSBlocks.PAPER_WOOD_TYPE.get());
+
+    for (Supplier<? extends Block> block : NSRegistryHelper.CutoutList) {
       ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout());
     }
-
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.COCONUT_THATCH_CARPET.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.COCONUT_THATCH_SLAB.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.COCONUT_THATCH.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.COCONUT_THATCH_STAIRS.get(), RenderType.cutout());
-
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.EVERGREEN_THATCH_CARPET.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.EVERGREEN_THATCH_SLAB.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.EVERGREEN_THATCH.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.EVERGREEN_THATCH_STAIRS.get(), RenderType.cutout());
-
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.XERIC_THATCH_CARPET.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.XERIC_THATCH_SLAB.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.XERIC_THATCH.get(), RenderType.cutout());
-    ItemBlockRenderTypes.setRenderLayer(NSBlocks.XERIC_THATCH_STAIRS.get(), RenderType.cutout());
   }
 
   @SubscribeEvent

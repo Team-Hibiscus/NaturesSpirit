@@ -37,42 +37,24 @@ public class VinesTreeSet extends TreeSet {
 
   @Override
   public DeferredBlock<VinesLeavesBlock> createLeaves() {
-    DeferredBlock<VinesLeavesBlock> block = registerTransparentBlock(getName() + "_leaves", () -> new VinesLeavesBlock(BlockBehaviour.Properties.of().strength(0.2F).randomTicks().sound(SoundType.GRASS).mapColor(MapColor.PLANT).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never), vinesPlant, vines) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 60;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 30;
-          }
-        }
-    );
+    DeferredBlock<VinesLeavesBlock> block = registerTransparentBlock(getName() + "_leaves", () -> new VinesLeavesBlock(BlockBehaviour.Properties.of().strength(0.2F).randomTicks().sound(SoundType.GRASS).mapColor(MapColor.PLANT).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never), vinesPlant, vines));
     LeavesHashMap.put(getName(), block);
     return block;
-  }
-
-  public DeferredBlock<DownwardVineBlock> createVines(Supplier<DeferredBlock<DownwardsVinePlantBlock>> vinesPlantBlock) {
-    DeferredBlock<DownwardVineBlock> vinesBlock = registerTransparentBlock(getName() + "_vines", () -> new DownwardVineBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).randomTicks().noCollission().noOcclusion().instabreak().sound(SoundType.WEEPING_VINES), vinesPlantBlock));
-    return vinesBlock;
   }
 
   public DeferredBlock<DownwardsVinePlantBlock> getVinesPlant() {
     return vinesPlant;
   }
 
-  public DeferredBlock<DownwardsVinePlantBlock> createVinesPlant(DeferredBlock<DownwardVineBlock> vines) {
-    DeferredBlock<DownwardsVinePlantBlock> vinesPlant = registerTransparentBlockWithoutItem(getName() + "_vines_plant", () -> new DownwardsVinePlantBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).noCollission().noOcclusion().instabreak().sound(SoundType.WEEPING_VINES).dropsLike(vines.get()), vines));
-    return vinesPlant;
-  }
-
   public DeferredBlock<DownwardVineBlock> getVines() {
     return vines;
+  }
+
+  public DeferredBlock<DownwardVineBlock> createVines(Supplier<Supplier<DownwardsVinePlantBlock>> vinesPlantBlock) {
+    return registerTransparentBlock(getName() + "_vines", () -> new DownwardVineBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).randomTicks().noCollission().noOcclusion().instabreak().sound(SoundType.WEEPING_VINES), vinesPlantBlock.get()));
+  }
+
+  public DeferredBlock<DownwardsVinePlantBlock> createVinesPlant(DeferredBlock<DownwardVineBlock> vines) {
+    return registerTransparentBlockWithoutItem(getName() + "_vines_plant", () -> new DownwardsVinePlantBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).noCollission().noOcclusion().instabreak().sound(SoundType.WEEPING_VINES).dropsLike(vines.get()), vines));
   }
 }

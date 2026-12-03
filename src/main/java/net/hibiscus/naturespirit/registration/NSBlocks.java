@@ -57,28 +57,18 @@ public class NSBlocks {
 
   public static final DeferredBlock<RedMossBlock> RED_MOSS_BLOCK = registerBlock("red_moss_block", () -> new RedMossBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.1F).sound(SoundType.MOSS).pushReaction(PushReaction.DESTROY)));
   public static final DeferredBlock<CarpetBlock> RED_MOSS_CARPET = registerBlock("red_moss_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.1F).sound(SoundType.MOSS_CARPET).pushReaction(PushReaction.DESTROY)));
-
   public static final DeferredBlock<Block> SANDY_SOIL = registerBlock("sandy_soil", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).instrument(NoteBlockInstrument.BASEDRUM).strength(0.5F).sound(SoundType.GRAVEL)));
-
   public static final DeferredBlock<ColoredFallingBlock> PINK_SAND = registerBlock("pink_sand", () -> new ColoredFallingBlock(new ColorRGBA(14331784), BlockBehaviour.Properties.of().mapColor(MapColor.RAW_IRON).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND)));
-
   public static final DeferredBlock<Block> PINK_SANDSTONE = registerBlock("pink_sandstone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.8F)));
-
   public static final DeferredBlock<StairBlock> PINK_SANDSTONE_STAIRS = registerBlock("pink_sandstone_stairs", () -> new StairBlock(PINK_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(PINK_SANDSTONE.get())));
   public static final DeferredBlock<WallBlock> PINK_SANDSTONE_WALL = registerBlock("pink_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(PINK_SANDSTONE.get()).forceSolidOn()));
   public static final DeferredBlock<SlabBlock> PINK_SANDSTONE_SLAB = registerBlock("pink_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F)));
   public static final DeferredBlock<Block> CHISELED_PINK_SANDSTONE = registerBlock("chiseled_pink_sandstone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.8F)));
-
   public static final DeferredBlock<Block> SMOOTH_PINK_SANDSTONE = registerBlock("smooth_pink_sandstone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F)));
-
   public static final DeferredBlock<StairBlock> SMOOTH_PINK_SANDSTONE_STAIRS = registerBlock("smooth_pink_sandstone_stairs", () -> new StairBlock(SMOOTH_PINK_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(SMOOTH_PINK_SANDSTONE.get())));
-
   public static final DeferredBlock<SlabBlock> SMOOTH_PINK_SANDSTONE_SLAB = registerBlock("smooth_pink_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(SMOOTH_PINK_SANDSTONE.get())));
-
   public static final DeferredBlock<Block> CUT_PINK_SANDSTONE = registerBlock("cut_pink_sandstone", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.8F)));
-
   public static final DeferredBlock<SlabBlock> CUT_PINK_SANDSTONE_SLAB = registerBlock("cut_pink_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F)));
-
   public static final DeferredBlock<SemiTallGrassBlock> TALL_FRIGID_GRASS = registerTallPlantBlock("tall_frigid_grass", () -> new SemiTallGrassBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GLOW_LICHEN).noCollission().replaceable().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
   public static final DeferredBlock<NSFernBlock> FRIGID_GRASS = registerTransparentBlock("frigid_grass", () -> new NSFernBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GLOW_LICHEN).noCollission().replaceable().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).pushReaction(PushReaction.DESTROY), TALL_FRIGID_GRASS));
   public static final DeferredBlock<FlowerPotBlock> POTTED_FRIGID_GRASS = registerTransparentBlockWithoutItem("potted_frigid_grass", () -> new FlowerPotBlock((() -> (FlowerPotBlock) Blocks.FLOWER_POT), FRIGID_GRASS, BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)));
@@ -172,79 +162,39 @@ public class NSBlocks {
   public static final FlowerSet BLACK_IRIS = new FlowerSet("black_iris", Items.BLACK_DYE, MobEffects.DAMAGE_BOOST, FlowerSet.FlowerPreset.SMALL);
   public static final FlowerSet RUBY_BLOSSOMS = new FlowerSet("ruby_blossoms", Items.RED_DYE, MobEffects.JUMP, FlowerSet.FlowerPreset.BIG_SMALL);
   public static final FlowerSet SILVERBUSH = new FlowerSet("silverbush", FlowerSet.FlowerPreset.BIG_TALL);
-
-
   public static final DeferredBlock<WaterFlowerbedBlock> HELVOLA = registerTransparentBlockWithoutItem("helvola", () -> new WaterFlowerbedBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).randomTicks().noOcclusion().instabreak().friction(0.8F).sound(SoundType.LILY_PAD)));
   public static final DeferredItem<PlaceOnWaterBlockItem> HELVOLA_PAD_ITEM = registerItem("helvola_pad", () -> new PlaceOnWaterBlockItem(HELVOLA.get(), new Item.Properties()));
   public static final DeferredItem<Item> HELVOLA_FLOWER_ITEM = registerItem("helvola_flower", () -> new Item(new Item.Properties()));
-
   public static final DeferredBlock<LotusFlowerBlock> LOTUS_FLOWER = registerTransparentBlockWithoutItem("lotus_flower", () -> new LotusFlowerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).pushReaction(PushReaction.DESTROY).randomTicks().noOcclusion().instabreak().sound(SoundType.LILY_PAD)));
   public static final DeferredItem<PlaceOnWaterBlockItem> LOTUS_FLOWER_ITEM = registerItem("lotus_flower", () -> new PlaceOnWaterBlockItem(LOTUS_FLOWER.get(), new Item.Properties()));
   public static final DeferredBlock<LotusStemBlock> LOTUS_STEM = registerTransparentBlock("lotus_stem", () -> new LotusStemBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).pushReaction(PushReaction.DESTROY).noCollission().noOcclusion().instabreak().sound(SoundType.LILY_PAD), LOTUS_FLOWER.get()));
-
   public static final DeferredBlock<GrowingBranchingTrunkBlock> ALLUAUDIA = registerTransparentBlock("alluaudia", () -> new GrowingBranchingTrunkBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).mapColor(MapColor.COLOR_GREEN).noOcclusion().sound(SoundType.VINE).destroyTime(.5f).strength(.5f).forceSolidOff()));
   public static final DeferredBlock<GrowingBranchingTrunkBlock> STRIPPED_ALLUAUDIA = registerTransparentBlock("stripped_alluaudia", () -> new GrowingBranchingTrunkBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).mapColor(MapColor.WOOD).noOcclusion().sound(SoundType.VINE).destroyTime(.5f).strength(.5f).forceSolidOff()));
-  public static final DeferredBlock<RotatedPillarBlock> STRIPPED_ALLUAUDIA_BUNDLE = registerTransparentBlock("stripped_alluaudia_bundle", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).noOcclusion().sound(SoundType.VINE).destroyTime(.6f).strength(.6f)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<Block> ALLUAUDIA_BUNDLE = registerTransparentBlock("alluaudia_bundle", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).noOcclusion().sound(SoundType.VINE).destroyTime(.6f).strength(.6f)) {
-
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-
+  public static final DeferredBlock<RotatedPillarBlock> STRIPPED_ALLUAUDIA_BUNDLE = registerTransparentBlock("stripped_alluaudia_bundle", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).noOcclusion().sound(SoundType.VINE).destroyTime(.6f).strength(.6f)));
+  public static final DeferredBlock<Block> ALLUAUDIA_BUNDLE = registerTransparentBlock("alluaudia_bundle", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).noOcclusion().sound(SoundType.VINE).destroyTime(.6f).strength(.6f)));
   public static final FoodProperties OLIVE_COMPONENT = (new FoodProperties.Builder()).nutrition(2).saturationModifier(0.4F).build();
   public static final DeferredItem<Item> OLIVES = registerItem("olives", () -> new Item(new Item.Properties().food(OLIVE_COMPONENT)));
-
   public static final DeferredBlock<RotatedPillarBlock> DESERT_TURNIP_ROOT_BLOCK = registerBlock("desert_turnip_root_block", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.PODZOL).strength(1.0F).sound(SoundType.ROOTS)));
   public static final DeferredBlock<DesertTurnipBlock> DESERT_TURNIP_BLOCK = registerBlock("desert_turnip_block", () -> new DesertTurnipBlock(BlockBehaviour.Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).mapColor(MapColor.ICE).strength(1.0F).sound(SoundType.ROOTS)));
   public static final DeferredBlock<DesertTurnipStemBlock> DESERT_TURNIP_STEM = registerTransparentBlockWithoutItem("desert_turnip_stem", () -> new DesertTurnipStemBlock((DesertTurnipBlock) DESERT_TURNIP_BLOCK.get(), DESERT_TURNIP_ROOT_BLOCK.get(), BlockBehaviour.Properties.of().noCollission().instabreak().randomTicks().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
-  public static final DeferredItem<DesertTurnipItem> DESERT_TURNIP = registerItem("desert_turnip", () -> new DesertTurnipItem(DESERT_TURNIP_STEM.get(), (new Item.Properties()).food(DESERT_TURNIP_FOOD_COMPONENT)));
   public static final FoodProperties DESERT_TURNIP_FOOD_COMPONENT = (new FoodProperties.Builder()).nutrition(2).saturationModifier(0.3F).fast().build();
+  public static final DeferredItem<DesertTurnipItem> DESERT_TURNIP = registerItem("desert_turnip", () -> new DesertTurnipItem(DESERT_TURNIP_STEM.get(), (new Item.Properties()).food(DESERT_TURNIP_FOOD_COMPONENT)));
   public static final DeferredBlock<CheeseBlock> CHEESE_BLOCK = registerBlockWithoutItem("cheese_block", () -> new CheeseBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(2.0F, 1.0F).sound(SoundType.AZALEA_LEAVES)));
   public static final DeferredItem<SolidBucketItem> CHEESE_BUCKET = registerItem("cheese_bucket", () -> new SolidBucketItem(CHEESE_BLOCK.get(), SoundEvents.BUCKET_EMPTY, (new Item.Properties()).stacksTo(1).craftRemainder(Items.BUCKET)));
   public static final DeferredItem<CheeseArrowItem> CHEESE_ARROW = registerItem("cheese_arrow", () -> new CheeseArrowItem(new Item.Properties()));
   public static final DeferredBlock<MilkCauldronBlock> MILK_CAULDRON = registerBlockWithoutItem("milk_cauldron", () -> new MilkCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).dropsLike(Blocks.CAULDRON)));
   public static final DeferredBlock<CheeseCauldronBlock> CHEESE_CAULDRON = registerBlockWithoutItem("cheese_cauldron", () -> new CheeseCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON).dropsLike(Blocks.CAULDRON)));
-
   public static final FoodProperties STANDARD_PIZZA_COMPONENT = (new FoodProperties.Builder()).nutrition(2).saturationModifier(0.2F).build();
-  public static final DeferredBlock<PizzaBlock> PIZZA_BLOCK = registerBlockWithoutItem("pizza_block", () -> new PizzaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE)));
+  public static final DeferredBlock<PizzaBlock> PIZZA_BLOCK = registerTransparentBlockWithoutItem("pizza_block", () -> new PizzaBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE)));
   public static final DeferredItem<PizzaItem> WHOLE_PIZZA = registerItem("whole_pizza", () -> new PizzaItem(PIZZA_BLOCK.get(), new Item.Properties().stacksTo(1).food(STANDARD_PIZZA_COMPONENT)));  public static final Supplier<BlockEntityType<PizzaBlockEntity>> PIZZA_BLOCK_ENTITY_TYPE = BLOCK_ENTITIES.register("pizza_block_entity", () -> BlockEntityType.Builder.of(PizzaBlockEntity::new, PIZZA_BLOCK.get()).build(null));
   public static final DeferredItem<PizzaItem> THREE_QUARTERS_PIZZA = registerItem("three_quarters_pizza", () -> new PizzaItem(PIZZA_BLOCK.get(), new Item.Properties().stacksTo(1).food(STANDARD_PIZZA_COMPONENT)));
   public static final DeferredItem<PizzaItem> HALF_PIZZA = registerItem("half_pizza", () -> new PizzaItem(PIZZA_BLOCK.get(), new Item.Properties().stacksTo(1).food(STANDARD_PIZZA_COMPONENT)));
   public static final DeferredItem<PizzaItem> QUARTER_PIZZA = registerItem("quarter_pizza", () -> new PizzaItem(PIZZA_BLOCK.get(), new Item.Properties().stacksTo(1).food(STANDARD_PIZZA_COMPONENT)));
   public static final DeferredItem<Item> CHALK_POWDER = registerItem("chalk_powder", () -> new Item((new Item.Properties())));
   public static final DeferredItem<Item> CALCITE_SHARD = registerItem("calcite_shard", () -> new Item(new Item.Properties()));
-  public static final DeferredBlock<AmethystClusterBlock> CALCITE_CLUSTER = registerBlock("calcite_cluster", () -> new AmethystClusterBlock(7, 3, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).forceSolidOn().noOcclusion().randomTicks().sound(SoundType.CALCITE).strength(1.5F).pushReaction(PushReaction.DESTROY)));
-  public static final DeferredBlock<AmethystClusterBlock> LARGE_CALCITE_BUD = registerBlock("large_calcite_bud", () -> new AmethystClusterBlock(4, 3, BlockBehaviour.Properties.ofFullCopy(CALCITE_CLUSTER.get()).sound(SoundType.CALCITE).forceSolidOn().pushReaction(PushReaction.DESTROY)));
-  public static final DeferredBlock<AmethystClusterBlock> SMALL_CALCITE_BUD = registerBlock("small_calcite_bud", () -> new AmethystClusterBlock(3, 4, BlockBehaviour.Properties.ofFullCopy(CALCITE_CLUSTER.get()).sound(SoundType.CALCITE).forceSolidOn().pushReaction(PushReaction.DESTROY)));
+  public static final DeferredBlock<AmethystClusterBlock> CALCITE_CLUSTER = registerTransparentBlock("calcite_cluster", () -> new AmethystClusterBlock(7, 3, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).forceSolidOn().noOcclusion().randomTicks().sound(SoundType.CALCITE).strength(1.5F).pushReaction(PushReaction.DESTROY)));
+  public static final DeferredBlock<AmethystClusterBlock> LARGE_CALCITE_BUD = registerTransparentBlock("large_calcite_bud", () -> new AmethystClusterBlock(4, 3, BlockBehaviour.Properties.ofFullCopy(CALCITE_CLUSTER.get()).sound(SoundType.CALCITE).forceSolidOn().pushReaction(PushReaction.DESTROY)));
+  public static final DeferredBlock<AmethystClusterBlock> SMALL_CALCITE_BUD = registerTransparentBlock("small_calcite_bud", () -> new AmethystClusterBlock(3, 4, BlockBehaviour.Properties.ofFullCopy(CALCITE_CLUSTER.get()).sound(SoundType.CALCITE).forceSolidOn().pushReaction(PushReaction.DESTROY)));
   public static final StoneSet TRAVERTINE = new StoneSet("travertine", MapColor.COLOR_LIGHT_GRAY, 1.5F, true, true, true, true);
   public static final StoneSet CHERT = new StoneSet("chert", MapColor.WOOD, .9F, false, true, false, true, true);
   public static final DeferredBlock<DropExperienceBlock> CHERT_GOLD_ORE = registerBlock("chert_gold_ore", () -> new DropExperienceBlock(ConstantInt.of(0), BlockBehaviour.Properties.ofFullCopy(Blocks.GOLD_ORE).mapColor(MapColor.WOOD).strength(.9f)));
@@ -267,228 +217,20 @@ public class NSBlocks {
   public static final DeferredBlock<CeilingHangingSignBlock> PAPER_HANGING_SIGN = registerBlockWithoutItem("paper_hanging_sign", () -> new CeilingHangingSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getHangingSign().get())));
   public static final DeferredBlock<WallHangingSignBlock> PAPER_WALL_HANGING_SIGN = registerBlockWithoutItem("paper_wall_hanging_sign", () -> new WallHangingSignBlock(PAPER_WOOD_TYPE.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getHangingSign().get()).dropsLike(PAPER_HANGING_SIGN.get())));
   public static final DeferredItem<HangingSignItem> PAPER_HANGING_SIGN_ITEM = registerItem("paper_hanging_sign", () -> new HangingSignItem(PAPER_HANGING_SIGN.get(), PAPER_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
-  public static final DeferredBlock<Block> PAPER_BLOCK = registerBlock("paper_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get())) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<IronBarsBlock> PAPER_PANEL = registerBlock("paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get()).noOcclusion()) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<DoorBlock> PAPER_DOOR = registerTransparentBlock("paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getDoor().get())) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<TrapDoorBlock> PAPER_TRAPDOOR = registerTransparentBlock("paper_trapdoor", () -> new TrapDoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).strength(3.0f).sound(SoundType.WOOD).isValidSpawn(NSRegistryHelper::never).noOcclusion()) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<Block> FRAMED_PAPER_BLOCK = registerBlock("framed_paper_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get())) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<IronBarsBlock> FRAMED_PAPER_PANEL = registerBlock("framed_paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get()).noOcclusion()) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<DoorBlock> FRAMED_PAPER_DOOR = registerTransparentBlock("framed_paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getDoor().get())) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<TrapDoorBlock> FRAMED_PAPER_TRAPDOOR = registerTransparentBlock("framed_paper_trapdoor", () -> new TrapDoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).strength(3.0f).sound(SoundType.WOOD).isValidSpawn(NSRegistryHelper::never).noOcclusion()) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<GlazedTerracottaBlock> BLOOMING_PAPER_BLOCK = registerBlock("blooming_paper_block", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get())) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<IronBarsBlock> BLOOMING_PAPER_PANEL = registerBlock("blooming_paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get()).noOcclusion()) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<DoorBlock> BLOOMING_PAPER_DOOR = registerTransparentBlock("blooming_paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getDoor().get())) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<TrapDoorBlock> BLOOMING_PAPER_TRAPDOOR = registerTransparentBlock("blooming_paper_trapdoor", () -> new TrapDoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).strength(3.0f).sound(SoundType.WOOD).isValidSpawn(NSRegistryHelper::never).noOcclusion()) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
+  public static final DeferredBlock<Block> PAPER_BLOCK = registerBlock("paper_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get())));
+  public static final DeferredBlock<IronBarsBlock> PAPER_PANEL = registerBlock("paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get()).noOcclusion()));
+  public static final DeferredBlock<DoorBlock> PAPER_DOOR = registerTransparentBlock("paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getDoor().get())));
+  public static final DeferredBlock<TrapDoorBlock> PAPER_TRAPDOOR = registerTransparentBlock("paper_trapdoor", () -> new TrapDoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).strength(3.0f).sound(SoundType.WOOD).isValidSpawn(NSRegistryHelper::never).noOcclusion()));
+  public static final DeferredBlock<Block> FRAMED_PAPER_BLOCK = registerBlock("framed_paper_block", () -> new Block(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get())));
+  public static final DeferredBlock<IronBarsBlock> FRAMED_PAPER_PANEL = registerBlock("framed_paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get()).noOcclusion()));
+  public static final DeferredBlock<DoorBlock> FRAMED_PAPER_DOOR = registerTransparentBlock("framed_paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getDoor().get())));
+  public static final DeferredBlock<TrapDoorBlock> FRAMED_PAPER_TRAPDOOR = registerTransparentBlock("framed_paper_trapdoor", () -> new TrapDoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).strength(3.0f).sound(SoundType.WOOD).isValidSpawn(NSRegistryHelper::never).noOcclusion()));
+  public static final DeferredBlock<GlazedTerracottaBlock> BLOOMING_PAPER_BLOCK = registerBlock("blooming_paper_block", () -> new GlazedTerracottaBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get())));
+  public static final DeferredBlock<IronBarsBlock> BLOOMING_PAPER_PANEL = registerBlock("blooming_paper_panel", () -> new IronBarsBlock(BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getPlanks().get()).noOcclusion()));
+  public static final DeferredBlock<DoorBlock> BLOOMING_PAPER_DOOR = registerTransparentBlock("blooming_paper_door", () -> new DoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.ofFullCopy(SUGI_WOOD_SET.getDoor().get())));
+  public static final DeferredBlock<TrapDoorBlock> BLOOMING_PAPER_TRAPDOOR = registerTransparentBlock("blooming_paper_trapdoor", () -> new TrapDoorBlock(PAPER_BLOCK_SET.get(), BlockBehaviour.Properties.of().ignitedByLava().instrument(NoteBlockInstrument.BASS).strength(3.0f).sound(SoundType.WOOD).isValidSpawn(NSRegistryHelper::never).noOcclusion()));
   public static final MosaicBarkWoodSet WISTERIA_WOOD_SET = new MosaicBarkWoodSet("wisteria", MapColor.COLOR_GRAY, MapColor.TERRACOTTA_WHITE, () -> NSBoatEntity.Type.WISTERIA);
-  public static final DeferredBlock<LeavesBlock> WISTERIA_LEAVES = registerTransparentBlock("wisteria_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 60;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 30;
-        }
-      }
-  );
+  public static final DeferredBlock<LeavesBlock> WISTERIA_LEAVES = registerTransparentBlock("wisteria_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never)));
   public static final WisteriaTreeSet BLUE_WISTERIA_TREE_SET = new WisteriaTreeSet("blue_wisteria", new TreeGrower(NatureSpirit.MOD_ID + "blue_wisteria", Optional.empty(), Optional.of(NSConfiguredFeatures.BLUE_WISTERIA_TREE), Optional.empty()));
   public static final WisteriaTreeSet PURPLE_WISTERIA_TREE_SET = new WisteriaTreeSet("purple_wisteria", new TreeGrower(NatureSpirit.MOD_ID + "purple_wisteria", Optional.empty(), Optional.of(NSConfiguredFeatures.PURPLE_WISTERIA_TREE), Optional.empty()));
   public static final WisteriaTreeSet PINK_WISTERIA_TREE_SET = new WisteriaTreeSet("pink_wisteria", new TreeGrower(NatureSpirit.MOD_ID + "pink_wisteria", Optional.empty(), Optional.of(NSConfiguredFeatures.PINK_WISTERIA_TREE), Optional.empty()));
@@ -498,23 +240,7 @@ public class NSBlocks {
   public static final BarkWoodSet WILLOW_WOOD_SET = new BarkWoodSet("willow", MapColor.TERRACOTTA_BLACK, MapColor.TERRACOTTA_BROWN, () -> NSBoatEntity.Type.WILLOW);
   public static final VinesTreeSet WILLOW_TREE_SET = new VinesTreeSet("willow", new TreeGrower(NatureSpirit.MOD_ID + "_willow", Optional.empty(), Optional.of(NSConfiguredFeatures.WILLOW_TREE), Optional.empty()));
   public static final BarkWoodSet ASPEN_WOOD_SET = new BarkWoodSet("aspen", MapColor.WOOL, MapColor.SAND, () -> NSBoatEntity.Type.ASPEN);
-  public static final DeferredBlock<LeavesBlock> YELLOW_ASPEN_LEAVES = registerTransparentBlock("yellow_aspen_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 60;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 30;
-        }
-      }
-  );
+  public static final DeferredBlock<LeavesBlock> YELLOW_ASPEN_LEAVES = registerTransparentBlock("yellow_aspen_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never)));
   public static final TreeSet ASPEN_TREE_SET = new TreeSet("aspen", new TreeGrower(NatureSpirit.MOD_ID + "_aspen", .5f, Optional.empty(), Optional.empty(), Optional.of(NSConfiguredFeatures.ASPEN_TREE), Optional.of(NSConfiguredFeatures.YELLOW_ASPEN_TREE), Optional.empty(), Optional.empty()));
   public static final BarkWoodSet MAPLE_WOOD_SET = new BarkWoodSet("maple", MapColor.PODZOL, MapColor.COLOR_ORANGE, () -> NSBoatEntity.Type.MAPLE);
   public static final ParticleTreeSet RED_MAPLE_TREE_SET = new ParticleTreeSet("red_maple", new TreeGrower(NatureSpirit.MOD_ID + "_maple", Optional.empty(), Optional.of(NSConfiguredFeatures.RED_MAPLE_TREE), Optional.empty()), NSParticleTypes.RED_MAPLE_LEAVES_PARTICLE, 100);
@@ -524,167 +250,23 @@ public class NSBlocks {
   public static final TreeSet CYPRESS_TREE_SET = new TreeSet("cypress", new TreeGrower(NatureSpirit.MOD_ID + "_cypress", Optional.empty(), Optional.of(NSConfiguredFeatures.CYPRESS_TREE), Optional.empty()));
   public static final BarkWoodSet OLIVE_WOOD_SET = new BarkWoodSet("olive", MapColor.SAND, MapColor.GRASS, () -> NSBoatEntity.Type.OLIVE);
   public static final TreeSet OLIVE_TREE_SET = new TreeSet("olive", new TreeGrower(NatureSpirit.MOD_ID + "_olive", Optional.of(NSConfiguredFeatures.OLIVE_TREE), Optional.empty(), Optional.empty()));
-  public static final DeferredBlock<OliveBranchBlock> OLIVE_BRANCH = registerTransparentBlock("olive_branch", () -> new OliveBranchBlock(BlockBehaviour.Properties.of().instabreak().noCollission().randomTicks().sound(SoundType.GRASS).noOcclusion().pushReaction(PushReaction.DESTROY)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
+  public static final DeferredBlock<OliveBranchBlock> OLIVE_BRANCH = registerTransparentBlock("olive_branch", () -> new OliveBranchBlock(BlockBehaviour.Properties.of().instabreak().noCollission().randomTicks().sound(SoundType.GRASS).noOcclusion().pushReaction(PushReaction.DESTROY)));
   public static final JoshuaWoodSet JOSHUA_WOOD_SET = new JoshuaWoodSet("joshua", MapColor.GRASS, MapColor.DEEPSLATE, () -> NSBoatEntity.Type.JOSHUA);
   public static final TreeSet JOSHUA_TREE_SET = new SandyTreeSet("joshua", new TreeGrower(NatureSpirit.MOD_ID + "_joshua", Optional.empty(), Optional.of(NSConfiguredFeatures.JOSHUA_TREE), Optional.empty()));
   public static final BarkWoodSet GHAF_WOOD_SET = new BarkWoodSet("ghaf", MapColor.COLOR_LIGHT_GRAY, MapColor.COLOR_BROWN, () -> NSBoatEntity.Type.GHAF);
   public static final TreeSet GHAF_TREE_SET = new TreeSet("ghaf", new TreeGrower(NatureSpirit.MOD_ID + "_ghaf", Optional.empty(), Optional.of(NSConfiguredFeatures.GHAF_TREE), Optional.empty()));
-  public static final DeferredBlock<Block> XERIC_THATCH = registerBlock("xeric_thatch", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.4F).sound(SoundType.GRASS)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<StairBlock> XERIC_THATCH_STAIRS = registerBlock("xeric_thatch_stairs", () -> new StairBlock(XERIC_THATCH.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(XERIC_THATCH.get())) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<SlabBlock> XERIC_THATCH_SLAB = registerBlock("xeric_thatch_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).sound(SoundType.GRASS).strength(0.4f)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<CarpetBlock> XERIC_THATCH_CARPET = registerBlock("xeric_thatch_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0F).pushReaction(PushReaction.DESTROY).sound(SoundType.GRASS)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
+  public static final DeferredBlock<Block> XERIC_THATCH = registerTransparentBlock("xeric_thatch", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0.4F).sound(SoundType.GRASS)));
+  public static final DeferredBlock<StairBlock> XERIC_THATCH_STAIRS = registerTransparentBlock("xeric_thatch_stairs", () -> new StairBlock(XERIC_THATCH.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(XERIC_THATCH.get())));
+  public static final DeferredBlock<SlabBlock> XERIC_THATCH_SLAB = registerTransparentBlock("xeric_thatch_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).sound(SoundType.GRASS).strength(0.4f)));
+  public static final DeferredBlock<CarpetBlock> XERIC_THATCH_CARPET = registerTransparentBlock("xeric_thatch_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(0F).pushReaction(PushReaction.DESTROY).sound(SoundType.GRASS)));
   public static final BarkWoodSet PALO_VERDE_WOOD_SET = new BarkWoodSet("palo_verde", MapColor.COLOR_YELLOW, MapColor.GLOW_LICHEN, () -> NSBoatEntity.Type.PALO_VERDE);
   public static final TreeSet PALO_VERDE_TREE_SET = new SandyTreeSet("palo_verde", new TreeGrower(NatureSpirit.MOD_ID + "_coconut", Optional.empty(), Optional.of(NSConfiguredFeatures.COCONUT_TREE), Optional.empty()));
   public static final MosaicBarkWoodSet COCONUT_WOOD_SET = new MosaicBarkWoodSet("coconut", MapColor.CRIMSON_STEM, MapColor.COLOR_BROWN, () -> NSBoatEntity.Type.COCONUT);
   public static final CoconutTreeSet COCONUT_TREE_SET = new CoconutTreeSet("coconut", new TreeGrower(NatureSpirit.MOD_ID + "_coconut", Optional.empty(), Optional.of(NSConfiguredFeatures.COCONUT_TREE), Optional.empty()));
-  public static final DeferredBlock<Block> COCONUT_THATCH = registerBlock("coconut_thatch", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.4F).sound(SoundType.GRASS)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<StairBlock> COCONUT_THATCH_STAIRS = registerBlock("coconut_thatch_stairs", () -> new StairBlock(COCONUT_THATCH.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(COCONUT_THATCH.get())) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<SlabBlock> COCONUT_THATCH_SLAB = registerBlock("coconut_thatch_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.GRASS).strength(0.4f)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<CarpetBlock> COCONUT_THATCH_CARPET = registerBlock("coconut_thatch_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0F).pushReaction(PushReaction.DESTROY).sound(SoundType.GRASS)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
+  public static final DeferredBlock<Block> COCONUT_THATCH = registerTransparentBlock("coconut_thatch", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.4F).sound(SoundType.GRASS)));
+  public static final DeferredBlock<StairBlock> COCONUT_THATCH_STAIRS = registerTransparentBlock("coconut_thatch_stairs", () -> new StairBlock(COCONUT_THATCH.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(COCONUT_THATCH.get())));
+  public static final DeferredBlock<SlabBlock> COCONUT_THATCH_SLAB = registerTransparentBlock("coconut_thatch_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.GRASS).strength(0.4f)));
+  public static final DeferredBlock<CarpetBlock> COCONUT_THATCH_CARPET = registerTransparentBlock("coconut_thatch_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0F).pushReaction(PushReaction.DESTROY).sound(SoundType.GRASS)));
   public static final DeferredBlock<CoconutBlock> COCONUT_BLOCK = registerTransparentBlock("coconut", () -> new CoconutBlock(BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.GRASS).noOcclusion().pushReaction(PushReaction.DESTROY)));
   public static final FoodProperties COCONUT_COMPONENT = (new FoodProperties.Builder()).nutrition(6).saturationModifier(0.6F).build();
   public static final DeferredItem<Item> COCONUT_SHELL = registerItem("coconut_shell", () -> new Item(new Item.Properties()));
@@ -693,74 +275,10 @@ public class NSBlocks {
   public static final SandyTreeSet CEDAR_TREE_SET = new SandyTreeSet("cedar", new TreeGrower(NatureSpirit.MOD_ID + "_cedar", Optional.empty(), Optional.of(NSConfiguredFeatures.CEDAR_TREE), Optional.empty()));
   public static final BarkWoodSet LARCH_WOOD_SET = new BarkWoodSet("larch", MapColor.COLOR_BLUE, MapColor.COLOR_LIGHT_GRAY, () -> NSBoatEntity.Type.LARCH);
   public static final FrostyTreeSet LARCH_TREE_SET = new FrostyTreeSet("larch", new TreeGrower(NatureSpirit.MOD_ID + "_larch", Optional.empty(), Optional.of(NSConfiguredFeatures.LARCH_TREE), Optional.empty()));
-  public static final DeferredBlock<Block> EVERGREEN_THATCH = registerBlock("evergreen_thatch", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.4F).sound(SoundType.GRASS)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<StairBlock> EVERGREEN_THATCH_STAIRS = registerBlock("evergreen_thatch_stairs", () -> new StairBlock(EVERGREEN_THATCH.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(EVERGREEN_THATCH.get())) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<SlabBlock> EVERGREEN_THATCH_SLAB = registerBlock("evergreen_thatch_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.GRASS).strength(0.4f)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
-  public static final DeferredBlock<CarpetBlock> EVERGREEN_THATCH_CARPET = registerBlock("evergreen_thatch_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0F).pushReaction(PushReaction.DESTROY).sound(SoundType.GRASS)) {
-        @Override
-        public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 20;
-        }
-
-        @Override
-        public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return true;
-        }
-
-        @Override
-        public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-          return 5;
-        }
-      }
-  );
+  public static final DeferredBlock<Block> EVERGREEN_THATCH = registerTransparentBlock("evergreen_thatch", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0.4F).sound(SoundType.GRASS)));
+  public static final DeferredBlock<StairBlock> EVERGREEN_THATCH_STAIRS = registerTransparentBlock("evergreen_thatch_stairs", () -> new StairBlock(EVERGREEN_THATCH.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(EVERGREEN_THATCH.get())));
+  public static final DeferredBlock<SlabBlock> EVERGREEN_THATCH_SLAB = registerTransparentBlock("evergreen_thatch_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.GRASS).strength(0.4f)));
+  public static final DeferredBlock<CarpetBlock> EVERGREEN_THATCH_CARPET = registerTransparentBlock("evergreen_thatch_carpet", () -> new CarpetBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).strength(0F).pushReaction(PushReaction.DESTROY).sound(SoundType.GRASS)));
   public static final MosaicBarkWoodSet MAHOGANY_WOOD_SET = new MosaicBarkWoodSet("mahogany", MapColor.COLOR_BROWN, MapColor.COLOR_LIGHT_GRAY, () -> NSBoatEntity.Type.MAHOGANY);
   public static final TreeSet MAHOGANY_TREE_SET = new TreeSet("mahogany", new TreeGrower(NatureSpirit.MOD_ID + "_mahogany", Optional.of(NSConfiguredFeatures.MAHOGANY_TREE), Optional.empty(), Optional.empty()));
   public static final BarkWoodSet SAXAUL_WOOD_SET = new BarkWoodSet("saxaul", MapColor.COLOR_LIGHT_GRAY, MapColor.COLOR_LIGHT_GRAY, () -> NSBoatEntity.Type.SAXAUL);
@@ -816,354 +334,122 @@ public class NSBlocks {
   public static final DeferredBlock<StairBlock> MAGENTA_KAOLIN_STAIRS = registerBlock("magenta_kaolin_stairs", () -> new StairBlock(MAGENTA_KAOLIN.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
   public static final DeferredBlock<Block> PINK_KAOLIN = registerBlock("pink_kaolin", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
   public static final DeferredBlock<StairBlock> PINK_KAOLIN_STAIRS = registerBlock("pink_kaolin_stairs", () -> new StairBlock(PINK_KAOLIN.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
-  public static final DeferredBlock<SlabBlock> KAOLIN_SLAB = registerBlock("kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> WHITE_KAOLIN_SLAB = registerBlock("white_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> LIGHT_GRAY_KAOLIN_SLAB = registerBlock("light_gray_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> GRAY_KAOLIN_SLAB = registerBlock("gray_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> BLACK_KAOLIN_SLAB = registerBlock("black_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> BROWN_KAOLIN_SLAB = registerBlock("brown_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> RED_KAOLIN_SLAB = registerBlock("red_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> ORANGE_KAOLIN_SLAB = registerBlock("orange_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> YELLOW_KAOLIN_SLAB = registerBlock("yellow_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> LIME_KAOLIN_SLAB = registerBlock("lime_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> GREEN_KAOLIN_SLAB = registerBlock("green_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> CYAN_KAOLIN_SLAB = registerBlock("cyan_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> LIGHT_BLUE_KAOLIN_SLAB = registerBlock("light_blue_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> BLUE_KAOLIN_SLAB = registerBlock("blue_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> PURPLE_KAOLIN_SLAB = registerBlock("purple_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> MAGENTA_KAOLIN_SLAB = registerBlock("magenta_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> PINK_KAOLIN_SLAB = registerBlock("pink_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> KAOLIN_BRICKS = registerBlock("kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> KAOLIN_BRICK_STAIRS = registerBlock("kaolin_brick_stairs", () -> new StairBlock(KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> WHITE_KAOLIN_BRICKS = registerBlock("white_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> WHITE_KAOLIN_BRICK_STAIRS = registerBlock("white_kaolin_brick_stairs", () -> new StairBlock(WHITE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> LIGHT_GRAY_KAOLIN_BRICKS = registerBlock("light_gray_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> LIGHT_GRAY_KAOLIN_BRICK_STAIRS = registerBlock("light_gray_kaolin_brick_stairs", () -> new StairBlock(LIGHT_GRAY_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> GRAY_KAOLIN_BRICKS = registerBlock("gray_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> GRAY_KAOLIN_BRICK_STAIRS = registerBlock("gray_kaolin_brick_stairs", () -> new StairBlock(GRAY_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> BLACK_KAOLIN_BRICKS = registerBlock("black_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> BLACK_KAOLIN_BRICK_STAIRS = registerBlock("black_kaolin_brick_stairs", () -> new StairBlock(BLACK_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> BROWN_KAOLIN_BRICKS = registerBlock("brown_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> BROWN_KAOLIN_BRICK_STAIRS = registerBlock("brown_kaolin_brick_stairs", () -> new StairBlock(BROWN_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> RED_KAOLIN_BRICKS = registerBlock("red_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> RED_KAOLIN_BRICK_STAIRS = registerBlock("red_kaolin_brick_stairs", () -> new StairBlock(RED_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> ORANGE_KAOLIN_BRICKS = registerBlock("orange_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> ORANGE_KAOLIN_BRICK_STAIRS = registerBlock("orange_kaolin_brick_stairs", () -> new StairBlock(ORANGE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> YELLOW_KAOLIN_BRICKS = registerBlock("yellow_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> YELLOW_KAOLIN_BRICK_STAIRS = registerBlock("yellow_kaolin_brick_stairs", () -> new StairBlock(YELLOW_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> LIME_KAOLIN_BRICKS = registerBlock("lime_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> LIME_KAOLIN_BRICK_STAIRS = registerBlock("lime_kaolin_brick_stairs", () -> new StairBlock(LIME_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> GREEN_KAOLIN_BRICKS = registerBlock("green_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> GREEN_KAOLIN_BRICK_STAIRS = registerBlock("green_kaolin_brick_stairs", () -> new StairBlock(GREEN_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> CYAN_KAOLIN_BRICKS = registerBlock("cyan_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> CYAN_KAOLIN_BRICK_STAIRS = registerBlock("cyan_kaolin_brick_stairs", () -> new StairBlock(CYAN_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> LIGHT_BLUE_KAOLIN_BRICKS = registerBlock("light_blue_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> LIGHT_BLUE_KAOLIN_BRICK_STAIRS = registerBlock("light_blue_kaolin_brick_stairs", () -> new StairBlock(LIGHT_BLUE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> BLUE_KAOLIN_BRICKS = registerBlock("blue_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> BLUE_KAOLIN_BRICK_STAIRS = registerBlock("blue_kaolin_brick_stairs", () -> new StairBlock(BLUE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> PURPLE_KAOLIN_BRICKS = registerBlock("purple_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> PURPLE_KAOLIN_BRICK_STAIRS = registerBlock("purple_kaolin_brick_stairs", () -> new StairBlock(PURPLE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> MAGENTA_KAOLIN_BRICKS = registerBlock("magenta_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> MAGENTA_KAOLIN_BRICK_STAIRS = registerBlock("magenta_kaolin_brick_stairs", () -> new StairBlock(MAGENTA_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> PINK_KAOLIN_BRICKS = registerBlock("pink_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<StairBlock> PINK_KAOLIN_BRICK_STAIRS = registerBlock("pink_kaolin_brick_stairs", () -> new StairBlock(PINK_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> KAOLIN_BRICK_SLAB = registerBlock("kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> WHITE_KAOLIN_BRICK_SLAB = registerBlock("white_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> LIGHT_GRAY_KAOLIN_BRICK_SLAB = registerBlock("light_gray_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> GRAY_KAOLIN_BRICK_SLAB = registerBlock("gray_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> BLACK_KAOLIN_BRICK_SLAB = registerBlock("black_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> BROWN_KAOLIN_BRICK_SLAB = registerBlock("brown_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> RED_KAOLIN_BRICK_SLAB = registerBlock("red_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> ORANGE_KAOLIN_BRICK_SLAB = registerBlock("orange_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> YELLOW_KAOLIN_BRICK_SLAB = registerBlock("yellow_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> LIME_KAOLIN_BRICK_SLAB = registerBlock("lime_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> GREEN_KAOLIN_BRICK_SLAB = registerBlock("green_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> CYAN_KAOLIN_BRICK_SLAB = registerBlock("cyan_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> LIGHT_BLUE_KAOLIN_BRICK_SLAB = registerBlock("light_blue_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> BLUE_KAOLIN_BRICK_SLAB = registerBlock("blue_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> PURPLE_KAOLIN_BRICK_SLAB = registerBlock("purple_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> MAGENTA_KAOLIN_BRICK_SLAB = registerBlock("magenta_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<SlabBlock> PINK_KAOLIN_BRICK_SLAB = registerBlock("pink_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F))
-
-  );
-  public static final DeferredBlock<Block> WHITE_CHALK = registerBlock("white_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> WHITE_CHALK_STAIRS = registerBlock("white_chalk_stairs", () -> new StairBlock(WHITE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> LIGHT_GRAY_CHALK = registerBlock("light_gray_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> LIGHT_GRAY_CHALK_STAIRS = registerBlock("light_gray_chalk_stairs", () -> new StairBlock(LIGHT_GRAY_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> GRAY_CHALK = registerBlock("gray_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> GRAY_CHALK_STAIRS = registerBlock("gray_chalk_stairs", () -> new StairBlock(GRAY_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> BLACK_CHALK = registerBlock("black_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> BLACK_CHALK_STAIRS = registerBlock("black_chalk_stairs", () -> new StairBlock(BLACK_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> BROWN_CHALK = registerBlock("brown_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> BROWN_CHALK_STAIRS = registerBlock("brown_chalk_stairs", () -> new StairBlock(BROWN_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> RED_CHALK = registerBlock("red_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> RED_CHALK_STAIRS = registerBlock("red_chalk_stairs", () -> new StairBlock(RED_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> ORANGE_CHALK = registerBlock("orange_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> ORANGE_CHALK_STAIRS = registerBlock("orange_chalk_stairs", () -> new StairBlock(ORANGE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> YELLOW_CHALK = registerBlock("yellow_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> YELLOW_CHALK_STAIRS = registerBlock("yellow_chalk_stairs", () -> new StairBlock(YELLOW_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> LIME_CHALK = registerBlock("lime_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> LIME_CHALK_STAIRS = registerBlock("lime_chalk_stairs", () -> new StairBlock(LIME_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> GREEN_CHALK = registerBlock("green_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> GREEN_CHALK_STAIRS = registerBlock("green_chalk_stairs", () -> new StairBlock(GREEN_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> CYAN_CHALK = registerBlock("cyan_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> CYAN_CHALK_STAIRS = registerBlock("cyan_chalk_stairs", () -> new StairBlock(CYAN_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> LIGHT_BLUE_CHALK = registerBlock("light_blue_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> LIGHT_BLUE_CHALK_STAIRS = registerBlock("light_blue_chalk_stairs", () -> new StairBlock(LIGHT_BLUE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> BLUE_CHALK = registerBlock("blue_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> BLUE_CHALK_STAIRS = registerBlock("blue_chalk_stairs", () -> new StairBlock(BLUE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> PURPLE_CHALK = registerBlock("purple_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> PURPLE_CHALK_STAIRS = registerBlock("purple_chalk_stairs", () -> new StairBlock(PURPLE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> MAGENTA_CHALK = registerBlock("magenta_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> MAGENTA_CHALK_STAIRS = registerBlock("magenta_chalk_stairs", () -> new StairBlock(MAGENTA_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<Block> PINK_CHALK = registerBlock("pink_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<StairBlock> PINK_CHALK_STAIRS = registerBlock("pink_chalk_stairs", () -> new StairBlock(PINK_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> WHITE_CHALK_SLAB = registerBlock("white_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> LIGHT_GRAY_CHALK_SLAB = registerBlock("light_gray_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> GRAY_CHALK_SLAB = registerBlock("gray_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> BLACK_CHALK_SLAB = registerBlock("black_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> BROWN_CHALK_SLAB = registerBlock("brown_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> RED_CHALK_SLAB = registerBlock("red_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> ORANGE_CHALK_SLAB = registerBlock("orange_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> YELLOW_CHALK_SLAB = registerBlock("yellow_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> LIME_CHALK_SLAB = registerBlock("lime_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> GREEN_CHALK_SLAB = registerBlock("green_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> CYAN_CHALK_SLAB = registerBlock("cyan_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> LIGHT_BLUE_CHALK_SLAB = registerBlock("light_blue_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> BLUE_CHALK_SLAB = registerBlock("blue_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> PURPLE_CHALK_SLAB = registerBlock("purple_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> MAGENTA_CHALK_SLAB = registerBlock("magenta_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
-  public static final DeferredBlock<SlabBlock> PINK_CHALK_SLAB = registerBlock("pink_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F))
-
-  );
+  public static final DeferredBlock<SlabBlock> KAOLIN_SLAB = registerBlock("kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> WHITE_KAOLIN_SLAB = registerBlock("white_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> LIGHT_GRAY_KAOLIN_SLAB = registerBlock("light_gray_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> GRAY_KAOLIN_SLAB = registerBlock("gray_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> BLACK_KAOLIN_SLAB = registerBlock("black_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> BROWN_KAOLIN_SLAB = registerBlock("brown_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> RED_KAOLIN_SLAB = registerBlock("red_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> ORANGE_KAOLIN_SLAB = registerBlock("orange_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> YELLOW_KAOLIN_SLAB = registerBlock("yellow_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> LIME_KAOLIN_SLAB = registerBlock("lime_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> GREEN_KAOLIN_SLAB = registerBlock("green_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> CYAN_KAOLIN_SLAB = registerBlock("cyan_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> LIGHT_BLUE_KAOLIN_SLAB = registerBlock("light_blue_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> BLUE_KAOLIN_SLAB = registerBlock("blue_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> PURPLE_KAOLIN_SLAB = registerBlock("purple_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> MAGENTA_KAOLIN_SLAB = registerBlock("magenta_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> PINK_KAOLIN_SLAB = registerBlock("pink_kaolin_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> KAOLIN_BRICKS = registerBlock("kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> KAOLIN_BRICK_STAIRS = registerBlock("kaolin_brick_stairs", () -> new StairBlock(KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> WHITE_KAOLIN_BRICKS = registerBlock("white_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> WHITE_KAOLIN_BRICK_STAIRS = registerBlock("white_kaolin_brick_stairs", () -> new StairBlock(WHITE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> LIGHT_GRAY_KAOLIN_BRICKS = registerBlock("light_gray_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> LIGHT_GRAY_KAOLIN_BRICK_STAIRS = registerBlock("light_gray_kaolin_brick_stairs", () -> new StairBlock(LIGHT_GRAY_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> GRAY_KAOLIN_BRICKS = registerBlock("gray_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> GRAY_KAOLIN_BRICK_STAIRS = registerBlock("gray_kaolin_brick_stairs", () -> new StairBlock(GRAY_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> BLACK_KAOLIN_BRICKS = registerBlock("black_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> BLACK_KAOLIN_BRICK_STAIRS = registerBlock("black_kaolin_brick_stairs", () -> new StairBlock(BLACK_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> BROWN_KAOLIN_BRICKS = registerBlock("brown_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> BROWN_KAOLIN_BRICK_STAIRS = registerBlock("brown_kaolin_brick_stairs", () -> new StairBlock(BROWN_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> RED_KAOLIN_BRICKS = registerBlock("red_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> RED_KAOLIN_BRICK_STAIRS = registerBlock("red_kaolin_brick_stairs", () -> new StairBlock(RED_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> ORANGE_KAOLIN_BRICKS = registerBlock("orange_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> ORANGE_KAOLIN_BRICK_STAIRS = registerBlock("orange_kaolin_brick_stairs", () -> new StairBlock(ORANGE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> YELLOW_KAOLIN_BRICKS = registerBlock("yellow_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> YELLOW_KAOLIN_BRICK_STAIRS = registerBlock("yellow_kaolin_brick_stairs", () -> new StairBlock(YELLOW_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> LIME_KAOLIN_BRICKS = registerBlock("lime_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> LIME_KAOLIN_BRICK_STAIRS = registerBlock("lime_kaolin_brick_stairs", () -> new StairBlock(LIME_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> GREEN_KAOLIN_BRICKS = registerBlock("green_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> GREEN_KAOLIN_BRICK_STAIRS = registerBlock("green_kaolin_brick_stairs", () -> new StairBlock(GREEN_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> CYAN_KAOLIN_BRICKS = registerBlock("cyan_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> CYAN_KAOLIN_BRICK_STAIRS = registerBlock("cyan_kaolin_brick_stairs", () -> new StairBlock(CYAN_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> LIGHT_BLUE_KAOLIN_BRICKS = registerBlock("light_blue_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> LIGHT_BLUE_KAOLIN_BRICK_STAIRS = registerBlock("light_blue_kaolin_brick_stairs", () -> new StairBlock(LIGHT_BLUE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> BLUE_KAOLIN_BRICKS = registerBlock("blue_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> BLUE_KAOLIN_BRICK_STAIRS = registerBlock("blue_kaolin_brick_stairs", () -> new StairBlock(BLUE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> PURPLE_KAOLIN_BRICKS = registerBlock("purple_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> PURPLE_KAOLIN_BRICK_STAIRS = registerBlock("purple_kaolin_brick_stairs", () -> new StairBlock(PURPLE_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> MAGENTA_KAOLIN_BRICKS = registerBlock("magenta_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> MAGENTA_KAOLIN_BRICK_STAIRS = registerBlock("magenta_kaolin_brick_stairs", () -> new StairBlock(MAGENTA_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> PINK_KAOLIN_BRICKS = registerBlock("pink_kaolin_bricks", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<StairBlock> PINK_KAOLIN_BRICK_STAIRS = registerBlock("pink_kaolin_brick_stairs", () -> new StairBlock(PINK_KAOLIN_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> KAOLIN_BRICK_SLAB = registerBlock("kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> WHITE_KAOLIN_BRICK_SLAB = registerBlock("white_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> LIGHT_GRAY_KAOLIN_BRICK_SLAB = registerBlock("light_gray_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> GRAY_KAOLIN_BRICK_SLAB = registerBlock("gray_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> BLACK_KAOLIN_BRICK_SLAB = registerBlock("black_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> BROWN_KAOLIN_BRICK_SLAB = registerBlock("brown_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> RED_KAOLIN_BRICK_SLAB = registerBlock("red_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> ORANGE_KAOLIN_BRICK_SLAB = registerBlock("orange_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> YELLOW_KAOLIN_BRICK_SLAB = registerBlock("yellow_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> LIME_KAOLIN_BRICK_SLAB = registerBlock("lime_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> GREEN_KAOLIN_BRICK_SLAB = registerBlock("green_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> CYAN_KAOLIN_BRICK_SLAB = registerBlock("cyan_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> LIGHT_BLUE_KAOLIN_BRICK_SLAB = registerBlock("light_blue_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> BLUE_KAOLIN_BRICK_SLAB = registerBlock("blue_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> PURPLE_KAOLIN_BRICK_SLAB = registerBlock("purple_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> MAGENTA_KAOLIN_BRICK_SLAB = registerBlock("magenta_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<SlabBlock> PINK_KAOLIN_BRICK_SLAB = registerBlock("pink_kaolin_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.25F, 4.2F)));
+  public static final DeferredBlock<Block> WHITE_CHALK = registerBlock("white_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> WHITE_CHALK_STAIRS = registerBlock("white_chalk_stairs", () -> new StairBlock(WHITE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> LIGHT_GRAY_CHALK = registerBlock("light_gray_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> LIGHT_GRAY_CHALK_STAIRS = registerBlock("light_gray_chalk_stairs", () -> new StairBlock(LIGHT_GRAY_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> GRAY_CHALK = registerBlock("gray_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> GRAY_CHALK_STAIRS = registerBlock("gray_chalk_stairs", () -> new StairBlock(GRAY_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> BLACK_CHALK = registerBlock("black_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> BLACK_CHALK_STAIRS = registerBlock("black_chalk_stairs", () -> new StairBlock(BLACK_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> BROWN_CHALK = registerBlock("brown_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> BROWN_CHALK_STAIRS = registerBlock("brown_chalk_stairs", () -> new StairBlock(BROWN_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> RED_CHALK = registerBlock("red_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> RED_CHALK_STAIRS = registerBlock("red_chalk_stairs", () -> new StairBlock(RED_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> ORANGE_CHALK = registerBlock("orange_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> ORANGE_CHALK_STAIRS = registerBlock("orange_chalk_stairs", () -> new StairBlock(ORANGE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> YELLOW_CHALK = registerBlock("yellow_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> YELLOW_CHALK_STAIRS = registerBlock("yellow_chalk_stairs", () -> new StairBlock(YELLOW_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> LIME_CHALK = registerBlock("lime_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> LIME_CHALK_STAIRS = registerBlock("lime_chalk_stairs", () -> new StairBlock(LIME_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> GREEN_CHALK = registerBlock("green_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> GREEN_CHALK_STAIRS = registerBlock("green_chalk_stairs", () -> new StairBlock(GREEN_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> CYAN_CHALK = registerBlock("cyan_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> CYAN_CHALK_STAIRS = registerBlock("cyan_chalk_stairs", () -> new StairBlock(CYAN_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> LIGHT_BLUE_CHALK = registerBlock("light_blue_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> LIGHT_BLUE_CHALK_STAIRS = registerBlock("light_blue_chalk_stairs", () -> new StairBlock(LIGHT_BLUE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> BLUE_CHALK = registerBlock("blue_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> BLUE_CHALK_STAIRS = registerBlock("blue_chalk_stairs", () -> new StairBlock(BLUE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> PURPLE_CHALK = registerBlock("purple_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> PURPLE_CHALK_STAIRS = registerBlock("purple_chalk_stairs", () -> new StairBlock(PURPLE_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> MAGENTA_CHALK = registerBlock("magenta_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> MAGENTA_CHALK_STAIRS = registerBlock("magenta_chalk_stairs", () -> new StairBlock(MAGENTA_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<Block> PINK_CHALK = registerBlock("pink_chalk", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<StairBlock> PINK_CHALK_STAIRS = registerBlock("pink_chalk_stairs", () -> new StairBlock(PINK_CHALK.get().defaultBlockState(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> WHITE_CHALK_SLAB = registerBlock("white_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> LIGHT_GRAY_CHALK_SLAB = registerBlock("light_gray_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> GRAY_CHALK_SLAB = registerBlock("gray_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> BLACK_CHALK_SLAB = registerBlock("black_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> BROWN_CHALK_SLAB = registerBlock("brown_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> RED_CHALK_SLAB = registerBlock("red_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> ORANGE_CHALK_SLAB = registerBlock("orange_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> YELLOW_CHALK_SLAB = registerBlock("yellow_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> LIME_CHALK_SLAB = registerBlock("lime_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> GREEN_CHALK_SLAB = registerBlock("green_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> CYAN_CHALK_SLAB = registerBlock("cyan_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> LIGHT_BLUE_CHALK_SLAB = registerBlock("light_blue_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> BLUE_CHALK_SLAB = registerBlock("blue_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_BLUE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> PURPLE_CHALK_SLAB = registerBlock("purple_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PURPLE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> MAGENTA_CHALK_SLAB = registerBlock("magenta_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_MAGENTA).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
+  public static final DeferredBlock<SlabBlock> PINK_CHALK_SLAB = registerBlock("pink_chalk_slab", () -> new SlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(0.5F)));
   private static final List<WoodSet> WOOD_SETS = ImmutableList.of(NSBlocks.REDWOOD_WOOD_SET, NSBlocks.SUGI_WOOD_SET, NSBlocks.WISTERIA_WOOD_SET, NSBlocks.FIR_WOOD_SET, NSBlocks.WILLOW_WOOD_SET, NSBlocks.ASPEN_WOOD_SET, NSBlocks.MAPLE_WOOD_SET, NSBlocks.CYPRESS_WOOD_SET, NSBlocks.OLIVE_WOOD_SET, NSBlocks.JOSHUA_WOOD_SET, NSBlocks.GHAF_WOOD_SET, NSBlocks.PALO_VERDE_WOOD_SET, NSBlocks.COCONUT_WOOD_SET, NSBlocks.CEDAR_WOOD_SET, NSBlocks.LARCH_WOOD_SET, NSBlocks.MAHOGANY_WOOD_SET, NSBlocks.SAXAUL_WOOD_SET);
 
   public static List<WoodSet> getWoodSets() {
@@ -1175,7 +461,4 @@ public class NSBlocks {
     LeavesHashMap.put("yellow_aspen_leaves", YELLOW_ASPEN_LEAVES);
     BLOCKS.register(modEventBus);
   }
-
-
-
 }

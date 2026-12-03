@@ -1,6 +1,6 @@
 package net.hibiscus.naturespirit.mixin;
 
-import net.hibiscus.naturespirit.config.NSConfig;
+import net.hibiscus.naturespirit.NSConfig;
 import net.hibiscus.naturespirit.registration.NSBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

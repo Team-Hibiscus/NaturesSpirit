@@ -1,6 +1,5 @@
-package net.hibiscus.naturespirit.config;
+package net.hibiscus.naturespirit;
 
-import net.hibiscus.naturespirit.NatureSpirit;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.config.IConfigSpec;

@@ -1,8 +1,8 @@
 package net.hibiscus.naturespirit.registration;
 
 import net.hibiscus.naturespirit.NatureSpirit;
-import net.hibiscus.naturespirit.config.NSConfig;
-import net.hibiscus.naturespirit.registration.compat.NSArtsAndCraftsCompat;
+import net.hibiscus.naturespirit.NSConfig;
+import net.hibiscus.naturespirit.compat.anc.NSArtsAndCraftsCompat;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -15,7 +15,7 @@ public class NSItemGroups {
   public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, NatureSpirit.MOD_ID);
 
   static {
-    CREATIVE_MODE_TABS.register("ns_item_group", () -> CreativeModeTab.builder().icon(() -> new ItemStack(NSBlocks.REDWOOD_WOOD_SET.getSapling().get())).title(Component.translatable("itemGroup.natures_spirit.item_group")).displayItems((pParameters, pOutput) -> {
+    CREATIVE_MODE_TABS.register("ns_item_group", () -> CreativeModeTab.builder().icon(() -> new ItemStack(NSBlocks.REDWOOD_TREE_SET.getSapling().get())).title(Component.translatable("itemGroup.natures_spirit.item_group")).displayItems((pParameters, pOutput) -> {
           if (NSConfig.creativeTab) {
             pOutput.acceptAll(NSBlocks.ITEMS.getEntries().stream().map(itemRegistryObject -> new ItemStack(itemRegistryObject.get())).toList());
             if (ModList.get().isLoaded("arts_and_crafts")) {

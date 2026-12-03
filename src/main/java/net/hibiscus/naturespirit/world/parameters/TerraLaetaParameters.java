@@ -1,7 +1,7 @@
 package net.hibiscus.naturespirit.world.parameters;
 
 import com.mojang.datafixers.util.Pair;
-import net.hibiscus.naturespirit.config.NSConfig;
+import net.hibiscus.naturespirit.NSConfig;
 import net.hibiscus.naturespirit.registration.NSBiomes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;

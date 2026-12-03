@@ -1,6 +1,6 @@
 package net.hibiscus.naturespirit.world;
 
-import net.hibiscus.naturespirit.config.NSConfig;
+import net.hibiscus.naturespirit.NSConfig;
 import net.hibiscus.naturespirit.registration.NSBiomes;
 import net.hibiscus.naturespirit.registration.NSBlocks;
 import net.minecraft.resources.ResourceKey;

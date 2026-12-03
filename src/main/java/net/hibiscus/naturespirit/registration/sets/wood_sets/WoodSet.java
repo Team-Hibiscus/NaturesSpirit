@@ -93,107 +93,27 @@ public abstract class WoodSet {
 
   protected DeferredBlock<Block> createPlanks() {
     String blockID = getName() + "_planks";
-    return registerBlock(blockID, () -> new Block(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 20;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 5;
-          }
-        }
-    );
+    return registerBlock(blockID, () -> new Block(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   protected DeferredBlock<StairBlock> createStairs() {
     String blockID = getName() + "_stairs";
-    return registerBlock(blockID, () -> new StairBlock(getBase().defaultBlockState(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 20;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 5;
-          }
-        }
-    );
+    return registerBlock(blockID, () -> new StairBlock(getBase().defaultBlockState(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   protected DeferredBlock<SlabBlock> createSlab() {
     String blockID = getName() + "_slab";
-    return registerBlock(blockID, () -> new SlabBlock(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 20;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 5;
-          }
-        }
-    );
+    return registerBlock(blockID, () -> new SlabBlock(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   protected DeferredBlock<FenceBlock> createFence() {
     String blockID = getName() + "_fence";
-    return registerBlock(blockID, () -> new FenceBlock(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 20;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 5;
-          }
-        }
-    );
+    return registerBlock(blockID, () -> new FenceBlock(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   protected DeferredBlock<FenceGateBlock> createFenceGate() {
     String blockID = getName() + "_fence_gate";
-    return registerBlock(blockID, () -> new FenceGateBlock(getWoodType().get(), Properties.of().mapColor(getBase().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava()) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 20;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 5;
-          }
-        }
-    );
+    return registerBlock(blockID, () -> new FenceGateBlock(getWoodType().get(), Properties.of().mapColor(getBase().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava()));
   }
 
   protected DeferredBlock<PressurePlateBlock> createPressurePlate() {
@@ -208,16 +128,12 @@ public abstract class WoodSet {
 
   protected DeferredBlock<DoorBlock> createDoor() {
     String blockID = getName() + "_door";
-    DeferredBlock<DoorBlock> block = NSRegistryHelper.registerBlock(blockID, () -> new DoorBlock(getBlockSetType().get(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).noOcclusion().mapColor(getTopColor())));
-    RenderLayerHashMap.put(getName() + "_door", block);
-    return block;
+    return NSRegistryHelper.registerTransparentBlock(blockID, () -> new DoorBlock(getBlockSetType().get(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).noOcclusion().mapColor(getTopColor())));
   }
 
   protected DeferredBlock<TrapDoorBlock> createTrapDoor() {
     String blockID = getName() + "_trapdoor";
-    DeferredBlock<TrapDoorBlock> block = NSRegistryHelper.registerBlock(blockID, () -> new TrapDoorBlock(getBlockSetType().get(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).noOcclusion().mapColor(getTopColor())));
-    RenderLayerHashMap.put(getName() + "_trapdoor", block);
-    return block;
+    return NSRegistryHelper.registerTransparentBlock(blockID, () -> new TrapDoorBlock(getBlockSetType().get(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).noOcclusion().mapColor(getTopColor())));
   }
 
   protected DeferredBlock<StandingSignBlock> createSign() {
@@ -345,109 +261,19 @@ public abstract class WoodSet {
   }
 
   protected RotatedPillarBlock log(MapColor p_285370_, MapColor p_285126_) {
-    return new RotatedPillarBlock(Properties.of().mapColor((p_152624_) -> p_152624_.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? p_285370_ : p_285126_).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(getBlockSetType().get().soundType()).ignitedByLava()) {
-      @Override
-      public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return 5;
-      }
-
-      @Override
-      public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return true;
-      }
-
-      @Override
-      public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return 5;
-      }
-    };
+    return new RotatedPillarBlock(Properties.of().mapColor((p_152624_) -> p_152624_.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? p_285370_ : p_285126_).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(getBlockSetType().get().soundType()).ignitedByLava());
   }
 
   protected DeferredBlock<Block> createMosaic() {
-    String blockID = getName() + "_mosaic";
-    DeferredBlock<Block> block = NSRegistryHelper.registerBlockWithoutItem(blockID, () -> new Block(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 20;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 5;
-          }
-        }
-    );
-    NSRegistryHelper.registerItem(getName() + "_mosaic", () -> new BlockItem(block.get(), new Item.Properties()) {
-          @Override
-          public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-            return 300;
-          }
-        }
-    );
-    return block;
+    return NSRegistryHelper.registerBlock(getName() + "_mosaic", () -> new Block(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   protected DeferredBlock<StairBlock> createMosaicStairs() {
-    String blockID = getName() + "_mosaic_stairs";
-    DeferredBlock<StairBlock> block = NSRegistryHelper.registerBlockWithoutItem(blockID, () -> new StairBlock(getBase().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 20;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 5;
-          }
-        }
-    );
-    NSRegistryHelper.registerItem(getName() + "_mosaic_stairs", () -> new BlockItem(block.get(), new Item.Properties()) {
-          @Override
-          public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-            return 300;
-          }
-        }
-    );
-    return block;
+    return NSRegistryHelper.registerBlock(getName() + "_mosaic_stairs", () -> new StairBlock(getBase().defaultBlockState(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   protected DeferredBlock<SlabBlock> createMosaicSlab() {
-    String blockID = getName() + "_mosaic_slab";
-    DeferredBlock<SlabBlock> block = NSRegistryHelper.registerBlockWithoutItem(blockID, () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 20;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 5;
-          }
-        }
-    );
-    NSRegistryHelper.registerItem(getName() + "_mosaic_slab", () -> new BlockItem(block.get(), new Item.Properties()) {
-          @Override
-          public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-            return 150;
-          }
-        }
-    );
-    return block;
+    return NSRegistryHelper.registerBlock(getName() + "_mosaic_slab", () -> new SlabBlock(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
 }

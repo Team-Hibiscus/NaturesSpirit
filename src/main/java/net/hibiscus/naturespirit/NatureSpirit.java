@@ -3,10 +3,8 @@ package net.hibiscus.naturespirit;
 import net.hibiscus.naturespirit.blocks.NSCauldronBehavior;
 import net.hibiscus.naturespirit.blocks.block_entities.PizzaToppingVariant;
 import net.hibiscus.naturespirit.compat.lithostitched.LithostitchedSetup;
-import net.hibiscus.naturespirit.compat.terrablender.TerrablenderSetup;
-import net.hibiscus.naturespirit.config.NSConfig;
 import net.hibiscus.naturespirit.registration.*;
-import net.hibiscus.naturespirit.registration.compat.NSArtsAndCraftsCompat;
+import net.hibiscus.naturespirit.compat.anc.NSArtsAndCraftsCompat;
 import net.hibiscus.naturespirit.registration.sets.wood_sets.*;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
@@ -23,6 +21,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.FurnaceBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
@@ -40,6 +39,10 @@ import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.function.Supplier;
+
+import static net.hibiscus.naturespirit.registration.NSRegistryHelper.LeavesHashMap;
+import static net.hibiscus.naturespirit.registration.NSRegistryHelper.registerFlammableBlock;
 
 
 @Mod(NatureSpirit.MOD_ID)
@@ -83,12 +86,13 @@ public class NatureSpirit {
       NSArtsAndCraftsCompat.ANC_ITEMS.register(modEventBus);
     }
   }
+  
+  public static ResourceLocation id (String id) {
+    return ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, id);
+  } 
 
   private void commonSetup(final FMLCommonSetupEvent event) {
 
-    if (ModList.get().isLoaded("terrablender") && !ModList.get().isLoaded("lithostitched")) {
-      TerrablenderSetup.registerTerrablenderBiomes();
-    }
     if (ModList.get().isLoaded("lithostitched")) {
       LithostitchedSetup.registerLithostitchedBiomes();
     }
@@ -187,6 +191,65 @@ public class NatureSpirit {
       strippables.put(NSBlocks.ALLUAUDIA_BUNDLE.get(), NSBlocks.STRIPPED_ALLUAUDIA_BUNDLE.get());
       strippables.put(NSBlocks.JOSHUA_WOOD_SET.getBundle().get(), NSBlocks.JOSHUA_WOOD_SET.getStrippedBundle().get());
       AxeItem.STRIPPABLES = strippables;
+
+      registerFlammableBlock(NSBlocks.OLIVE_BRANCH.get(), 5, 20);
+
+      registerFlammableBlock(NSBlocks.COCONUT_THATCH.get(), 5, 20);
+      registerFlammableBlock(NSBlocks.COCONUT_THATCH_STAIRS.get(), 5, 20);
+      registerFlammableBlock(NSBlocks.COCONUT_THATCH_SLAB.get(), 5, 20);
+      registerFlammableBlock(NSBlocks.COCONUT_THATCH_CARPET.get(), 5, 20);
+
+      registerFlammableBlock(NSBlocks.XERIC_THATCH.get(), 5, 20);
+      registerFlammableBlock(NSBlocks.XERIC_THATCH_STAIRS.get(), 5, 20);
+      registerFlammableBlock(NSBlocks.XERIC_THATCH_SLAB.get(), 5, 20);
+      registerFlammableBlock(NSBlocks.XERIC_THATCH_CARPET.get(), 5, 20);
+
+      registerFlammableBlock(NSBlocks.EVERGREEN_THATCH.get(), 5, 20);
+      registerFlammableBlock(NSBlocks.EVERGREEN_THATCH_STAIRS.get(), 5, 20);
+      registerFlammableBlock(NSBlocks.EVERGREEN_THATCH_SLAB.get(), 5, 20);
+      registerFlammableBlock(NSBlocks.EVERGREEN_THATCH_CARPET.get(), 5, 20);
+
+      for(Supplier<? extends Block> block: LeavesHashMap.values()) {
+        registerFlammableBlock(block.get(), 60, 30);
+      }
+
+      registerFlammableBlock(NSBlocks.ALLUAUDIA.get(), 5, 5);
+      registerFlammableBlock(NSBlocks.ALLUAUDIA_BUNDLE.get(), 5, 5);
+      registerFlammableBlock(NSBlocks.STRIPPED_ALLUAUDIA.get(), 5, 5);
+      registerFlammableBlock(NSBlocks.STRIPPED_ALLUAUDIA_BUNDLE.get(), 5, 5);
+
+      for (WoodSet woodSet: NSBlocks.getWoodSets()) {
+        registerFlammableBlock(woodSet.getPlanks().get(), 5, 20);
+        registerFlammableBlock(woodSet.getStairs().get(), 5, 20);
+        registerFlammableBlock(woodSet.getSlab().get(), 5, 20);
+        registerFlammableBlock(woodSet.getFence().get(), 5, 20);
+        registerFlammableBlock(woodSet.getFenceGate().get(), 5, 20);
+
+        if (woodSet instanceof Mosaic mosaic) {
+          registerFlammableBlock(mosaic.getMosaic().get(), 5, 20);
+          registerFlammableBlock(mosaic.getMosaicStairs().get(), 5, 20);
+          registerFlammableBlock(mosaic.getMosaicSlab().get(), 5, 20);
+        }
+
+        if (woodSet instanceof JoshuaWoodSet joshuaWoodSet) {
+          registerFlammableBlock(joshuaWoodSet.getBundle().get(), 5, 5);
+          registerFlammableBlock(joshuaWoodSet.getStrippedBundle().get(), 5, 5);
+          registerFlammableBlock(joshuaWoodSet.getJoshuaLog().get(), 5, 5);
+          registerFlammableBlock(joshuaWoodSet.getStrippedJoshuaLog().get(), 5, 5);
+        }
+
+        if (woodSet instanceof LogWoodSet logWoodSet) {
+          registerFlammableBlock(logWoodSet.getLog().get(), 5, 5);
+          registerFlammableBlock(logWoodSet.getStrippedLog().get(), 5, 5);
+
+          if (woodSet instanceof BarkWoodSet barkWoodSet) {
+            registerFlammableBlock(barkWoodSet.getWood().get(), 5, 5);
+            registerFlammableBlock(barkWoodSet.getStrippedWood().get(), 5, 5);
+          }
+        }
+      }
+
+
     });
   }
 
@@ -755,10 +818,6 @@ public class NatureSpirit {
   }
 
   public void addPackFinders(AddPackFindersEvent event) {
-    if (ModList.get().isLoaded("arts_and_crafts")) {
-      event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MOD_ID, "resourcepacks/arts_and_crafts_res"), PackType.CLIENT_RESOURCES, Component.translatable("pack.natures_spirit.arts_and_crafts"), PackSource.BUILT_IN, true, Pack.Position.TOP);
-      event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MOD_ID, "resourcepacks/arts_and_crafts_dat"), PackType.SERVER_DATA, Component.translatable("pack.natures_spirit.arts_and_crafts"), PackSource.BUILT_IN, true, Pack.Position.TOP);
-    }
     event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MOD_ID, "resourcepacks/plank_consistency"), PackType.CLIENT_RESOURCES, Component.translatable("pack.natures_spirit.plank_consistency"), PackSource.FEATURE, false, Pack.Position.TOP);
     event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MOD_ID, "resourcepacks/emissive_ores_compatibility"), PackType.CLIENT_RESOURCES, Component.translatable("pack.natures_spirit.emissive_ores_compatibility"), PackSource.FEATURE, false, Pack.Position.TOP);
     if (NSConfig.badlandsToggle) {

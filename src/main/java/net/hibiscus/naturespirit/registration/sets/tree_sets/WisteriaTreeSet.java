@@ -32,23 +32,7 @@ public class WisteriaTreeSet extends VinesTreeSet {
   }
 
   public DeferredBlock<VinesLeavesBlock> createPartLeaves() {
-    DeferredBlock<VinesLeavesBlock> block = registerTransparentBlock("part_" + getName() + "_leaves", () -> new VinesLeavesBlock(BlockBehaviour.Properties.of().strength(0.2F).randomTicks().sound(SoundType.GRASS).mapColor(MapColor.PLANT).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never), vinesPlant, vines) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 60;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 30;
-          }
-        }
-    );
+    DeferredBlock<VinesLeavesBlock> block = registerTransparentBlock("part_" + getName() + "_leaves", () -> new VinesLeavesBlock(BlockBehaviour.Properties.of().strength(0.2F).randomTicks().sound(SoundType.GRASS).mapColor(MapColor.PLANT).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never), vinesPlant, vines));
     LeavesHashMap.put("part_" + getName(), block);
     return block;
   }

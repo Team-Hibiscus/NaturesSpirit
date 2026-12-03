@@ -33,45 +33,13 @@ public class FrostyTreeSet extends TreeSet {
 
   @Override
   public DeferredBlock<ProjectileLeavesBlock> createLeaves() {
-    DeferredBlock<ProjectileLeavesBlock> block = registerTransparentBlock(getName() + "_leaves", () -> new ProjectileLeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never), frostyLeaves) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 60;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 30;
-          }
-        }
-    );
+    DeferredBlock<ProjectileLeavesBlock> block = registerTransparentBlock(getName() + "_leaves", () -> new ProjectileLeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never), frostyLeaves));
     LeavesHashMap.put(getName(), block);
     return block;
   }
 
   public DeferredBlock<? extends LeavesBlock> createFrostyLeaves() {
-    DeferredBlock<LeavesBlock> block = registerTransparentBlock("frosty_" + getName() + "_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never)) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 60;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 30;
-          }
-        }
-    );
+    DeferredBlock<LeavesBlock> block = registerTransparentBlock("frosty_" + getName() + "_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never)));
     LeavesHashMap.put("frosty_" + getName(), block);
     return block;
   }

@@ -1,4 +1,4 @@
-package net.hibiscus.naturespirit.registration.compat;
+package net.hibiscus.naturespirit.compat.anc;
 
 import com.google.common.base.Supplier;
 import net.minecraft.world.item.BlockItem;
@@ -26,7 +26,7 @@ public class NSArtsAndCraftsCompat {
 
   public static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
     DeferredBlock<T> block1 = ANC_BLOCKS.register(name, block);
-    DeferredItem<BlockItem> item = ANC_ITEMS.register(name, () -> new BlockItem(block1.get(), new Item.Properties()));
+    ANC_ITEMS.register(name, () -> new BlockItem(block1.get(), new Item.Properties()));
     return block1;
   }
 }

@@ -104,28 +104,14 @@ public class BranchingTrunkBlock extends PipeBlock implements SimpleWaterloggedB
 
   }
 
-  @Override
-  public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-    return 5;
-  }
-
-  @Override
-  public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-    return true;
-  }
-
-  @Override
-  public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-    return 5;
-  }
 
   @Override
   public @Nullable BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
     if (context.getItemInHand().getItem() instanceof AxeItem || context.getItemInHand().is(ItemTags.AXES) || context.getItemInHand().is(NSTags.Items.C_AXES)) {
       if (state.is(NSBlocks.ALLUAUDIA.get())) {
         return NSBlocks.STRIPPED_ALLUAUDIA.get().defaultBlockState().setValue(BranchingTrunkBlock.DOWN, state.getValue(BranchingTrunkBlock.DOWN)).setValue(BranchingTrunkBlock.UP, state.getValue(BranchingTrunkBlock.UP)).setValue(BranchingTrunkBlock.NORTH, state.getValue(BranchingTrunkBlock.NORTH)).setValue(BranchingTrunkBlock.SOUTH, state.getValue(BranchingTrunkBlock.SOUTH)).setValue(BranchingTrunkBlock.EAST, state.getValue(BranchingTrunkBlock.EAST)).setValue(BranchingTrunkBlock.WEST, state.getValue(BranchingTrunkBlock.WEST)).setValue(BranchingTrunkBlock.WATERLOGGED, state.getValue(BranchingTrunkBlock.WATERLOGGED)).setValue(BranchingTrunkBlock.SHEARED, state.getValue(BranchingTrunkBlock.SHEARED));
-      } else if (state.is(NSBlocks.JOSHUA_WOOD_SET.getLog().get())) {
-        return NSBlocks.JOSHUA_WOOD_SET.getStrippedLog().get().defaultBlockState().setValue(BranchingTrunkBlock.DOWN, state.getValue(BranchingTrunkBlock.DOWN)).setValue(BranchingTrunkBlock.UP, state.getValue(BranchingTrunkBlock.UP)).setValue(BranchingTrunkBlock.NORTH, state.getValue(BranchingTrunkBlock.NORTH)).setValue(BranchingTrunkBlock.SOUTH, state.getValue(BranchingTrunkBlock.SOUTH)).setValue(BranchingTrunkBlock.EAST, state.getValue(BranchingTrunkBlock.EAST)).setValue(BranchingTrunkBlock.WEST, state.getValue(BranchingTrunkBlock.WEST)).setValue(BranchingTrunkBlock.WATERLOGGED, state.getValue(BranchingTrunkBlock.WATERLOGGED)).setValue(BranchingTrunkBlock.SHEARED, state.getValue(BranchingTrunkBlock.SHEARED));
+      } else if (state.is(NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get())) {
+        return NSBlocks.JOSHUA_WOOD_SET.getStrippedJoshuaLog().get().defaultBlockState().setValue(BranchingTrunkBlock.DOWN, state.getValue(BranchingTrunkBlock.DOWN)).setValue(BranchingTrunkBlock.UP, state.getValue(BranchingTrunkBlock.UP)).setValue(BranchingTrunkBlock.NORTH, state.getValue(BranchingTrunkBlock.NORTH)).setValue(BranchingTrunkBlock.SOUTH, state.getValue(BranchingTrunkBlock.SOUTH)).setValue(BranchingTrunkBlock.EAST, state.getValue(BranchingTrunkBlock.EAST)).setValue(BranchingTrunkBlock.WEST, state.getValue(BranchingTrunkBlock.WEST)).setValue(BranchingTrunkBlock.WATERLOGGED, state.getValue(BranchingTrunkBlock.WATERLOGGED)).setValue(BranchingTrunkBlock.SHEARED, state.getValue(BranchingTrunkBlock.SHEARED));
       }
     }
 

@@ -32,23 +32,7 @@ public class ParticleTreeSet extends TreeSet {
 
   @Override
   public DeferredBlock<ParticleLeavesBlock> createLeaves() {
-    DeferredBlock<ParticleLeavesBlock> block = registerTransparentBlock(getName() + "_leaves", () -> new ParticleLeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never), particle, chance) {
-          @Override
-          public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 60;
-          }
-
-          @Override
-          public boolean isFlammable(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return true;
-          }
-
-          @Override
-          public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-            return 30;
-          }
-        }
-    );
+    DeferredBlock<ParticleLeavesBlock> block = registerTransparentBlock(getName() + "_leaves", () -> new ParticleLeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never), particle, chance));
     LeavesHashMap.put(getName(), block);
     return block;
   }

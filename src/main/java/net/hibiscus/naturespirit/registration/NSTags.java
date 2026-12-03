@@ -33,9 +33,12 @@ public class NSTags {
     public static final TagKey<Item> COCONUT_HALVES = createTag("coconut_halves");
     public static final TagKey<Item> OLIVES = createTag("olives");
     public static final TagKey<Item> C_AXES = createCTag("axes");
+    public static final TagKey<Item> MOSAICS = createTag("mosaics");
+    public static final TagKey<Item> MOSAIC_STAIRS = createTag("mosaic_stairs");
+    public static final TagKey<Item> MOSAIC_SLABS = createTag("mosaic_slabs");
 
     private static TagKey<Item> createTag(String name) {
-      return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, name));
+      return TagKey.create(Registries.ITEM, NatureSpirit.id( name));
     }
 
     private static TagKey<Item> createCTag(String name) {
@@ -49,7 +52,7 @@ public class NSTags {
     public static final TagKey<EntityType<?>> IMPERMEABLE_TO_AZOLLA = createTag("impermeable_to_azolla");
 
     private static TagKey<EntityType<?>> createTag(String name) {
-      return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, name));
+      return TagKey.create(Registries.ENTITY_TYPE, NatureSpirit.id( name));
     }
   }
 
@@ -72,9 +75,12 @@ public class NSTags {
     public static final TagKey<Block> SUCCULENTS = createTag("succulents");
     public static final TagKey<Block> SUCCULENT_VERTICAL_PLACEMENT_OVERRIDE = createTag("succulent_vertical_placement_override");
     public static final TagKey<Block> SUCCULENT_HORIZONTAL_PLACEMENT_OVERRIDE = createTag("succulent_horizontal_placement_override");
+    public static final TagKey<Block> MOSAICS = createTag("mosaics");
+    public static final TagKey<Block> MOSAIC_STAIRS = createTag("mosaic_stairs");
+    public static final TagKey<Block> MOSAIC_SLABS = createTag("mosaic_slabs");
 
     private static TagKey<Block> createTag(String name) {
-      return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, name));
+      return TagKey.create(Registries.BLOCK, NatureSpirit.id( name));
     }
   }
 }

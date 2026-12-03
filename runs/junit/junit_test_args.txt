@@ -11,3 +11,8 @@ java.base/sun.security.util=cpw.mods.securejarhandler
 --add-exports
 jdk.naming.dns/com.sun.jndi.dns=java.naming
 -XstartOnFirstThread
+-Dforge.logging.markers=REGISTRIES
+-Dforge.logging.console.level=debug
+-DlegacyClassPath.file=/Users/ekansh/Documents/Projects/NaturesSpirit/.gradle/configuration/neoForm/neoFormJoined1.21.1-20240808.144430/steps/writeMinecraftClasspathJunit/classpath.txt
+-DignoreList=mixinextras-neoforge-0.5.3.jar,client-extra,neoforge-
+-Djava.net.preferIPv6Addresses=system
