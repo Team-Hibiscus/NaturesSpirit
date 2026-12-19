@@ -173,7 +173,17 @@ public class NSBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
         NSBlocks.PINK_WISTERIA_TREE_SET.getVinesPlant().getKey(),
         NSBlocks.PURPLE_WISTERIA_TREE_SET.getVinesPlant().getKey()
     );
-    tag(BlockTags.BEE_GROWABLES).add(LOTUS_FLOWER.getKey());
+    tag(BlockTags.BEE_GROWABLES).add(
+        LOTUS_FLOWER.getKey(),
+        NSBlocks.BLUE_WISTERIA_TREE_SET.getVines().getKey(),
+        NSBlocks.WHITE_WISTERIA_TREE_SET.getVines().getKey(),
+        NSBlocks.PINK_WISTERIA_TREE_SET.getVines().getKey(),
+        NSBlocks.PURPLE_WISTERIA_TREE_SET.getVines().getKey(),
+        NSBlocks.BLUE_WISTERIA_TREE_SET.getVinesPlant().getKey(),
+        NSBlocks.WHITE_WISTERIA_TREE_SET.getVinesPlant().getKey(),
+        NSBlocks.PINK_WISTERIA_TREE_SET.getVinesPlant().getKey(),
+        NSBlocks.PURPLE_WISTERIA_TREE_SET.getVinesPlant().getKey()
+    );
     tag(BlockTags.DEAD_BUSH_MAY_PLACE_ON).addTag(KAOLIN_COLORED_SET.getBlockTag());
     tag(BlockTags.DIRT).add(SANDY_SOIL.getKey(), CHERT.getBase().getKey(), RED_MOSS_BLOCK.getKey());
     tag(BlockTags.OVERWORLD_CARVER_REPLACEABLES).add(PINK_SANDSTONE.getKey(), RED_MOSS_BLOCK.getKey()).addTag(KAOLIN_COLORED_SET.getBlockTag());
