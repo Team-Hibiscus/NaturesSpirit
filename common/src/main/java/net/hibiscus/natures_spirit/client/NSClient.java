@@ -105,9 +105,9 @@ public class NSClient {
     BlockColor grassColor = (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockPos) : -1;
     consumer.accept(grassColor, NSBlocks.GREEN_BITTER_SPROUTS.get());
     consumer.accept(grassColor, NSBlocks.GREEN_BEARBERRIES.get());
-    consumer.accept(grassColor, NSBlocks.POTTED_GREEN_BEARBERRIES.get());
+    consumer.accept(grassColor, NSBlocks.GREEN_BEARBERRIES.getPottedBlock().get());
     consumer.accept(grassColor, NSBlocks.LUSH_FERN.get());
-    consumer.accept(grassColor, NSBlocks.POTTED_LUSH_FERN.get());
+    consumer.accept(grassColor, NSBlocks.LUSH_FERN.getPottedBlock().get());
     consumer.accept(grassColor, NSBlocks.LOTUS_STEM.get());
 
     BlockColor doubleGrassColor = (blockState, blockAndTintGetter, blockPos, i) -> blockAndTintGetter != null && blockPos != null ? BiomeColors.getAverageGrassColor(blockAndTintGetter, blockState.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? blockPos.below() : blockPos) : -1;

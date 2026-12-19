@@ -1,6 +1,7 @@
 package net.hibiscus.natures_spirit.registration.sets.tree_sets;
 
 import net.hibiscus.natures_spirit.blocks.SandySaplingBlock;
+import net.hibiscus.natures_spirit.registration.sets.plant_sets.PottedHolder;
 import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -17,8 +18,8 @@ public class SandyTreeSet extends TreeSet {
   }
 
   @Override
-  protected NSHolder<Block, SaplingBlock> createSapling(TreeGrower saplingGenerator) {
-    return registry().registerTransparentBlockWithItem(getName() + "_sapling", () -> new SandySaplingBlock(saplingGenerator, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SAPLING)));
+  protected PottedHolder<SaplingBlock> createSapling(TreeGrower saplingGenerator) {
+    return new PottedHolder<>(getName() + "_sapling", () -> new SandySaplingBlock(saplingGenerator, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SAPLING)));
   }
 
   public static class Builder extends ABuilder<SandyTreeSet> {

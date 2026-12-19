@@ -2,6 +2,7 @@ package net.hibiscus.natures_spirit.util;
 
 import net.hibiscus.natures_spirit.registration.NSBlocks;
 import net.hibiscus.natures_spirit.registration.sets.wood_sets.*;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
@@ -321,22 +322,12 @@ public class NSCreativeTabs {
     addAllAfterFirst(consumer, new ArrayList<>(List.of(Items.WARPED_HANGING_SIGN, NSBlocks.PAPER_SIGN_ITEM.get(), NSBlocks.PAPER_HANGING_SIGN_ITEM.get())));
 
     consumer.accept(Items.SOUL_LANTERN, NSBlocks.PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.PAPER_LANTERN.get().asItem(), NSBlocks.WHITE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.WHITE_PAPER_LANTERN.get().asItem(), NSBlocks.LIGHT_GRAY_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_PAPER_LANTERN.get().asItem(), NSBlocks.GRAY_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.GRAY_PAPER_LANTERN.get().asItem(), NSBlocks.BLACK_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.BLACK_PAPER_LANTERN.get().asItem(), NSBlocks.BROWN_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.BROWN_PAPER_LANTERN.get().asItem(), NSBlocks.RED_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.RED_PAPER_LANTERN.get().asItem(), NSBlocks.ORANGE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_PAPER_LANTERN.get().asItem(), NSBlocks.YELLOW_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_PAPER_LANTERN.get().asItem(), NSBlocks.LIME_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.LIME_PAPER_LANTERN.get().asItem(), NSBlocks.GREEN_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.GREEN_PAPER_LANTERN.get().asItem(), NSBlocks.CYAN_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.CYAN_PAPER_LANTERN.get().asItem(), NSBlocks.LIGHT_BLUE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_PAPER_LANTERN.get().asItem(), NSBlocks.BLUE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.BLUE_PAPER_LANTERN.get().asItem(), NSBlocks.PURPLE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_PAPER_LANTERN.get().asItem(), NSBlocks.MAGENTA_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_PAPER_LANTERN.get().asItem(), NSBlocks.PINK_PAPER_LANTERN.get().asItem());
+    ItemLike previous = NSBlocks.PAPER_LANTERN.get().asItem();
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.PAPER_LANTERN_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
   }
   public static void toolsAndUtilities(BiConsumer<ItemLike, ItemLike> consumer) {
     consumer.accept(Items.BAMBOO_CHEST_RAFT, NSBlocks.REDWOOD_WOOD_SET.getBoatItem().get());
@@ -376,173 +367,70 @@ public class NSCreativeTabs {
   }
   public static void coloredBlocks(BiConsumer<ItemLike, ItemLike> consumer) {
     consumer.accept(Items.PINK_TERRACOTTA, NSBlocks.KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.KAOLIN.get().asItem(), NSBlocks.WHITE_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.WHITE_KAOLIN.get().asItem(), NSBlocks.LIGHT_GRAY_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_KAOLIN.get().asItem(), NSBlocks.GRAY_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.GRAY_KAOLIN.get().asItem(), NSBlocks.BLACK_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.BLACK_KAOLIN.get().asItem(), NSBlocks.BROWN_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.BROWN_KAOLIN.get().asItem(), NSBlocks.RED_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.RED_KAOLIN.get().asItem(), NSBlocks.ORANGE_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_KAOLIN.get().asItem(), NSBlocks.YELLOW_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_KAOLIN.get().asItem(), NSBlocks.LIME_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.LIME_KAOLIN.get().asItem(), NSBlocks.GREEN_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.GREEN_KAOLIN.get().asItem(), NSBlocks.CYAN_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.CYAN_KAOLIN.get().asItem(), NSBlocks.LIGHT_BLUE_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_KAOLIN.get().asItem(), NSBlocks.BLUE_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.BLUE_KAOLIN.get().asItem(), NSBlocks.PURPLE_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_KAOLIN.get().asItem(), NSBlocks.MAGENTA_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_KAOLIN.get().asItem(), NSBlocks.PINK_KAOLIN.get().asItem());
-    consumer.accept(NSBlocks.PINK_KAOLIN.get().asItem(), NSBlocks.KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.KAOLIN_STAIRS.get().asItem(), NSBlocks.WHITE_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.WHITE_KAOLIN_STAIRS.get().asItem(), NSBlocks.LIGHT_GRAY_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_KAOLIN_STAIRS.get().asItem(), NSBlocks.GRAY_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.GRAY_KAOLIN_STAIRS.get().asItem(), NSBlocks.BLACK_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.BLACK_KAOLIN_STAIRS.get().asItem(), NSBlocks.BROWN_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.BROWN_KAOLIN_STAIRS.get().asItem(), NSBlocks.RED_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.RED_KAOLIN_STAIRS.get().asItem(), NSBlocks.ORANGE_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_KAOLIN_STAIRS.get().asItem(), NSBlocks.YELLOW_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_KAOLIN_STAIRS.get().asItem(), NSBlocks.LIME_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.LIME_KAOLIN_STAIRS.get().asItem(), NSBlocks.GREEN_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.GREEN_KAOLIN_STAIRS.get().asItem(), NSBlocks.CYAN_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.CYAN_KAOLIN_STAIRS.get().asItem(), NSBlocks.LIGHT_BLUE_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_KAOLIN_STAIRS.get().asItem(), NSBlocks.BLUE_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.BLUE_KAOLIN_STAIRS.get().asItem(), NSBlocks.PURPLE_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_KAOLIN_STAIRS.get().asItem(), NSBlocks.MAGENTA_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_KAOLIN_STAIRS.get().asItem(), NSBlocks.PINK_KAOLIN_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.PINK_KAOLIN_STAIRS.get().asItem(), NSBlocks.KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.KAOLIN_SLAB.get().asItem(), NSBlocks.WHITE_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.WHITE_KAOLIN_SLAB.get().asItem(), NSBlocks.LIGHT_GRAY_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_KAOLIN_SLAB.get().asItem(), NSBlocks.GRAY_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.GRAY_KAOLIN_SLAB.get().asItem(), NSBlocks.BLACK_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.BLACK_KAOLIN_SLAB.get().asItem(), NSBlocks.BROWN_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.BROWN_KAOLIN_SLAB.get().asItem(), NSBlocks.RED_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.RED_KAOLIN_SLAB.get().asItem(), NSBlocks.ORANGE_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_KAOLIN_SLAB.get().asItem(), NSBlocks.YELLOW_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_KAOLIN_SLAB.get().asItem(), NSBlocks.LIME_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.LIME_KAOLIN_SLAB.get().asItem(), NSBlocks.GREEN_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.GREEN_KAOLIN_SLAB.get().asItem(), NSBlocks.CYAN_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.CYAN_KAOLIN_SLAB.get().asItem(), NSBlocks.LIGHT_BLUE_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_KAOLIN_SLAB.get().asItem(), NSBlocks.BLUE_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.BLUE_KAOLIN_SLAB.get().asItem(), NSBlocks.PURPLE_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_KAOLIN_SLAB.get().asItem(), NSBlocks.MAGENTA_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_KAOLIN_SLAB.get().asItem(), NSBlocks.PINK_KAOLIN_SLAB.get().asItem());
-    consumer.accept(NSBlocks.PINK_KAOLIN_SLAB.get().asItem(), NSBlocks.KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.KAOLIN_BRICKS.get().asItem(), NSBlocks.WHITE_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.WHITE_KAOLIN_BRICKS.get().asItem(), NSBlocks.LIGHT_GRAY_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_KAOLIN_BRICKS.get().asItem(), NSBlocks.GRAY_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.GRAY_KAOLIN_BRICKS.get().asItem(), NSBlocks.BLACK_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.BLACK_KAOLIN_BRICKS.get().asItem(), NSBlocks.BROWN_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.BROWN_KAOLIN_BRICKS.get().asItem(), NSBlocks.RED_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.RED_KAOLIN_BRICKS.get().asItem(), NSBlocks.ORANGE_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_KAOLIN_BRICKS.get().asItem(), NSBlocks.YELLOW_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_KAOLIN_BRICKS.get().asItem(), NSBlocks.LIME_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.LIME_KAOLIN_BRICKS.get().asItem(), NSBlocks.GREEN_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.GREEN_KAOLIN_BRICKS.get().asItem(), NSBlocks.CYAN_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.CYAN_KAOLIN_BRICKS.get().asItem(), NSBlocks.LIGHT_BLUE_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_KAOLIN_BRICKS.get().asItem(), NSBlocks.BLUE_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.BLUE_KAOLIN_BRICKS.get().asItem(), NSBlocks.PURPLE_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_KAOLIN_BRICKS.get().asItem(), NSBlocks.MAGENTA_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_KAOLIN_BRICKS.get().asItem(), NSBlocks.PINK_KAOLIN_BRICKS.get().asItem());
-    consumer.accept(NSBlocks.PINK_KAOLIN_BRICKS.get().asItem(), NSBlocks.KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.WHITE_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.WHITE_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.LIGHT_GRAY_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.GRAY_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.GRAY_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.BLACK_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.BLACK_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.BROWN_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.BROWN_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.RED_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.RED_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.ORANGE_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.YELLOW_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.LIME_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.LIME_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.GREEN_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.GREEN_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.CYAN_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.CYAN_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.LIGHT_BLUE_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.BLUE_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.BLUE_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.PURPLE_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.MAGENTA_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.PINK_KAOLIN_BRICK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.PINK_KAOLIN_BRICK_STAIRS.get().asItem(), NSBlocks.KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.WHITE_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.WHITE_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.LIGHT_GRAY_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.GRAY_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.GRAY_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.BLACK_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.BLACK_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.BROWN_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.BROWN_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.RED_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.RED_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.ORANGE_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.YELLOW_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.LIME_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.LIME_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.GREEN_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.GREEN_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.CYAN_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.CYAN_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.LIGHT_BLUE_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.BLUE_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.BLUE_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.PURPLE_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.MAGENTA_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.PINK_KAOLIN_BRICK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.PINK_KAOLIN_BRICK_SLAB.get().asItem(), NSBlocks.WHITE_CHALK.get().asItem());
-    consumer.accept(NSBlocks.WHITE_CHALK.get().asItem(), NSBlocks.LIGHT_GRAY_CHALK.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_CHALK.get().asItem(), NSBlocks.GRAY_CHALK.get().asItem());
-    consumer.accept(NSBlocks.GRAY_CHALK.get().asItem(), NSBlocks.BLACK_CHALK.get().asItem());
-    consumer.accept(NSBlocks.BLACK_CHALK.get().asItem(), NSBlocks.BROWN_CHALK.get().asItem());
-    consumer.accept(NSBlocks.BROWN_CHALK.get().asItem(), NSBlocks.RED_CHALK.get().asItem());
-    consumer.accept(NSBlocks.RED_CHALK.get().asItem(), NSBlocks.ORANGE_CHALK.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_CHALK.get().asItem(), NSBlocks.YELLOW_CHALK.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_CHALK.get().asItem(), NSBlocks.LIME_CHALK.get().asItem());
-    consumer.accept(NSBlocks.LIME_CHALK.get().asItem(), NSBlocks.GREEN_CHALK.get().asItem());
-    consumer.accept(NSBlocks.GREEN_CHALK.get().asItem(), NSBlocks.CYAN_CHALK.get().asItem());
-    consumer.accept(NSBlocks.CYAN_CHALK.get().asItem(), NSBlocks.LIGHT_BLUE_CHALK.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_CHALK.get().asItem(), NSBlocks.BLUE_CHALK.get().asItem());
-    consumer.accept(NSBlocks.BLUE_CHALK.get().asItem(), NSBlocks.PURPLE_CHALK.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_CHALK.get().asItem(), NSBlocks.MAGENTA_CHALK.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_CHALK.get().asItem(), NSBlocks.PINK_CHALK.get().asItem());
-    consumer.accept(NSBlocks.PINK_CHALK.get().asItem(), NSBlocks.WHITE_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.WHITE_CHALK_STAIRS.get().asItem(), NSBlocks.LIGHT_GRAY_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_CHALK_STAIRS.get().asItem(), NSBlocks.GRAY_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.GRAY_CHALK_STAIRS.get().asItem(), NSBlocks.BLACK_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.BLACK_CHALK_STAIRS.get().asItem(), NSBlocks.BROWN_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.BROWN_CHALK_STAIRS.get().asItem(), NSBlocks.RED_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.RED_CHALK_STAIRS.get().asItem(), NSBlocks.ORANGE_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_CHALK_STAIRS.get().asItem(), NSBlocks.YELLOW_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_CHALK_STAIRS.get().asItem(), NSBlocks.LIME_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.LIME_CHALK_STAIRS.get().asItem(), NSBlocks.GREEN_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.GREEN_CHALK_STAIRS.get().asItem(), NSBlocks.CYAN_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.CYAN_CHALK_STAIRS.get().asItem(), NSBlocks.LIGHT_BLUE_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_CHALK_STAIRS.get().asItem(), NSBlocks.BLUE_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.BLUE_CHALK_STAIRS.get().asItem(), NSBlocks.PURPLE_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_CHALK_STAIRS.get().asItem(), NSBlocks.MAGENTA_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_CHALK_STAIRS.get().asItem(), NSBlocks.PINK_CHALK_STAIRS.get().asItem());
-    consumer.accept(NSBlocks.PINK_CHALK_STAIRS.get().asItem(), NSBlocks.WHITE_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.WHITE_CHALK_SLAB.get().asItem(), NSBlocks.LIGHT_GRAY_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_CHALK_SLAB.get().asItem(), NSBlocks.GRAY_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.GRAY_CHALK_SLAB.get().asItem(), NSBlocks.BLACK_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.BLACK_CHALK_SLAB.get().asItem(), NSBlocks.BROWN_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.BROWN_CHALK_SLAB.get().asItem(), NSBlocks.RED_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.RED_CHALK_SLAB.get().asItem(), NSBlocks.ORANGE_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_CHALK_SLAB.get().asItem(), NSBlocks.YELLOW_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_CHALK_SLAB.get().asItem(), NSBlocks.LIME_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.LIME_CHALK_SLAB.get().asItem(), NSBlocks.GREEN_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.GREEN_CHALK_SLAB.get().asItem(), NSBlocks.CYAN_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.CYAN_CHALK_SLAB.get().asItem(), NSBlocks.LIGHT_BLUE_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_CHALK_SLAB.get().asItem(), NSBlocks.BLUE_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.BLUE_CHALK_SLAB.get().asItem(), NSBlocks.PURPLE_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_CHALK_SLAB.get().asItem(), NSBlocks.MAGENTA_CHALK_SLAB.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_CHALK_SLAB.get().asItem(), NSBlocks.PINK_CHALK_SLAB.get().asItem());
+    ItemLike previous = NSBlocks.KAOLIN.get().asItem();
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
+    consumer.accept(previous, NSBlocks.KAOLIN_STAIRS.get().asItem());
+    previous = NSBlocks.KAOLIN_STAIRS.get().asItem();
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_STAIRS_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
+    consumer.accept(previous, NSBlocks.KAOLIN_SLAB.get().asItem());
+    previous = NSBlocks.KAOLIN_SLAB.get().asItem();
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_SLAB_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
+    consumer.accept(previous, NSBlocks.KAOLIN_BRICKS.get().asItem());
+    previous = NSBlocks.KAOLIN_BRICKS.get().asItem();
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_BRICKS_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
+    consumer.accept(previous, NSBlocks.KAOLIN_BRICK_STAIRS.get().asItem());
+    previous = NSBlocks.KAOLIN_BRICKS.get().asItem();
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_BRICKS_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
+    consumer.accept(previous, NSBlocks.KAOLIN_BRICK_SLAB.get().asItem());
+    previous = NSBlocks.KAOLIN_BRICK_SLAB.get().asItem();
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_BRICK_SLAB_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.CHALK_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.CHALK_STAIRS_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.CHALK_SLAB_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
 
     consumer.accept(Items.PINK_CANDLE, NSBlocks.PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.PAPER_LANTERN.get().asItem(), NSBlocks.WHITE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.WHITE_PAPER_LANTERN.get().asItem(), NSBlocks.LIGHT_GRAY_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_GRAY_PAPER_LANTERN.get().asItem(), NSBlocks.GRAY_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.GRAY_PAPER_LANTERN.get().asItem(), NSBlocks.BLACK_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.BLACK_PAPER_LANTERN.get().asItem(), NSBlocks.BROWN_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.BROWN_PAPER_LANTERN.get().asItem(), NSBlocks.RED_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.RED_PAPER_LANTERN.get().asItem(), NSBlocks.ORANGE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.ORANGE_PAPER_LANTERN.get().asItem(), NSBlocks.YELLOW_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.YELLOW_PAPER_LANTERN.get().asItem(), NSBlocks.LIME_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.LIME_PAPER_LANTERN.get().asItem(), NSBlocks.GREEN_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.GREEN_PAPER_LANTERN.get().asItem(), NSBlocks.CYAN_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.CYAN_PAPER_LANTERN.get().asItem(), NSBlocks.LIGHT_BLUE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.LIGHT_BLUE_PAPER_LANTERN.get().asItem(), NSBlocks.BLUE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.BLUE_PAPER_LANTERN.get().asItem(), NSBlocks.PURPLE_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.PURPLE_PAPER_LANTERN.get().asItem(), NSBlocks.MAGENTA_PAPER_LANTERN.get().asItem());
-    consumer.accept(NSBlocks.MAGENTA_PAPER_LANTERN.get().asItem(), NSBlocks.PINK_PAPER_LANTERN.get().asItem());
+    previous = NSBlocks.PAPER_LANTERN.get().asItem();
+    for (NSColor color: NSColors.COLORS) {
+      Item current = NSBlocks.PAPER_LANTERN_COLORED_SET.getBlocks().get(color).get().asItem();
+      consumer.accept(previous, current);
+      previous = current;
+    }
   }
   public static void ingredients(BiConsumer<ItemLike, ItemLike> consumer) {
     consumer.accept(Items.AMETHYST_SHARD, NSBlocks.CALCITE_SHARD.get());

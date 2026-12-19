@@ -20,6 +20,9 @@
     ],
     "client": [
       "net.hibiscus.natures_spirit.client.NSFabricClient"
+    ],
+    "fabric-datagen": [
+      "net.hibiscus.natures_spirit.datagen.NSDataGen"
     ]
   },
   "mixins": [

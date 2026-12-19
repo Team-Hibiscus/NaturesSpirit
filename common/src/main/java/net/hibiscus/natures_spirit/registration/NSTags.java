@@ -57,16 +57,8 @@ public class NSTags {
     public static final TagKey<Block> TURNIP_STEM_GROWS_ON = createTag("turnip_stem_grows_on");
     public static final TagKey<Block> TURNIP_ROOT_REPLACEABLE = createTag("turnip_root_replaceable");
     public static final TagKey<Block> SHIITAKE_MUSHROOM_GROW_BLOCK = createTag("shiitake_mushroom_grow_block");
-    public static final TagKey<Block> KAOLIN = createTag("kaolin");
-    public static final TagKey<Block> KAOLIN_STAIRS = createTag("kaolin_stairs");
-    public static final TagKey<Block> KAOLIN_SLABS = createTag("kaolin_slabs");
-    public static final TagKey<Block> KAOLIN_BRICKS = createTag("kaolin_bricks");
-    public static final TagKey<Block> KAOLIN_BRICK_STAIRS = createTag("kaolin_brick_stairs");
-    public static final TagKey<Block> KAOLIN_BRICK_SLABS = createTag("kaolin_brick_slabs");
-    public static final TagKey<Block> CHALK = createTag("chalk");
-    public static final TagKey<Block> CHALK_STAIRS = createTag("chalk_stairs");
-    public static final TagKey<Block> CHALK_SLABS = createTag("chalk_slabs");
     public static final TagKey<Block> STRIPPED_LOGS = createTag("stripped_logs");
+    public static final TagKey<Block> STRIPPED_WOODS = createTag("stripped_woods");
     public static final TagKey<Block> ALLUAUDIA_BLOCKS = createTag("alluaudia_blocks");
     public static final TagKey<Block> SUCCULENTS = createTag("succulents");
     public static final TagKey<Block> SUCCULENT_VERTICAL_PLACEMENT_OVERRIDE = createTag("succulent_vertical_placement_override");
@@ -82,12 +74,12 @@ public class NSTags {
   public static class CommonBlocks {
 
     public static final TagKey<Block> COBBLESTONES = createTag("cobblestones");
-    public static final TagKey<Block> SANDS = createTag("sands");
     public static final TagKey<Block> SANDSTONE_BLOCKS = createTag("sandstone/blocks");
     public static final TagKey<Block> SANDSTONE_SLABS = createTag("sandstone/slabs");
     public static final TagKey<Block> SANDSTONE_STAIRS = createTag("sandstone/stairs");
     public static final TagKey<Block> SANDSTONE_WALLS = createTag("sandstone/walls");
     public static final TagKey<Block> STONES = createTag("stones");
+    public static final TagKey<Block> STRIPPED_LOGS = createTag("stripped_logs");
     public static final TagKey<Block> STRIPPED_WOODS = createTag("stripped_woods");
 
     private static TagKey<Block> createTag(String name) {
@@ -104,7 +96,7 @@ public class NSTags {
     public static final TagKey<Item> SANDSTONE_STAIRS = createTag("sandstone/stairs");
     public static final TagKey<Item> SANDSTONE_WALLS = createTag("sandstone/walls");
     public static final TagKey<Item> STONES = createTag("stones");
-    public static final TagKey<Item> STRIPPED_WOODS = createTag("stripped_woods");
+    public static final TagKey<Item> STRIPPED_LOGS = createTag("stripped_logs");
     public static final TagKey<Item> AXES = createTag("axes");
 
     private static TagKey<Item> createTag(String name) {
