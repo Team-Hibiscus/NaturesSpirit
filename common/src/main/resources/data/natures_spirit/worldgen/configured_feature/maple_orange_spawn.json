@@ -1,0 +1,10 @@
+{
+  "type": "lithostitched:weighted_selector",
+  "config": {
+    "features": [
+      {"data": "natures_spirit:red_maple_checked", "weight":  5},
+      {"data": "natures_spirit:orange_maple_checked", "weight":  8},
+      {"data": "minecraft:dark_oak_checked", "weight": 3}
+    ]
+  }
+}

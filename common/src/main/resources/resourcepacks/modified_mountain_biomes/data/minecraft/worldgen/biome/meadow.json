@@ -82,6 +82,8 @@
     ],
     [
       "minecraft:glow_lichen",
+      "natures_spirit:stone_rock",
+      "natures_spirit:stone_block_feature",
       "minecraft:patch_tall_grass_2",
       "minecraft:patch_grass_plain",
       "minecraft:flower_meadow",

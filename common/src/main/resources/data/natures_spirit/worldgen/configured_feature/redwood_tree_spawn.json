@@ -6,6 +6,10 @@
       {
         "chance": 0.5,
         "feature": "natures_spirit:redwood_checked"
+      },
+      {
+        "chance": 0.6,
+        "feature": "minecraft:fancy_oak_checked"
       }
     ]
   }

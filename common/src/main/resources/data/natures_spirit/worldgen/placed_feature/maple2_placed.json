@@ -2,8 +2,10 @@
   "feature": "natures_spirit:maple_spawn",
   "placement": [
     {
-      "type": "minecraft:count",
-      "count": 7
+      "type": "minecraft:noise_threshold_count",
+      "above_noise": 12,
+      "below_noise": 0,
+      "noise_level": 0.4
     },
     {
       "type": "minecraft:in_square"

@@ -1,11 +1,10 @@
 {
-  "type": "minecraft:simple_random_selector",
+  "type": "lithostitched:weighted_selector",
   "config": {
     "features": [
-      "natures_spirit:red_maple_checked",
-      "natures_spirit:orange_maple_checked",
-      "natures_spirit:yellow_maple_checked",
-      "minecraft:fancy_oak_checked"
+      {"data": "natures_spirit:red_maple_checked", "weight":  5},
+      {"data": "natures_spirit:yellow_maple_checked", "weight":  8},
+      {"data": "minecraft:dark_oak_checked", "weight": 3}
     ]
   }
 }
