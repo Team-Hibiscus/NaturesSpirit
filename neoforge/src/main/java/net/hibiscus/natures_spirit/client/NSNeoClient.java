@@ -2,7 +2,7 @@ package net.hibiscus.natures_spirit.client;
 
 import net.hibiscus.natures_spirit.NaturesSpirit;
 import net.hibiscus.natures_spirit.platform.NeoForgeRegistryHelper;
-import net.hibiscus.natures_spirit.util.NSHolder;
+import net.hibiscus.natures_spirit.util.NSBlockHolder;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
@@ -40,7 +40,7 @@ public class NSNeoClient {
       for (Supplier<WoodType> woodType : NSClient.SHEET_WOOD_TYPES) {
         Sheets.addWoodType(woodType.get());
       }
-      for (NSHolder<Block, ? extends Block> block : NeoForgeRegistryHelper.CUTOUTS) {
+      for (NSBlockHolder<? extends Block> block : NeoForgeRegistryHelper.CUTOUTS) {
         ItemBlockRenderTypes.setRenderLayer(block.get(), RenderType.cutout());
       }
     });

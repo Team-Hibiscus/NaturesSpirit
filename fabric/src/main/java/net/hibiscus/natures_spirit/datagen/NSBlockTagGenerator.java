@@ -6,12 +6,13 @@ import net.hibiscus.natures_spirit.platform.services.IRegistryHelper;
 import net.hibiscus.natures_spirit.registration.NSBlocks;
 import net.hibiscus.natures_spirit.registration.NSTags;
 import net.hibiscus.natures_spirit.registration.NSTags.Blocks;
+import net.hibiscus.natures_spirit.registration.sets.StoneSet;
 import net.hibiscus.natures_spirit.registration.sets.colored_sets.ColoredSet;
 import net.hibiscus.natures_spirit.registration.sets.plant_sets.FlowerSet;
-import net.hibiscus.natures_spirit.registration.sets.StoneSet;
 import net.hibiscus.natures_spirit.registration.sets.tree_sets.TreeSet;
 import net.hibiscus.natures_spirit.registration.sets.tree_sets.VinesTreeSet;
 import net.hibiscus.natures_spirit.registration.sets.wood_sets.*;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.BlockTags;
@@ -37,7 +38,7 @@ public class NSBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
       }
       tag(BlockTags.SAPLINGS).add(treeSet.getSapling().getKey());
     }
-    for (NSHolder<Block, ? extends LeavesBlock> block : IRegistryHelper.LEAVES) {
+    for (NSBlockItemHolder<? extends LeavesBlock> block : IRegistryHelper.LEAVES) {
       tag(BlockTags.MINEABLE_WITH_HOE).add(block.getKey());
       tag(BlockTags.LEAVES).add(block.getKey());
     }
@@ -330,6 +331,16 @@ public class NSBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
     tag(BlockTags.REDSTONE_ORES).add(CHERT_REDSTONE_ORE.getKey());
     tag(BlockTags.NEEDS_IRON_TOOL).add(CHERT_EMERALD_ORE.getKey(), CHERT_DIAMOND_ORE.getKey(), CHERT_GOLD_ORE.getKey(), CHERT_REDSTONE_ORE.getKey());
     tag(BlockTags.NEEDS_STONE_TOOL).add(CHERT_COPPER_ORE.getKey(), CHERT_IRON_ORE.getKey(), CHERT_LAPIS_ORE.getKey());
+
+    tag(Blocks.CHERT_ORE_REPLACEABLES).addTag(KAOLIN_COLORED_SET.getBlockTag()).add(CHERT.getBase().getKey());
+    tag(Blocks.SHIITAKE_MUSHROOM_GROW_BLOCK).addOptionalTag(BlockTags.MUSHROOM_GROW_BLOCK.location()).add(SHIITAKE_MUSHROOM.getKey());
+    tag(Blocks.SUCCULENT_HORIZONTAL_PLACEMENT_OVERRIDE).addTag(BlockTags.LEAVES);
+    tag(Blocks.SUCCULENT_VERTICAL_PLACEMENT_OVERRIDE).addTag(BlockTags.LEAVES).add(ALLUAUDIA.getKey(), STRIPPED_ALLUAUDIA.getKey(), reverseLookup(net.minecraft.world.level.block.Blocks.CACTUS));
+    tag(Blocks.SUCCULENTS).add(ORNATE_SUCCULENT.getKey(), DROWSY_SUCCULENT.getKey(), AUREATE_SUCCULENT.getKey(), SAGE_SUCCULENT.getKey(), FOAMY_SUCCULENT.getKey(), IMPERIAL_SUCCULENT.getKey(), REGAL_SUCCULENT.getKey());
+    tag(Blocks.WALL_SUCCULENTS).add(ORNATE_WALL_SUCCULENT.getKey(), DROWSY_WALL_SUCCULENT.getKey(), AUREATE_WALL_SUCCULENT.getKey(), SAGE_WALL_SUCCULENT.getKey(), FOAMY_WALL_SUCCULENT.getKey(), IMPERIAL_WALL_SUCCULENT.getKey(), REGAL_WALL_SUCCULENT.getKey());
+
+    tag(Blocks.TURNIP_ROOT_REPLACEABLE).addTag(BlockTags.BASE_STONE_OVERWORLD).addTag(BlockTags.DIRT).addOptionalTag(BlockTags.TERRACOTTA.location()).addTag(BlockTags.SAND).addTag(NSTags.CommonBlocks.SANDSTONE_BLOCKS).addTag(KAOLIN_COLORED_SET.getBlockTag()).add(reverseLookup(net.minecraft.world.level.block.Blocks.AIR));
+    tag(Blocks.TURNIP_STEM_GROWS_ON).add(CHERT.getBase().getKey()).addTag(BlockTags.DIRT).addOptionalTag(BlockTags.TERRACOTTA.location()).addTag(BlockTags.SAND).addTag(KAOLIN_COLORED_SET.getBlockTag()).add(DESERT_TURNIP_BLOCK.getKey(), DESERT_TURNIP_ROOT_BLOCK.getKey());
 
     tag(BlockTags.STONE_ORE_REPLACEABLES).add(TRAVERTINE.getBase().getKey());
     tag(BlockTags.BASE_STONE_OVERWORLD).add(TRAVERTINE.getBase().getKey(), CHERT.getBase().getKey());

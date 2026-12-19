@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:dirt",
+    {
+      "id": "#minecraft:terracotta",
+      "required": false
+    },
+    "#minecraft:sand",
+    "#c:sandstone/blocks",
+    "#natures_spirit:kaolins",
+    "minecraft:air"
+  ]
+}

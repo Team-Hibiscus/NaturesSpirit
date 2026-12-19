@@ -2,11 +2,8 @@ package net.hibiscus.natures_spirit.registration;
 
 
 import net.hibiscus.natures_spirit.util.NSHolder;
-import net.hibiscus.natures_spirit.util.NSSupplier;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
-
-import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 

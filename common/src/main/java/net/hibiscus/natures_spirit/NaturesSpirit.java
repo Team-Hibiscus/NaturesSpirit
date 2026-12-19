@@ -3,15 +3,14 @@ package net.hibiscus.natures_spirit;
 import net.hibiscus.natures_spirit.compat.lithostitched.LithostitchedSetup;
 import net.hibiscus.natures_spirit.registration.*;
 import net.hibiscus.natures_spirit.registration.sets.wood_sets.*;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.hibiscus.natures_spirit.util.NSColors;
-import net.hibiscus.natures_spirit.util.NSHolder;
-import net.hibiscus.natures_spirit.util.NSSupplier;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerTrades;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import org.slf4j.Logger;
@@ -20,7 +19,6 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 import static net.hibiscus.natures_spirit.platform.services.IRegistryHelper.LEAVES;
@@ -103,7 +101,7 @@ public class NaturesSpirit {
     registry().registerFlammableBlock(NSBlocks.EVERGREEN_THATCH_SLAB.get(), 5, 20);
     registry().registerFlammableBlock(NSBlocks.EVERGREEN_THATCH_CARPET.get(), 5, 20);
 
-    for(NSHolder<Block, ? extends LeavesBlock> block: LEAVES) {
+    for(NSBlockItemHolder<? extends LeavesBlock> block: LEAVES) {
       registry().registerFlammableBlock(block.get(), 60, 30);
     }
 

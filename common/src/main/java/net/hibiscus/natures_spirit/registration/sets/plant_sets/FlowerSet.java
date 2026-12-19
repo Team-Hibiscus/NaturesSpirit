@@ -2,7 +2,8 @@ package net.hibiscus.natures_spirit.registration.sets.plant_sets;
 
 import net.hibiscus.natures_spirit.blocks.LargeFlowerBlock;
 import net.hibiscus.natures_spirit.blocks.MidFlowerBlock;
-import net.hibiscus.natures_spirit.util.NSHolder;
+import net.hibiscus.natures_spirit.util.NSBlockHolder;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.Item;
@@ -10,7 +11,6 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 
@@ -20,8 +20,8 @@ public class FlowerSet {
   private final Item dyeColor;
   private final Holder<MobEffect> statusEffect;
   private final FlowerPreset preset;
-  private NSHolder<Block, Block> flowerBlock;
-  private NSHolder<Block, FlowerPotBlock> pottedFlowerBlock;
+  private NSBlockItemHolder<Block> flowerBlock;
+  private NSBlockHolder<FlowerPotBlock> pottedFlowerBlock;
 
   public FlowerSet(String name, Item dyeColor, Holder<MobEffect> statusEffect, FlowerPreset preset) {
     this.name = name;
@@ -100,11 +100,11 @@ public class FlowerSet {
     return dyeColor;
   }
 
-  public NSHolder<Block, Block> getFlowerBlock() {
+  public NSBlockItemHolder<Block> getFlowerBlock() {
     return flowerBlock;
   }
 
-  public NSHolder<Block, FlowerPotBlock> getPottedFlowerBlock() {
+  public NSBlockHolder<FlowerPotBlock> getPottedFlowerBlock() {
     return pottedFlowerBlock;
   }
 

@@ -4,12 +4,15 @@ import com.google.common.base.Suppliers;
 import net.hibiscus.natures_spirit.NaturesSpirit;
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
 import net.hibiscus.natures_spirit.items.NSBoatItem;
+import net.hibiscus.natures_spirit.util.NSBlockHolder;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.HangingSignItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SignItem;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -33,19 +36,19 @@ public abstract class AWoodSet {
   protected Supplier<WoodType> woodType;
   protected TagKey<Block> blockLogsTag;
   protected TagKey<Item> itemLogsTag;
-  protected NSHolder<Block, Block> planks;
-  protected NSHolder<Block, StairBlock> stairs;
-  protected NSHolder<Block, SlabBlock> slab;
-  protected NSHolder<Block, FenceBlock> fence;
-  protected NSHolder<Block, FenceGateBlock> fenceGate;
-  protected NSHolder<Block, PressurePlateBlock> pressurePlate;
-  protected NSHolder<Block, ButtonBlock> button;
-  protected NSHolder<Block, DoorBlock> door;
-  protected NSHolder<Block, TrapDoorBlock> trapDoor;
-  protected NSHolder<Block, SignBlock> sign;
-  protected NSHolder<Block, WallSignBlock> wallSign;
-  protected NSHolder<Block, CeilingHangingSignBlock> hangingSign;
-  protected NSHolder<Block, WallHangingSignBlock> hangingWallSign;
+  protected NSBlockItemHolder<Block> planks;
+  protected NSBlockItemHolder<StairBlock> stairs;
+  protected NSBlockItemHolder<SlabBlock> slab;
+  protected NSBlockItemHolder<FenceBlock> fence;
+  protected NSBlockItemHolder<FenceGateBlock> fenceGate;
+  protected NSBlockItemHolder<PressurePlateBlock> pressurePlate;
+  protected NSBlockItemHolder<ButtonBlock> button;
+  protected NSBlockItemHolder<DoorBlock> door;
+  protected NSBlockItemHolder<TrapDoorBlock> trapDoor;
+  protected NSBlockHolder<SignBlock> sign;
+  protected NSBlockHolder<WallSignBlock> wallSign;
+  protected NSBlockHolder<CeilingHangingSignBlock> hangingSign;
+  protected NSBlockHolder<WallHangingSignBlock> hangingWallSign;
   protected NSHolder<Item, SignItem> signItem;
   protected NSHolder<Item, HangingSignItem> hangingSignItem;
   protected NSHolder<Item, NSBoatItem> boatItem;
@@ -91,64 +94,64 @@ public abstract class AWoodSet {
     return name;
   }
 
-  protected NSHolder<Block, Block> createPlanks() {
+  protected NSBlockItemHolder<Block> createPlanks() {
     String blockID = getName() + "_planks";
     return registry().registerBlockWithItem(blockID, () -> new Block(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
-  protected NSHolder<Block, StairBlock> createStairs() {
+  protected NSBlockItemHolder<StairBlock> createStairs() {
     String blockID = getName() + "_stairs";
     return registry().registerBlockWithItem(blockID, () -> new StairBlock(getBase().defaultBlockState(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
-  protected NSHolder<Block, SlabBlock> createSlab() {
+  protected NSBlockItemHolder<SlabBlock> createSlab() {
     String blockID = getName() + "_slab";
     return registry().registerBlockWithItem(blockID, () -> new SlabBlock(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
-  protected NSHolder<Block, FenceBlock> createFence() {
+  protected NSBlockItemHolder<FenceBlock> createFence() {
     String blockID = getName() + "_fence";
     return registry().registerBlockWithItem(blockID, () -> new FenceBlock(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
-  protected NSHolder<Block, FenceGateBlock> createFenceGate() {
+  protected NSBlockItemHolder<FenceGateBlock> createFenceGate() {
     String blockID = getName() + "_fence_gate";
     return registry().registerBlockWithItem(blockID, () -> new FenceGateBlock(getWoodType().get(), Properties.of().mapColor(getBase().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).ignitedByLava()));
   }
 
-  protected NSHolder<Block, PressurePlateBlock> createPressurePlate() {
+  protected NSBlockItemHolder<PressurePlateBlock> createPressurePlate() {
     String blockID = getName() + "_pressure_plate";
     return registry().registerBlockWithItem(blockID, () -> new PressurePlateBlock(getBlockSetType().get(), Properties.of().mapColor(this.getBase().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(0.5F).ignitedByLava().pushReaction(PushReaction.DESTROY)));
   }
 
-  protected NSHolder<Block, ButtonBlock> createButton() {
+  protected NSBlockItemHolder<ButtonBlock> createButton() {
     String blockID = getName() + "_button";
     return registry().registerBlockWithItem(blockID, () -> new ButtonBlock(getBlockSetType().get(), 30, Properties.of().noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY)));
   }
 
-  protected NSHolder<Block, DoorBlock> createDoor() {
+  protected NSBlockItemHolder<DoorBlock> createDoor() {
     String blockID = getName() + "_door";
     return registry().registerTransparentBlockWithItem(blockID, () -> new DoorBlock(getBlockSetType().get(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).noOcclusion().mapColor(getTopColor())));
   }
 
-  protected NSHolder<Block, TrapDoorBlock> createTrapDoor() {
+  protected NSBlockItemHolder<TrapDoorBlock> createTrapDoor() {
     String blockID = getName() + "_trapdoor";
     return registry().registerTransparentBlockWithItem(blockID, () -> new TrapDoorBlock(getBlockSetType().get(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).noOcclusion().mapColor(getTopColor())));
   }
 
-  protected NSHolder<Block, SignBlock> createSign() {
+  protected NSBlockHolder<SignBlock> createSign() {
     return registry().registerBlock(getName() + "_sign", () -> new StandingSignBlock(getWoodType().get(), Properties.ofFullCopy(getSignBase()).mapColor(this.getTopColor())));
   }
 
-  protected NSHolder<Block, WallSignBlock> createWallSign() {
+  protected NSBlockHolder<WallSignBlock> createWallSign() {
     return registry().registerBlock(getName() + "_wall_sign", () -> new WallSignBlock(getWoodType().get(), Properties.ofFullCopy(getSignBase()).mapColor(this.getTopColor()).dropsLike(sign.get())));
   }
 
-  protected NSHolder<Block, CeilingHangingSignBlock> createHangingSign() {
+  protected NSBlockHolder<CeilingHangingSignBlock> createHangingSign() {
     return registry().registerBlock(getName() + "_hanging_sign", () -> new CeilingHangingSignBlock(getWoodType().get(), Properties.ofFullCopy(getHangingSignBase()).mapColor(this.getTopColor())));
   }
 
-  protected NSHolder<Block, WallHangingSignBlock> createWallHangingSign() {
+  protected NSBlockHolder<WallHangingSignBlock> createWallHangingSign() {
     return registry().registerBlock(getName() + "_wall_hanging_sign", () -> new WallHangingSignBlock(getWoodType().get(), Properties.ofFullCopy(getHangingSignBase()).mapColor(this.getTopColor()).dropsLike(hangingSign.get())));
   }
 
@@ -188,53 +191,53 @@ public abstract class AWoodSet {
 
   public TagKey<Item> getItemLogsTag() {return itemLogsTag;}
 
-  public NSHolder<Block, ButtonBlock> getButton() {
+  public NSBlockItemHolder<ButtonBlock> getButton() {
     return button;
   }
 
-  public NSHolder<Block, FenceBlock> getFence() {
+  public NSBlockItemHolder<FenceBlock> getFence() {
     return fence;
   }
 
-  public NSHolder<Block, Block> getPlanks() {return planks;}
+  public NSBlockItemHolder<Block> getPlanks() {return planks;}
 
-  public NSHolder<Block, SlabBlock> getSlab() {
+  public NSBlockItemHolder<SlabBlock> getSlab() {
     return slab;
   }
 
-  public NSHolder<Block, FenceGateBlock> getFenceGate() {
+  public NSBlockItemHolder<FenceGateBlock> getFenceGate() {
     return fenceGate;
   }
 
-  public NSHolder<Block, StairBlock> getStairs() {
+  public NSBlockItemHolder<StairBlock> getStairs() {
     return stairs;
   }
 
-  public NSHolder<Block, DoorBlock> getDoor() {
+  public NSBlockItemHolder<DoorBlock> getDoor() {
     return door;
   }
 
-  public NSHolder<Block, CeilingHangingSignBlock> getHangingSign() {
+  public NSBlockHolder<CeilingHangingSignBlock> getHangingSign() {
     return hangingSign;
   }
 
-  public NSHolder<Block, WallHangingSignBlock> getHangingWallSign() {
+  public NSBlockHolder<WallHangingSignBlock> getHangingWallSign() {
     return hangingWallSign;
   }
 
-  public NSHolder<Block, PressurePlateBlock> getPressurePlate() {
+  public NSBlockItemHolder<PressurePlateBlock> getPressurePlate() {
     return pressurePlate;
   }
 
-  public NSHolder<Block, SignBlock> getSign() {
+  public NSBlockHolder<SignBlock> getSign() {
     return sign;
   }
 
-  public NSHolder<Block, TrapDoorBlock> getTrapDoor() {
+  public NSBlockItemHolder<TrapDoorBlock> getTrapDoor() {
     return trapDoor;
   }
 
-  public NSHolder<Block, WallSignBlock> getWallSign() {
+  public NSBlockHolder<WallSignBlock> getWallSign() {
     return wallSign;
   }
 
@@ -262,15 +265,15 @@ public abstract class AWoodSet {
     return new RotatedPillarBlock(Properties.of().mapColor((p_152624_) -> p_152624_.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? p_285370_ : p_285126_).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(getBlockSetType().get().soundType()).ignitedByLava());
   }
 
-  protected NSHolder<Block, Block> createMosaic() {
+  protected NSBlockItemHolder<Block> createMosaic() {
     return registry().registerBlockWithItem(getName() + "_mosaic", () -> new Block(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
-  protected NSHolder<Block, StairBlock> createMosaicStairs() {
+  protected NSBlockItemHolder<StairBlock> createMosaicStairs() {
     return registry().registerBlockWithItem(getName() + "_mosaic_stairs", () -> new StairBlock(getBase().defaultBlockState(), Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
-  protected NSHolder<Block, SlabBlock> createMosaicSlab() {
+  protected NSBlockItemHolder<SlabBlock> createMosaicSlab() {
     return registry().registerBlockWithItem(getName() + "_mosaic_slab", () -> new SlabBlock(Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 

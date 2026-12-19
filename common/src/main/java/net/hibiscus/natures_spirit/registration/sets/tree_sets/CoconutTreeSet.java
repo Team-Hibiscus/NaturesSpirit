@@ -4,8 +4,6 @@ import net.hibiscus.natures_spirit.NaturesSpirit;
 import net.hibiscus.natures_spirit.blocks.SproutingCoconutBlock;
 import net.hibiscus.natures_spirit.registration.NSFeatureKeys;
 import net.hibiscus.natures_spirit.registration.sets.plant_sets.PottedHolder;
-import net.hibiscus.natures_spirit.util.NSHolder;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.grower.TreeGrower;
@@ -13,8 +11,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 
 import java.util.Optional;
-
-import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 public class CoconutTreeSet extends TreeSet {
   protected CoconutTreeSet(String name, TreeGrower saplingGenerator) {

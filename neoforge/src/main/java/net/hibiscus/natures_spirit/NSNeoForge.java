@@ -2,14 +2,11 @@ package net.hibiscus.natures_spirit;
 
 
 import net.hibiscus.natures_spirit.blocks.block_entities.PizzaToppingVariant;
-import net.hibiscus.natures_spirit.compat.lithostitched.LithostitchedSetup;
 import net.hibiscus.natures_spirit.platform.NeoForgeRegistryHelper;
 import net.hibiscus.natures_spirit.registration.NSBlocks;
 import net.hibiscus.natures_spirit.registration.sets.wood_sets.AWoodSet;
 import net.hibiscus.natures_spirit.util.NSCreativeTabs;
-import net.hibiscus.natures_spirit.util.NSHolder;
 import net.hibiscus.natures_spirit.util.NSNeoItemGroups;
-import net.hibiscus.natures_spirit.util.NSSupplier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
@@ -17,9 +14,9 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.entity.animal.CatVariant;
 import net.minecraft.world.entity.npc.VillagerTrades;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -121,7 +118,7 @@ public class NSNeoForge {
     event.enqueueWork(() -> {
       NaturesSpirit.commonWork();
 
-      for (NSHolder<Block, FlowerPotBlock> block : NeoForgeRegistryHelper.FLOWER_POTS) {
+      for (NSBlockItemHolder<FlowerPotBlock> block : NeoForgeRegistryHelper.FLOWER_POTS) {
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(block.getId(), block);
       }
     });

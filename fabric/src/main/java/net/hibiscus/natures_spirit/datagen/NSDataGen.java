@@ -19,12 +19,12 @@ public class NSDataGen implements DataGeneratorEntrypoint {
 //    pack.addProvider(NSRecipeGenerator::new);
 //    pack.addProvider(NSBlockLootTableProvider::new);
     NSBlockTagGenerator blockTagProvider = pack.addProvider(NSBlockTagGenerator::new);
-//    pack.addProvider((output, registries) -> new NSItemTagGenerator(output, registries, blockTagProvider));
+    pack.addProvider((output, registries) -> new NSItemTagGenerator(output, registries, blockTagProvider));
   }
 
   @Override
   public void buildRegistry(@NotNull RegistrySetBuilder registryBuilder) {
-//    registryBuilder.add(Registries.CONFIGURED_FEATURE, NSFeatureKeys::bootstrap);
+//    registryBuilder.add(Registries.CONFIGURED_FEATURE, NSConfiguredFeatures::bootstrap);
 //    registryBuilder.add(Registries.PLACED_FEATURE, NSPlacedFeatures::bootstrap);
   }
 

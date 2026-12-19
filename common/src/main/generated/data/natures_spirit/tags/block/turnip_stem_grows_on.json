@@ -1,0 +1,14 @@
+{
+  "values": [
+    "natures_spirit:chert",
+    "#minecraft:dirt",
+    {
+      "id": "#minecraft:terracotta",
+      "required": false
+    },
+    "#minecraft:sand",
+    "#natures_spirit:kaolins",
+    "natures_spirit:desert_turnip_block",
+    "natures_spirit:desert_turnip_root_block"
+  ]
+}

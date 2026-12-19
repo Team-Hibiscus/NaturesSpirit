@@ -2,7 +2,7 @@ package net.hibiscus.natures_spirit.registration.sets.tree_sets;
 
 import net.hibiscus.natures_spirit.platform.services.IRegistryHelper;
 import net.hibiscus.natures_spirit.registration.sets.plant_sets.PottedHolder;
-import net.hibiscus.natures_spirit.util.NSHolder;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -14,9 +14,9 @@ import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 public class TreeSet {
   protected String name;
-  protected NSHolder<Block, ? extends LeavesBlock> leaves;
+  protected NSBlockItemHolder<? extends LeavesBlock> leaves;
   protected PottedHolder<SaplingBlock> sapling;
-  protected NSHolder<Block, FlowerPotBlock> pottedSapling;
+  protected NSBlockItemHolder<FlowerPotBlock> pottedSapling;
   protected TreeGrower saplingGenerator;
 
   protected TreeSet(String name, TreeGrower saplingGenerator) {
@@ -24,7 +24,7 @@ public class TreeSet {
     this.saplingGenerator = saplingGenerator;
   }
 
-  protected NSHolder<Block, ? extends LeavesBlock> createLeaves() {
+  protected NSBlockItemHolder<? extends LeavesBlock> createLeaves() {
     return registry().registerLeavesBlock(getName() + "_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(IRegistryHelper::ocelotOrParrot).isSuffocating(IRegistryHelper::never).isViewBlocking(IRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(IRegistryHelper::never)));
   }
 
@@ -36,7 +36,7 @@ public class TreeSet {
     return name;
   }
 
-  public NSHolder<Block, ? extends LeavesBlock> getLeaves() {
+  public NSBlockItemHolder<? extends LeavesBlock> getLeaves() {
     return leaves;
   }
 

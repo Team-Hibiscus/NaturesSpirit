@@ -11,8 +11,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.function.Supplier;
-
 import static net.hibiscus.natures_spirit.NaturesSpirit.MOD_ID;
 
 

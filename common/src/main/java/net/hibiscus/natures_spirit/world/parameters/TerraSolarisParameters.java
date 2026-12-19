@@ -1,6 +1,5 @@
 package net.hibiscus.natures_spirit.world.parameters;
 
-import com.mojang.datafixers.util.Pair;
 import net.hibiscus.natures_spirit.NSConfig;
 import net.hibiscus.natures_spirit.registration.NSBiomes;
 import net.minecraft.resources.ResourceKey;

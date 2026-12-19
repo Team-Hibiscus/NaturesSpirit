@@ -4,8 +4,6 @@ package net.hibiscus.natures_spirit.registration;
 import net.hibiscus.natures_spirit.util.NSSupplier;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.function.Supplier;
-
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 public class NSStatTypes {

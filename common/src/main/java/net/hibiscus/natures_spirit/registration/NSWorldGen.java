@@ -23,7 +23,6 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorTy
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
-
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 public class NSWorldGen {

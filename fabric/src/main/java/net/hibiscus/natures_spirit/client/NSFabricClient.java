@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.hibiscus.natures_spirit.platform.FabricRegistryHelper;
+import net.hibiscus.natures_spirit.util.NSBlockHolder;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.particles.ParticleOptions;
@@ -33,7 +34,7 @@ public class NSFabricClient implements ClientModInitializer {
 //      Sheets.SIGN_MATERIALS.put(woodType.get(), Sheets.);
 //    }
 
-    for (Supplier<? extends Block> block : FabricRegistryHelper.CUTOUTS) {
+    for (NSBlockHolder<?> block : FabricRegistryHelper.CUTOUTS) {
       BlockRenderLayerMap.INSTANCE.putBlock(block.get(), RenderType.cutout());
     }
 

@@ -1,7 +1,6 @@
 package net.hibiscus.natures_spirit.blocks;
 
 import com.mojang.serialization.MapCodec;
-import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;

@@ -3,6 +3,8 @@ package net.hibiscus.natures_spirit.platform;
 import com.mojang.serialization.MapCodec;
 import net.hibiscus.natures_spirit.NaturesSpirit;
 import net.hibiscus.natures_spirit.platform.services.IRegistryHelper;
+import net.hibiscus.natures_spirit.util.NSBlockHolder;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.hibiscus.natures_spirit.util.NSHolder;
 import net.hibiscus.natures_spirit.util.NSSupplier;
 import net.minecraft.advancements.CriterionTrigger;
@@ -34,6 +36,7 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -70,46 +73,46 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
   
   
   @Override
-  public NSHolder<Block, FlowerPotBlock>  registerFlowerPotBlock(String name, Supplier<FlowerPotBlock> block) {
-    NSHolder<Block, FlowerPotBlock> block1 = registerTransparentBlock("potted_" + name, block);
+  public NSBlockHolder<FlowerPotBlock> registerFlowerPotBlock(String name, Supplier<FlowerPotBlock> block) {
+    NSBlockHolder<FlowerPotBlock> block1 = registerTransparentBlock("potted_" + name, block);
     FLOWER_POTS.add(block1);
     return block1;
   }
 
   @Override
-  public <T extends Block> NSHolder<Block, T>  registerTransparentBlock(String name, Supplier<T> block) {
-    NSHolder<Block, T> block1 = registerBlock(name, block);
+  public <T extends Block> NSBlockHolder<T>  registerTransparentBlock(String name, Supplier<T> block) {
+    NSBlockHolder<T> block1 = registerBlock(name, block);
     CUTOUTS.add(block1);
     return block1;
   }
 
   @Override
-  public <T extends Block> NSHolder<Block, T>  registerTransparentBlockWithItem(String name, Supplier<T> block) {
-    NSHolder<Block, T> block1 = registerBlockWithItem(name, block);
+  public <T extends Block> NSBlockItemHolder<T>  registerTransparentBlockWithItem(String name, Supplier<T> block) {
+    NSBlockItemHolder<T> block1 = registerBlockWithItem(name, block);
     CUTOUTS.add(block1);
     return block1;
   }
 
   @Override
-  public <T extends LeavesBlock> NSHolder<Block, T> registerLeavesBlock(String name, Supplier<T> block) {
-    NSHolder<Block, T> block1 = registerTransparentBlockWithItem(name, block);
+  public <T extends LeavesBlock> NSBlockItemHolder<T> registerLeavesBlock(String name, Supplier<T> block) {
+    NSBlockItemHolder<T> block1 = registerTransparentBlockWithItem(name, block);
     LEAVES.add(block1);
     return block1;
   }
 
   @Override
-  public <T extends Block> NSHolder<Block, T>  registerTallPlantBlock(String name, Supplier<T> block) {
-    NSHolder<Block, T> plant = registerBlock(name, block);
+  public <T extends Block> NSBlockItemHolder<T>  registerTallPlantBlock(String name, Supplier<T> block) {
+    NSBlockHolder<T> plant = registerBlock(name, block);
     registerItem(name, () -> new DoubleHighBlockItem(plant.get(), new Item.Properties()));
     CUTOUTS.add(plant);
-    return plant;
+    return new NSBlockItemHolder<>(plant);
   }
 
   @Override
-  public <T extends Block> NSHolder<Block, T>  registerBlockWithItem(String name, Supplier<T> block) {
-    NSHolder<Block, T> block1 = registerBlock(name, block);
+  public <T extends Block> NSBlockItemHolder<T>  registerBlockWithItem(String name, Supplier<T> block) {
+    NSBlockHolder<T> block1 = registerBlock(name, block);
     registerItem(name, () -> new BlockItem(block1.get(), new Item.Properties()));
-    return block1;
+    return new NSBlockItemHolder<>(block1);
   }
 
 
@@ -120,8 +123,8 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
   }
 
   @Override
-  public <T extends Block> NSHolder<Block, T> registerBlock(String name, Supplier<T> block) {
-    return deferredToHolder(BLOCKS.register(name, block));
+  public <T extends Block> NSBlockHolder<T> registerBlock(String name, Supplier<T> block) {
+    return deferredToBlockHolder(BLOCKS.register(name, block));
   }
 
   @Override
@@ -197,6 +200,9 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
   
   public <T, U extends T> NSHolder<T, U> deferredToHolder(DeferredHolder<T, U> holder) {
     return new NSHolder<>(holder.getKey(), holder);
+  }
+  public <U extends Block> NSBlockHolder<U> deferredToBlockHolder(DeferredBlock<U> holder) {
+    return new NSBlockHolder<>(holder.getKey(), holder);
   }
   public <T> NSSupplier<T> deferredToSupplier(DeferredHolder<T, T> holder) {
     return new NSSupplier<>(holder.getKey(), holder);
