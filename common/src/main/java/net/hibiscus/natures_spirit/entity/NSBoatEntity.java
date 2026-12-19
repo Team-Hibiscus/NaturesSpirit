@@ -13,6 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
 import java.util.function.IntFunction;
+import java.util.function.Supplier;
 
 public class NSBoatEntity extends Boat {
   public NSBoatEntity(Level level, double pX, double pY, double pZ) {
@@ -82,14 +83,14 @@ public class NSBoatEntity extends Boat {
   }
 
   public static enum Type implements StringRepresentable {
-    REDWOOD(NSBlocks.REDWOOD_WOOD_SET.getPlanks().get(), "redwood"), SUGI(NSBlocks.SUGI_WOOD_SET.getPlanks().get(), "sugi"), WISTERIA(NSBlocks.WISTERIA_WOOD_SET.getPlanks().get(), "wisteria"), FIR(NSBlocks.FIR_WOOD_SET.getPlanks().get(), "fir"), WILLOW(NSBlocks.WILLOW_WOOD_SET.getPlanks().get(), "willow"), ASPEN(NSBlocks.ASPEN_WOOD_SET.getPlanks().get(), "aspen"), MAPLE(NSBlocks.MAPLE_WOOD_SET.getPlanks().get(), "maple"), CYPRESS(NSBlocks.CYPRESS_WOOD_SET.getPlanks().get(), "cypress"), OLIVE(NSBlocks.OLIVE_WOOD_SET.getPlanks().get(), "olive"), JOSHUA(NSBlocks.JOSHUA_WOOD_SET.getPlanks().get(), "joshua"), GHAF(NSBlocks.GHAF_WOOD_SET.getPlanks().get(), "ghaf"), PALO_VERDE(NSBlocks.PALO_VERDE_WOOD_SET.getPlanks().get(), "palo_verde"), COCONUT(NSBlocks.COCONUT_WOOD_SET.getPlanks().get(), "coconut"), CEDAR(NSBlocks.CEDAR_WOOD_SET.getPlanks().get(), "cedar"), LARCH(NSBlocks.LARCH_WOOD_SET.getPlanks().get(), "larch"), MAHOGANY(NSBlocks.MAHOGANY_WOOD_SET.getPlanks().get(), "mahogany"), SAXAUL(NSBlocks.SAXAUL_WOOD_SET.getPlanks().get(), "saxaul");
+    REDWOOD(() -> NSBlocks.REDWOOD_WOOD_SET.getPlanks().get(), "redwood"), SUGI(() -> NSBlocks.SUGI_WOOD_SET.getPlanks().get(), "sugi"), WISTERIA(() -> NSBlocks.WISTERIA_WOOD_SET.getPlanks().get(), "wisteria"), FIR(() -> NSBlocks.FIR_WOOD_SET.getPlanks().get(), "fir"), WILLOW(() -> NSBlocks.WILLOW_WOOD_SET.getPlanks().get(), "willow"), ASPEN(() -> NSBlocks.ASPEN_WOOD_SET.getPlanks().get(), "aspen"), MAPLE(() -> NSBlocks.MAPLE_WOOD_SET.getPlanks().get(), "maple"), CYPRESS(() -> NSBlocks.CYPRESS_WOOD_SET.getPlanks().get(), "cypress"), OLIVE(() -> NSBlocks.OLIVE_WOOD_SET.getPlanks().get(), "olive"), JOSHUA(() -> NSBlocks.JOSHUA_WOOD_SET.getPlanks().get(), "joshua"), GHAF(() -> NSBlocks.GHAF_WOOD_SET.getPlanks().get(), "ghaf"), PALO_VERDE(() -> NSBlocks.PALO_VERDE_WOOD_SET.getPlanks().get(), "palo_verde"), COCONUT(() -> NSBlocks.COCONUT_WOOD_SET.getPlanks().get(), "coconut"), CEDAR(() -> NSBlocks.CEDAR_WOOD_SET.getPlanks().get(), "cedar"), LARCH(() -> NSBlocks.LARCH_WOOD_SET.getPlanks().get(), "larch"), MAHOGANY(() -> NSBlocks.MAHOGANY_WOOD_SET.getPlanks().get(), "mahogany"), SAXAUL(() -> NSBlocks.SAXAUL_WOOD_SET.getPlanks().get(), "saxaul");
 
     public static final EnumCodec<Type> CODEC = StringRepresentable.fromEnum(Type::values);
     private static final IntFunction<Type> BY_ID = ByIdMap.continuous(Enum::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO);
     private final String name;
-    private final Block planks;
+    private final Supplier<Block> planks;
 
-    private Type(Block pPlanks, String pName) {
+    private Type(Supplier<Block> pPlanks, String pName) {
       this.name = pName;
       this.planks = pPlanks;
     }
@@ -114,7 +115,7 @@ public class NSBoatEntity extends Boat {
     }
 
     public Block getPlanks() {
-      return this.planks;
+      return this.planks.get();
     }
 
     public String toString() {

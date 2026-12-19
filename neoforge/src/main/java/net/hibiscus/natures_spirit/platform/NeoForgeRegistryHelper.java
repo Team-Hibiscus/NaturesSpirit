@@ -3,6 +3,8 @@ package net.hibiscus.natures_spirit.platform;
 import com.mojang.serialization.MapCodec;
 import net.hibiscus.natures_spirit.NaturesSpirit;
 import net.hibiscus.natures_spirit.platform.services.IRegistryHelper;
+import net.hibiscus.natures_spirit.util.NSHolder;
+import net.hibiscus.natures_spirit.util.NSSupplier;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.core.component.DataComponentType;
@@ -13,13 +15,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.CatVariant;
 import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FireBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.SurfaceRules;
@@ -33,6 +34,7 @@ import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -57,133 +59,146 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
   public static final DeferredRegister<WorldCarver<?>> CARVERS = DeferredRegister.create(Registries.CARVER, MOD_ID);
   public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MOD_ID);
   public static final DeferredRegister<MapCodec<? extends SurfaceRules.ConditionSource>> SURFACE_CONDITIONS = DeferredRegister.create(BuiltInRegistries.MATERIAL_CONDITION, MOD_ID);
-//  public static final DeferredRegister<Bandlands> BANDLANDS = DeferredRegister.create(LithostitchedRegistries.BANDLANDS, MOD_ID);
+  public static final DeferredRegister<CatVariant> CAT_VARIANTS = DeferredRegister.create(Registries.CAT_VARIANT, MOD_ID);
+  //  public static final DeferredRegister<Bandlands> BANDLANDS = DeferredRegister.create(LithostitchedRegistries.BANDLANDS, MOD_ID);
 
-  @Override
-  public Supplier<Block> registerFlowerPotBlock(String name, Supplier<Block> block) {
-    Supplier<Block> block1 = registerTransparentBlockWithoutItem("potted_" + name, block);
-    FlowerPotHashMap.put(NaturesSpirit.id(name), block1);
-    return block1;
-  }
-
-  @Override
-  public Supplier<Block> registerTransparentBlockWithoutItem(String name, Supplier<Block> block) {
-    Supplier<Block> block1 = registerBlockWithoutItem(name, block);
-    CutoutList.add(block1);
-    return block1;
-  }
-
-  @Override
-  public Supplier<Block> registerTransparentBlock(String name, Supplier<Block> block) {
-    Supplier<Block> block1 = registerBlock(name, block);
-    CutoutList.add(block1);
-    return block1;
-  }
-
-  @Override
-  public Supplier<Block> registerLeavesBlock(String name, Supplier<Block> block) {
-    Supplier<Block> block1 = registerTransparentBlock(name, block);
-    LeavesHashMap.put(name, block1);
-    return block1;
-  }
-
-  @Override
-  public Supplier<Block> registerTallPlantBlock(String name, Supplier<Block> block) {
-    Supplier<Block> plant = registerBlockWithoutItem(name, block);
-    registerItem(name, () -> new DoubleHighBlockItem(plant.get(), new Item.Properties()));
-    CutoutList.add(plant);
-    return plant;
-  }
-
-  @Override
-  public Supplier<Block> registerBlockWithoutItem(String name, Supplier<Block> block) {
-    return BLOCKS.register(name, block);
-  }
-
-  @Override
-  public Supplier<Block> registerBlock(String name, Supplier<Block> block) {
-    Supplier<Block> block1 = registerBlockWithoutItem(name, block);
-    registerItem(name, () -> new BlockItem(block1.get(), new Item.Properties()));
-    return block1;
-  }
-
-  @Override
-  public <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(String name, Supplier<BlockEntityType<T>> blockEntity) {
-    return BLOCK_ENTITIES.register(name, blockEntity);
-  }
 
   @Override
   public void registerFlammableBlock(Block block, int encouragement, int flammability) {
     ((FireBlock) Blocks.FIRE).setFlammable(block, encouragement, flammability);
   }
-
+  
+  
   @Override
-  public Supplier<Item> registerItem(String name, Supplier<Item> item) {
-    return ITEMS.register(name, item);
+  public NSHolder<Block, FlowerPotBlock>  registerFlowerPotBlock(String name, Supplier<FlowerPotBlock> block) {
+    NSHolder<Block, FlowerPotBlock> block1 = registerTransparentBlock("potted_" + name, block);
+    FLOWER_POTS.add(block1);
+    return block1;
   }
 
   @Override
-  public <T extends Entity> Supplier<EntityType<T>> registerEntity(String name, Supplier<EntityType<T>> entity) {
-    return ENTITIES.register(name, entity);
+  public <T extends Block> NSHolder<Block, T>  registerTransparentBlock(String name, Supplier<T> block) {
+    NSHolder<Block, T> block1 = registerBlock(name, block);
+    CUTOUTS.add(block1);
+    return block1;
   }
 
   @Override
-  public <U extends CriterionTriggerInstance, T extends CriterionTrigger<U>> Supplier<T> registerCriterion(String name, Supplier<T> criterion) {
-    return CRITERIA.register(name, criterion);
+  public <T extends Block> NSHolder<Block, T>  registerTransparentBlockWithItem(String name, Supplier<T> block) {
+    NSHolder<Block, T> block1 = registerBlockWithItem(name, block);
+    CUTOUTS.add(block1);
+    return block1;
   }
 
   @Override
-  public <T> Supplier<DataComponentType<T>> registerDataComponent(String name, Supplier<DataComponentType<T>> dataComponent) {
-    return DATA_COMPONENTS.register(name, dataComponent);
+  public <T extends LeavesBlock> NSHolder<Block, T> registerLeavesBlock(String name, Supplier<T> block) {
+    NSHolder<Block, T> block1 = registerTransparentBlockWithItem(name, block);
+    LEAVES.add(block1);
+    return block1;
   }
 
   @Override
-  public <T extends ParticleType<?>> Supplier<T> registerParticleType(String name, Supplier<T> particleType) {
-    return PARTICLES.register(name, particleType);
+  public <T extends Block> NSHolder<Block, T>  registerTallPlantBlock(String name, Supplier<T> block) {
+    NSHolder<Block, T> plant = registerBlock(name, block);
+    registerItem(name, () -> new DoubleHighBlockItem(plant.get(), new Item.Properties()));
+    CUTOUTS.add(plant);
+    return plant;
   }
 
   @Override
-  public Supplier<SoundEvent> registerSoundEvent(String id) {
-    return SOUND_EVENTS.register(id, () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MOD_ID, id)));
+  public <T extends Block> NSHolder<Block, T>  registerBlockWithItem(String name, Supplier<T> block) {
+    NSHolder<Block, T> block1 = registerBlock(name, block);
+    registerItem(name, () -> new BlockItem(block1.get(), new Item.Properties()));
+    return block1;
+  }
+
+
+
+  @Override
+  public <T extends Item> NSHolder<Item, T> registerItem(String name, Supplier<T> item) {
+    return deferredToHolder(ITEMS.register(name, item));
   }
 
   @Override
-  public Supplier<ResourceLocation> registerStatType(String id) {
-    return CUSTOM_STATS.register(id, () -> NaturesSpirit.id(id));
+  public <T extends Block> NSHolder<Block, T> registerBlock(String name, Supplier<T> block) {
+    return deferredToHolder(BLOCKS.register(name, block));
   }
 
   @Override
-  public Supplier<VillagerType> registerVillager(String id) {
-    return VILLAGER_TYPES.register(id, () -> new VillagerType(id));
+  public NSSupplier<SoundEvent> registerSoundEvent(String name) {
+    return deferredToSupplier(SOUND_EVENTS.register(name, () -> SoundEvent.createVariableRangeEvent(NaturesSpirit.id(name))));
   }
 
   @Override
-  public <T extends TrunkPlacer> Supplier<TrunkPlacerType<T>> registerTrunkPlacer(String id, Supplier<TrunkPlacerType<T>> trunkPlacer) {
-    return TRUNK_PLACERS.register(id, trunkPlacer);
+  public NSSupplier<ResourceLocation> registerStatType(String name) {
+    return deferredToSupplier(CUSTOM_STATS.register(name, () -> NaturesSpirit.id(name)));
   }
 
   @Override
-  public <T extends TreeDecorator> Supplier<TreeDecoratorType<T>> registerTreeDecorator(String id, Supplier<TreeDecoratorType<T>> treeDecorator) {
-    return TREE_DECORATORS.register(id, treeDecorator);
+  public NSSupplier<VillagerType> registerVillager(String name) {
+    return deferredToSupplier(VILLAGER_TYPES.register(name, () -> new VillagerType(name)));
   }
 
   @Override
-  public <T extends FoliagePlacer> Supplier<FoliagePlacerType<T>> registerFoliagePlacer(String id, Supplier<FoliagePlacerType<T>> foliagePlacer) {
-    return FOLIAGE_PLACERS.register(id, foliagePlacer);
+  public <T extends BlockEntity> NSHolder<BlockEntityType<?>, BlockEntityType<T>> registerBlockEntity(String name, Supplier<BlockEntityType<T>> blockEntity) {
+    return deferredToHolder(BLOCK_ENTITIES.register(name, blockEntity));
   }
 
   @Override
-  public <T extends CarverConfiguration> Supplier<WorldCarver<T>> registerCarver(String id, Supplier<WorldCarver<T>> carver) {
-    return CARVERS.register(id, carver);
+  public <T extends Entity> NSHolder<EntityType<?>, EntityType<T>> registerEntity(String name, Supplier<EntityType<T>> entity) {
+    return deferredToHolder(ENTITIES.register(name, entity));
   }
 
   @Override
-  public <T extends FeatureConfiguration> Supplier<Feature<T>> registerFeature(String id, Supplier<Feature<T>> feature) {
-    return FEATURES.register(id, feature);
+  public <U extends CriterionTriggerInstance, T extends CriterionTrigger<U>> NSHolder<CriterionTrigger<?>,T> registerCriterion(String name, Supplier<T> criterion) {
+    return deferredToHolder(CRITERIA.register(name, criterion));
   }
 
   @Override
-  public <T extends SurfaceRules.ConditionSource> Supplier<MapCodec<T>> registerSurfaceCondition(String id, Supplier<MapCodec<T>> surfaceCondition) {
-    return SURFACE_CONDITIONS.register(id, surfaceCondition);
+  public <T> NSHolder<DataComponentType<?>, DataComponentType<T>> registerDataComponent(String name, Supplier<DataComponentType<T>> dataComponent) {
+    return deferredToHolder(DATA_COMPONENTS.register(name, dataComponent));
+  }
+
+  @Override
+  public <T extends ParticleType<?>> NSHolder<ParticleType<?>,T> registerParticleType(String name, Supplier<T> particleType) {
+    return deferredToHolder(PARTICLES.register(name, particleType));
+  }
+
+  @Override
+  public <T extends TrunkPlacer> NSHolder<TrunkPlacerType<?>, TrunkPlacerType<T>> registerTrunkPlacer(String name, Supplier<TrunkPlacerType<T>> trunkPlacer) {
+    return deferredToHolder(TRUNK_PLACERS.register(name, trunkPlacer));
+  }
+
+  @Override
+  public <T extends TreeDecorator> NSHolder<TreeDecoratorType<?>, TreeDecoratorType<T>> registerTreeDecorator(String name, Supplier<TreeDecoratorType<T>> treeDecorator) {
+    return deferredToHolder(TREE_DECORATORS.register(name, treeDecorator));
+  }
+
+  @Override
+  public <T extends FoliagePlacer> NSHolder<FoliagePlacerType<?>, FoliagePlacerType<T>> registerFoliagePlacer(String name, Supplier<FoliagePlacerType<T>> foliagePlacer) {
+    return deferredToHolder(FOLIAGE_PLACERS.register(name, foliagePlacer));
+  }
+
+  @Override
+  public <T extends CarverConfiguration> NSHolder<WorldCarver<?>, WorldCarver<T>> registerCarver(String name, Supplier<WorldCarver<T>> carver) {
+    return deferredToHolder(CARVERS.register(name, carver));
+  }
+
+  @Override
+  public <T extends FeatureConfiguration> NSHolder<Feature<?>, Feature<T>> registerFeature(String name, Supplier<Feature<T>> feature) {
+    return deferredToHolder(FEATURES.register(name, feature));
+  }
+
+  @Override
+  public <T extends SurfaceRules.ConditionSource> NSHolder<MapCodec<? extends SurfaceRules.ConditionSource>, MapCodec<T>> registerSurfaceCondition(String name, Supplier<MapCodec<T>> surfaceCondition) {
+    DeferredHolder<MapCodec<? extends SurfaceRules.ConditionSource>, MapCodec<T>> holder = SURFACE_CONDITIONS.register(name, surfaceCondition);
+    return deferredToHolder(holder);
+  }
+  
+  public <T, U extends T> NSHolder<T, U> deferredToHolder(DeferredHolder<T, U> holder) {
+    return new NSHolder<>(holder.getKey(), holder);
+  }
+  public <T> NSSupplier<T> deferredToSupplier(DeferredHolder<T, T> holder) {
+    return new NSSupplier<>(holder.getKey(), holder);
   }
 }

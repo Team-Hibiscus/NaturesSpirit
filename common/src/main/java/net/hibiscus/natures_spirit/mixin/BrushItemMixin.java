@@ -27,14 +27,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class BrushItemMixin {
 
   @Unique
-  public long naturespirit$nextDustTime = 0;
+  public long natures_spirit$nextDustTime = 0;
 
   @Inject(method = "onUseTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;"))
   private void injectCalciteClusterBrushing(Level world, LivingEntity user, ItemStack stack, int remainingUseTicks, CallbackInfo ci, @Local BlockState blockState, @Local BlockPos blockPos, @Local BlockHitResult blockHitResult, @Local Player playerEntity) {
     if (blockState.is(NSBlocks.SMALL_CALCITE_BUD.get()) || blockState.is(NSBlocks.LARGE_CALCITE_BUD.get()) || blockState.is(NSBlocks.CALCITE_CLUSTER.get())) {
 
-      if (world.getGameTime() > naturespirit$nextDustTime) {
-        naturespirit$nextDustTime = world.getGameTime() + 20L;
+      if (world.getGameTime() > natures_spirit$nextDustTime) {
+        natures_spirit$nextDustTime = world.getGameTime() + 20L;
         ItemEntity itemEntity = naturespirit$getChalkPowder(world, blockPos);
         itemEntity.setDeltaMovement(Vec3.ZERO);
         world.addFreshEntity(itemEntity);
@@ -65,7 +65,7 @@ public class BrushItemMixin {
 
   @Inject(method = "useOn", at = @At("HEAD"))
   private void useOnBlock(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
-    naturespirit$nextDustTime = context.getLevel().getGameTime() + 10L;
+    natures_spirit$nextDustTime = context.getLevel().getGameTime() + 10L;
   }
 
 }

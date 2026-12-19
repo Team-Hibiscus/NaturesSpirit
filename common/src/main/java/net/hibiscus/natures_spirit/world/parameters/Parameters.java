@@ -7,10 +7,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.OverworldBiomeBuilder;
 
 import java.util.function.Consumer;
 
-public abstract class Parameters {
+public abstract class Parameters extends OverworldBiomeBuilder {
   protected final Climate.Parameter defaultParameter = Climate.Parameter.span(-1.0F, 1.0F);
   protected final Climate.Parameter[] temperatureParameters = new Climate.Parameter[]{Climate.Parameter.span(-1.0F, -0.45F), Climate.Parameter.span(-0.45F, -0.15F), Climate.Parameter.span(-0.15F, 0.2F), Climate.Parameter.span(0.2F, 0.55F), Climate.Parameter.span(0.55F, 1.0F)};
   protected final Climate.Parameter[] humidityParameters = new Climate.Parameter[]{Climate.Parameter.span(-1.0F, -0.35F), Climate.Parameter.span(-0.35F, -0.1F), Climate.Parameter.span(-0.1F, 0.1F), Climate.Parameter.span(0.1F, 0.3F), Climate.Parameter.span(0.3F, 1.0F)};
@@ -82,6 +83,7 @@ public abstract class Parameters {
 
   public void addBiomes(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> parameters) {
 //    this.addOffCoastBiomes(parameters);
+    this.addUndergroundBiomes(parameters);
     this.addInlandBiomes(parameters);
   }
 
@@ -114,15 +116,14 @@ public abstract class Parameters {
 
   protected void addValleys(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> parameters, Climate.Parameter weirdness) {
 
-// Letting Lithostitched handle this via default to basic parameters
-//    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, weirdness.max() < 0L ? Biomes.STONY_SHORE : Biomes.FROZEN_RIVER);
-//    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, weirdness.max() < 0L ? Biomes.STONY_SHORE : Biomes.RIVER);
-//    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, Biomes.FROZEN_RIVER);
-//    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, Biomes.RIVER);
-//    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[5]), weirdness, 0.0F, Biomes.FROZEN_RIVER);
-//    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[5]), weirdness, 0.0F, Biomes.RIVER);
-//    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, Biomes.FROZEN_RIVER);
-//    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, Biomes.RIVER);
+    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, weirdness.max() < 0L ? Biomes.STONY_SHORE : Biomes.FROZEN_RIVER);
+    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, weirdness.max() < 0L ? Biomes.STONY_SHORE : Biomes.RIVER);
+    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, Biomes.FROZEN_RIVER);
+    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, Biomes.RIVER);
+    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[5]), weirdness, 0.0F, Biomes.FROZEN_RIVER);
+    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, Climate.Parameter.span(this.coastContinentalness, this.farInlandContinentalness), Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[5]), weirdness, 0.0F, Biomes.RIVER);
+    this.addSurfaceBiome(parameters, this.frozenTemperature, this.defaultParameter, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, Biomes.FROZEN_RIVER);
+    this.addSurfaceBiome(parameters, this.nonFrozenTemperatureParameters, this.defaultParameter, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, Biomes.RIVER);
 
     for (int i = 0; i < this.temperatureParameters.length; ++i) {
       Climate.Parameter temperatureParameter = this.temperatureParameters[i];
@@ -157,7 +158,10 @@ public abstract class Parameters {
         ResourceKey<Biome> shatteredCoast = this.pickShatteredCoastBiome(i, j, weirdness);
         ResourceKey<Biome> lowShoreCliff = this.pickMiddleOrShoreCliffBiome(i, j, weirdness);
 
-        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(this.nearInlandContinentalness, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, this.getWetlandType(i, j, weirdness));
+        Climate.Parameter nearInlandHalf = Climate.Parameter.span(-0.11F, -0.04F);
+        Climate.Parameter nearInlandHalfEnd = Climate.Parameter.span(-0.04F, 0.03F);
+
+        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, Climate.Parameter.span(nearInlandHalfEnd, this.farInlandContinentalness), this.erosionParameters[6], weirdness, 0.0F, this.getWetlandType(i, j, weirdness));
 
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[1]), weirdness, 0.0F, registryKey);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.nearInlandContinentalness, Climate.Parameter.span(this.erosionParameters[2], this.erosionParameters[3]), weirdness, 0.0F, registryKey);
@@ -171,7 +175,14 @@ public abstract class Parameters {
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[0], this.erosionParameters[2]), weirdness, 0.0F, lowShoreCliff);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, Climate.Parameter.span(this.erosionParameters[3], this.erosionParameters[4]), weirdness, 0.0F, beachBiome);
         this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, this.erosionParameters[5], weirdness, 0.0F, shatteredCoast);
-        this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, this.getCoastalMangroves(i, j, weirdness));
+
+        if (NSConfig.swampToggle) {
+          this.addSurfaceBiome(parameters, parameterRange, parameterRange2, nearInlandHalf, this.erosionParameters[6], weirdness, 0.0F, this.getCoastalMangroves(i, j, weirdness));
+          this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, this.getCoastalMangroves(i, j, weirdness));
+        } else {
+          this.addSurfaceBiome(parameters, parameterRange, parameterRange2, nearInlandHalf, this.erosionParameters[6], weirdness, 0.0F, this.getWetlandType(i, j, weirdness));
+          this.addSurfaceBiome(parameters, parameterRange, parameterRange2, this.coastContinentalness, this.erosionParameters[6], weirdness, 0.0F, this.pickBeachBiome(i, j));
+        }
       }
     }
   }
@@ -333,7 +344,7 @@ public abstract class Parameters {
 
   // Adds Mangrove Forests as coasts for swampy areas
   protected ResourceKey<Biome> getCoastalMangroves(int temperature, int humidity, Climate.Parameter weirdness) {
-    return NSConfig.swampToggle ? Biomes.MANGROVE_SWAMP : this.pickBeachBiome(temperature, humidity);
+    return temperature > 1 ? Biomes.MANGROVE_SWAMP : this.pickBeachBiome(temperature, humidity);
   }
 
   // Overriden for Chalk Cliffs & Stratified Desert
@@ -348,7 +359,14 @@ public abstract class Parameters {
   protected ResourceKey<Biome> pickBeachBiome(int temperature, int humidity) {
     if (temperature == 0) {
       return Biomes.SNOWY_BEACH;
-    } else if (temperature == 3 && NSConfig.hasTropicalShores) {
+    }
+    else if (temperature == 1 && NSConfig.hasColdBeach) {
+      return NSBiomes.COLD_BEACH;
+    }
+    else if (temperature == 3 && humidity <= 3 && NSConfig.hasLukewarmBeach) {
+      return NSBiomes.LUKEWARM_BEACH;
+    }
+    else if (temperature == 3 && humidity > 3 && NSConfig.hasTropicalShores) {
       return NSBiomes.TROPICAL_SHORES;
     } else {
       return temperature == 4 ? Biomes.DESERT : Biomes.BEACH;

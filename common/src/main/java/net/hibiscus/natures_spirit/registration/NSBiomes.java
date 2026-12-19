@@ -85,8 +85,7 @@ public class NSBiomes {
 
 
   private static ResourceKey<Biome> register(String name) {
-    System.out.println("Registered Resource Key for biome: " + name);
-    ResourceKey<Biome> registryKey = ResourceKey.create(Registries.BIOME, NaturesSpirit.id(name));
+    ResourceKey<Biome> registryKey = NaturesSpirit.key(Registries.BIOME, name);
     BiomesHashMap.put(name, registryKey);
     return registryKey;
   }

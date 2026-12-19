@@ -33,17 +33,12 @@ public class NSTags {
     public static final TagKey<Item> CHALK_SLABS = createTag("chalk_slabs");
     public static final TagKey<Item> COCONUT_HALVES = createTag("coconut_halves");
     public static final TagKey<Item> OLIVES = createTag("olives");
-    public static final TagKey<Item> C_AXES = createCTag("axes");
     public static final TagKey<Item> MOSAICS = createTag("mosaics");
     public static final TagKey<Item> MOSAIC_STAIRS = createTag("mosaic_stairs");
     public static final TagKey<Item> MOSAIC_SLABS = createTag("mosaic_slabs");
 
     private static TagKey<Item> createTag(String name) {
       return TagKey.create(Registries.ITEM, NaturesSpirit.id( name));
-    }
-
-    private static TagKey<Item> createCTag(String name) {
-      return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", name));
     }
   }
 
@@ -53,7 +48,7 @@ public class NSTags {
     public static final TagKey<EntityType<?>> IMPERMEABLE_TO_AZOLLA = createTag("impermeable_to_azolla");
 
     private static TagKey<EntityType<?>> createTag(String name) {
-      return TagKey.create(Registries.ENTITY_TYPE, NaturesSpirit.id( name));
+      return TagKey.create(Registries.ENTITY_TYPE, NaturesSpirit.id(name));
     }
   }
 
@@ -82,6 +77,38 @@ public class NSTags {
 
     private static TagKey<Block> createTag(String name) {
       return TagKey.create(Registries.BLOCK, NaturesSpirit.id( name));
+    }
+  }
+  public static class CommonBlocks {
+
+    public static final TagKey<Block> COBBLESTONES = createTag("cobblestones");
+    public static final TagKey<Block> SANDS = createTag("sands");
+    public static final TagKey<Block> SANDSTONE_BLOCKS = createTag("sandstone/blocks");
+    public static final TagKey<Block> SANDSTONE_SLABS = createTag("sandstone/slabs");
+    public static final TagKey<Block> SANDSTONE_STAIRS = createTag("sandstone/stairs");
+    public static final TagKey<Block> SANDSTONE_WALLS = createTag("sandstone/walls");
+    public static final TagKey<Block> STONES = createTag("stones");
+    public static final TagKey<Block> STRIPPED_WOODS = createTag("stripped_woods");
+
+    private static TagKey<Block> createTag(String name) {
+      return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", name));
+    }
+  }
+
+  public static class CommonItems {
+
+    public static final TagKey<Item> COBBLESTONES = createTag("cobblestones");
+    public static final TagKey<Item> SANDS = createTag("sands");
+    public static final TagKey<Item> SANDSTONE_BLOCKS = createTag("sandstone/blocks");
+    public static final TagKey<Item> SANDSTONE_SLABS = createTag("sandstone/slabs");
+    public static final TagKey<Item> SANDSTONE_STAIRS = createTag("sandstone/stairs");
+    public static final TagKey<Item> SANDSTONE_WALLS = createTag("sandstone/walls");
+    public static final TagKey<Item> STONES = createTag("stones");
+    public static final TagKey<Item> STRIPPED_WOODS = createTag("stripped_woods");
+    public static final TagKey<Item> AXES = createTag("axes");
+
+    private static TagKey<Item> createTag(String name) {
+      return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", name));
     }
   }
 }

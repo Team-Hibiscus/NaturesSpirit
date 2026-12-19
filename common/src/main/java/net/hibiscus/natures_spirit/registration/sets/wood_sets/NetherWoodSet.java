@@ -2,6 +2,7 @@ package net.hibiscus.natures_spirit.registration.sets.wood_sets;
 
 import com.google.common.base.Suppliers;
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
+import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.*;
@@ -36,33 +37,33 @@ public class NetherWoodSet extends BarkWoodSet {
   }
 
   @Override
-  protected Supplier<Block> createPlanks() {
+  protected NSHolder<Block, Block> createPlanks() {
     String blockID = getName() + "_planks";
-    return registry().registerBlock(blockID, () -> new Block(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
+    return registry().registerBlockWithItem(blockID, () -> new Block(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   @Override
-  protected Supplier<Block> createStairs() {
+  protected NSHolder<Block, StairBlock> createStairs() {
     String blockID = getName() + "_stairs";
-    return registry().registerBlock(blockID, () -> new StairBlock(getBase().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
+    return registry().registerBlockWithItem(blockID, () -> new StairBlock(getBase().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   @Override
-  protected Supplier<Block> createSlab() {
+  protected NSHolder<Block, SlabBlock> createSlab() {
     String blockID = getName() + "_slab";
-    return registry().registerBlock(blockID, () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
+    return registry().registerBlockWithItem(blockID, () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   @Override
-  protected Supplier<Block> createFence() {
+  protected NSHolder<Block, FenceBlock> createFence() {
     String blockID = getName() + "_fence";
-    return registry().registerBlock(blockID, () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
+    return registry().registerBlockWithItem(blockID, () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   @Override
-  protected Supplier<Block> createFenceGate() {
+  protected NSHolder<Block, FenceGateBlock> createFenceGate() {
     String blockID = getName() + "_fence_gate";
-    return registry().registerBlock(blockID, () -> new FenceGateBlock(getWoodType().get(), BlockBehaviour.Properties.of().mapColor(getBase().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F)));
+    return registry().registerBlockWithItem(blockID, () -> new FenceGateBlock(getWoodType().get(), BlockBehaviour.Properties.of().mapColor(getBase().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F)));
   }
 
   @Override

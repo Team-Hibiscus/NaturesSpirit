@@ -1,6 +1,6 @@
 package net.hibiscus.natures_spirit.blocks;
 
-import net.hibiscus.natures_spirit.datagen.NSConfiguredFeatures;
+import net.hibiscus.natures_spirit.registration.NSFeatureKeys;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
@@ -29,7 +29,7 @@ public class RedMossBlock extends Block implements BonemealableBlock {
 
   @Override
   public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
-    world.registryAccess().registry(Registries.CONFIGURED_FEATURE).flatMap((registry) -> registry.getHolder(NSConfiguredFeatures.RED_MOSS_PATCH_BONEMEAL)).ifPresent((reference) -> {
+    world.registryAccess().registry(Registries.CONFIGURED_FEATURE).flatMap((registry) -> registry.getHolder(NSFeatureKeys.RED_MOSS_PATCH_BONEMEAL)).ifPresent((reference) -> {
       reference.value().place(world, world.getChunkSource().getGenerator(), random, pos.above());
     });
   }

@@ -1,6 +1,8 @@
 package net.hibiscus.natures_spirit.platform.services;
 
 import com.mojang.serialization.MapCodec;
+import net.hibiscus.natures_spirit.util.NSHolder;
+import net.hibiscus.natures_spirit.util.NSSupplier;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.core.BlockPos;
@@ -14,6 +16,8 @@ import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,41 +34,41 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.function.Supplier;
 
 public interface IRegistryHelper {
-   List<Supplier<? extends Block>> CutoutList = new ArrayList<>();
-   HashMap<String, Supplier<? extends Block>> LeavesHashMap = new HashMap<>();
-   HashMap<ResourceLocation, Supplier<? extends Block>> FlowerPotHashMap = new HashMap<>();
+   List<NSHolder<Block,? extends Block>> CUTOUTS = new ArrayList<>();
+   List<NSHolder<Block,? extends LeavesBlock>> LEAVES = new ArrayList<>();
+   List<NSHolder<Block,FlowerPotBlock>> FLOWER_POTS = new ArrayList<>();
 
-   Supplier<Block> registerFlowerPotBlock(String name, Supplier<Block> block);
-   Supplier<Block> registerTransparentBlockWithoutItem(String name, Supplier<Block> block);
-   Supplier<Block> registerTransparentBlock(String name, Supplier<Block> block);
-   Supplier<Block> registerLeavesBlock(String name, Supplier<Block> block);
-   Supplier<Block> registerTallPlantBlock(String name, Supplier<Block> block);
-   Supplier<Block> registerBlockWithoutItem(String name, Supplier<Block> block);
-   Supplier<Block> registerBlock(String name, Supplier<Block> block);
-
-   <T extends BlockEntity> Supplier<BlockEntityType<T>> registerBlockEntity(String name, Supplier<BlockEntityType<T>> blockEntity);
    void registerFlammableBlock(Block block, int encouragement, int flammability);
-   Supplier<Item> registerItem(String name, Supplier<Item> item);
 
-   <T extends Entity> Supplier<EntityType<T>> registerEntity(String name, Supplier<EntityType<T>> entity);
-   <U extends CriterionTriggerInstance, T extends CriterionTrigger<U>> Supplier<T> registerCriterion(String name, Supplier<T> criterion);
-   <T> Supplier<DataComponentType<T>> registerDataComponent(String name, Supplier<DataComponentType<T>> dataComponent);
-   <T extends ParticleType<?>> Supplier<T> registerParticleType(String name, Supplier<T> particleType);
-   Supplier<SoundEvent> registerSoundEvent(String id);
-   Supplier<ResourceLocation> registerStatType(String id);
-   Supplier<VillagerType> registerVillager(String id);
+   NSHolder<Block, FlowerPotBlock> registerFlowerPotBlock(String name, Supplier<FlowerPotBlock> block);
+   <T extends Block> NSHolder<Block, T> registerTransparentBlock(String name, Supplier<T> block);
+   <T extends Block> NSHolder<Block, T> registerTransparentBlockWithItem(String name, Supplier<T> block);
+   <T extends LeavesBlock> NSHolder<Block, T> registerLeavesBlock(String name, Supplier<T> block);
+   <T extends Block> NSHolder<Block, T> registerTallPlantBlock(String name, Supplier<T> block);
+   <T extends Block> NSHolder<Block, T> registerBlock(String name, Supplier<T> block);
+   <T extends Block> NSHolder<Block, T> registerBlockWithItem(String name, Supplier<T> block);
 
-  <T extends TrunkPlacer> Supplier<TrunkPlacerType<T>> registerTrunkPlacer(String id, Supplier<TrunkPlacerType<T>> trunkPlacer);
-  <T extends TreeDecorator> Supplier<TreeDecoratorType<T>> registerTreeDecorator(String id, Supplier<TreeDecoratorType<T>> treeDecorator);
-  <T extends FoliagePlacer> Supplier<FoliagePlacerType<T>> registerFoliagePlacer(String id, Supplier<FoliagePlacerType<T>> foliagePlacer);
-  <T extends CarverConfiguration> Supplier<WorldCarver<T>> registerCarver(String id, Supplier<WorldCarver<T>> carver);
-  <T extends FeatureConfiguration> Supplier<Feature<T>> registerFeature(String id, Supplier<Feature<T>> feature);
-  <T extends SurfaceRules.ConditionSource> Supplier<MapCodec<T>> registerSurfaceCondition(String id, Supplier<MapCodec<T>> surfaceCondition);
+   <T extends BlockEntity> NSHolder<BlockEntityType<?>, BlockEntityType<T>> registerBlockEntity(String name, Supplier<BlockEntityType<T>> blockEntity);
+   <T extends Item> NSHolder<Item, T> registerItem(String name, Supplier<T> item);
+
+   <T extends Entity> NSHolder<EntityType<?>, EntityType<T>> registerEntity(String name, Supplier<EntityType<T>> entity);
+   <U extends CriterionTriggerInstance, T extends CriterionTrigger<U>> NSHolder<CriterionTrigger<?>, T> registerCriterion(String name, Supplier<T> criterion);
+   <T> NSHolder<DataComponentType<?>, DataComponentType<T>> registerDataComponent(String name, Supplier<DataComponentType<T>> dataComponent);
+   <T extends ParticleType<?>> NSHolder<ParticleType<?>, T> registerParticleType(String name, Supplier<T> particleType);
+   NSSupplier<SoundEvent> registerSoundEvent(String name);
+   NSSupplier<ResourceLocation> registerStatType(String name);
+   NSSupplier<VillagerType> registerVillager(String name);
+
+  <T extends TrunkPlacer> NSHolder<TrunkPlacerType<?>, TrunkPlacerType<T>> registerTrunkPlacer(String name, Supplier<TrunkPlacerType<T>> trunkPlacer);
+  <T extends TreeDecorator> NSHolder<TreeDecoratorType<?>, TreeDecoratorType<T>> registerTreeDecorator(String name, Supplier<TreeDecoratorType<T>> treeDecorator);
+  <T extends FoliagePlacer> NSHolder<FoliagePlacerType<?>, FoliagePlacerType<T>> registerFoliagePlacer(String name, Supplier<FoliagePlacerType<T>> foliagePlacer);
+  <T extends CarverConfiguration> NSHolder<WorldCarver<?>, WorldCarver<T>> registerCarver(String name, Supplier<WorldCarver<T>> carver);
+  <T extends FeatureConfiguration> NSHolder<Feature<?>, Feature<T>> registerFeature(String name, Supplier<Feature<T>> feature);
+  <T extends SurfaceRules.ConditionSource> NSHolder<MapCodec<? extends SurfaceRules.ConditionSource>, MapCodec<T>> registerSurfaceCondition(String name, Supplier<MapCodec<T>> surfaceCondition);
 
    static Boolean never(BlockState state, BlockGetter world, BlockPos pos, EntityType<?> type) {
      return false;

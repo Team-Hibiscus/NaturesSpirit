@@ -1,6 +1,7 @@
 package net.hibiscus.natures_spirit.compat.lithostitched;
 
 import com.mojang.datafixers.util.Pair;
+import dev.worldgen.lithostitched.Lithostitched;
 import dev.worldgen.lithostitched.api.event.AddBiomeInjectorsEvent;
 import dev.worldgen.lithostitched.api.event.AddRegionsEvent;
 import dev.worldgen.lithostitched.api.event.AddWorldgenModifiersEvent;
@@ -52,6 +53,9 @@ public class LithostitchedEventHandlers {
   }
 
   public static void handleAddBiomeInjectorsEvent() {
+
+    ResourceKey<Region> vanillaRegion = ResourceKey.create(LithostitchedRegistries.REGION, Lithostitched.id("overworld"));
+
     AddBiomeInjectorsEvent.EVENT.register((registries, consumer) -> {
       Registry<Biome> biomeAccess = registries.registryOrThrow(Registries.BIOME);
       addBiomeInjector(registries, consumer, "terra_ferax", new TerraFeraxParameters()::addBiomes, TERRA_FERAX);
@@ -144,20 +148,20 @@ public class LithostitchedEventHandlers {
 
 
       if (NSConfig.hasColdBeach) {
-        consumer.accept(NaturesSpirit.id( "cold_beach"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(Biomes.BEACH), biomeAccess.getHolderOrThrow(NSBiomes.COLD_BEACH), ParameterBuilder.create().climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, -.45F, -.15F)));
+        consumer.accept(NaturesSpirit.id( "cold_beach"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(Biomes.BEACH), biomeAccess.getHolderOrThrow(NSBiomes.COLD_BEACH), ParameterBuilder.create().region(vanillaRegion).climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, -.45F, -.15F)));
       }
 
       if (NSConfig.hasLukewarmBeach) {
-        consumer.accept(NaturesSpirit.id( "lukewarm_beach"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(Biomes.BEACH), biomeAccess.getHolderOrThrow(NSBiomes.LUKEWARM_BEACH), ParameterBuilder.create().climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, .2F, .55F).climateRange(BiomeInjector.ClimateParameter.HUMIDITY, -1, .1F)));
+        consumer.accept(NaturesSpirit.id( "lukewarm_beach"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(Biomes.BEACH), biomeAccess.getHolderOrThrow(NSBiomes.LUKEWARM_BEACH), ParameterBuilder.create().region(vanillaRegion).climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, .2F, .55F).climateRange(BiomeInjector.ClimateParameter.HUMIDITY, -1, .1F)));
       }
 
       if (NSConfig.hasRedBeach) {
-        consumer.accept(NaturesSpirit.id( "red_beach_1"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(Biomes.BEACH), biomeAccess.getHolderOrThrow(NSBiomes.RED_BEACH), ParameterBuilder.create().climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, .2F, .55F).climateRange(BiomeInjector.ClimateParameter.HUMIDITY, .7F, 1)));
-        consumer.accept(NaturesSpirit.id( "red_beach_2"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(NSBiomes.TROPICAL_SHORES), biomeAccess.getHolderOrThrow(NSBiomes.RED_BEACH), ParameterBuilder.create().climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, .2F, .55F).climateRange(BiomeInjector.ClimateParameter.HUMIDITY, .7F, 1)));
+        consumer.accept(NaturesSpirit.id( "red_beach_1"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(Biomes.BEACH), biomeAccess.getHolderOrThrow(NSBiomes.RED_BEACH), ParameterBuilder.create().region(vanillaRegion).climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, .2F, .55F).climateRange(BiomeInjector.ClimateParameter.HUMIDITY, .7F, 1)));
+        consumer.accept(NaturesSpirit.id( "red_beach_2"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(NSBiomes.TROPICAL_SHORES), biomeAccess.getHolderOrThrow(NSBiomes.RED_BEACH), ParameterBuilder.create().region(vanillaRegion).climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, .2F, .55F).climateRange(BiomeInjector.ClimateParameter.HUMIDITY, .7F, 1)));
       }
 
       if (NSConfig.hasTropicalShores) {
-        consumer.accept(NaturesSpirit.id( "tropical_shores"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(Biomes.BEACH), biomeAccess.getHolderOrThrow(NSBiomes.TROPICAL_SHORES), ParameterBuilder.create().climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, .2F, .55F).climateRange(BiomeInjector.ClimateParameter.HUMIDITY, .1F, .7F)));
+        consumer.accept(NaturesSpirit.id( "tropical_shores"), BiomeInjector.builder(Level.OVERWORLD).replacePartially(biomeAccess.getHolderOrThrow(Biomes.BEACH), biomeAccess.getHolderOrThrow(NSBiomes.TROPICAL_SHORES), ParameterBuilder.create().region(vanillaRegion).climateRange(BiomeInjector.ClimateParameter.TEMPERATURE, .2F, .55F).climateRange(BiomeInjector.ClimateParameter.HUMIDITY, .1F, .7F)));
       }
 
     });
@@ -166,12 +170,12 @@ public class LithostitchedEventHandlers {
   private static void addBiomeInjector(RegistryAccess registries, BiConsumer<ResourceLocation, BiomeInjector> consumer, String name, BiomeParameterProvider parameterProvider, ResourceKey<Region> region) {
     List<Pair<Climate.ParameterPoint, Holder<Biome>>> regionPoints = new ArrayList<>();
     parameterProvider.addBiomes(point -> {
-      Holder<Biome> holder = registries.lookupOrThrow(Registries.BIOME).getOrThrow(point.getSecond());
-      regionPoints.add(Pair.of(point.getFirst(), holder));
+        Holder<Biome> holder = registries.lookupOrThrow(Registries.BIOME).getOrThrow(point.getSecond());
+        regionPoints.add(Pair.of(point.getFirst(), holder));
     });
 
     Climate.ParameterList<Holder<Biome>> regionLayout = new Climate.ParameterList<>(regionPoints);
-    consumer.accept(NaturesSpirit.id( name), BiomeInjector.builder(Level.OVERWORLD).priority(1).dispatchAlternateLayout(ParameterBuilder.create().region(region), regionLayout));
+    consumer.accept(NaturesSpirit.id(name), BiomeInjector.builder(Level.OVERWORLD).priority(1).dispatchAlternateLayout(ParameterBuilder.create().climateMin(BiomeInjector.ClimateParameter.CONTINENTALNESS, -.19).region(region), regionLayout));
   }
 
   // Only used for surface rules

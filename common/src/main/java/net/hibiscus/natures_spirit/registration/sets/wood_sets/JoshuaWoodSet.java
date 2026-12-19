@@ -2,6 +2,7 @@ package net.hibiscus.natures_spirit.registration.sets.wood_sets;
 
 import net.hibiscus.natures_spirit.blocks.BranchingTrunkBlock;
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
+import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -11,15 +12,15 @@ import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 
-public class JoshuaWoodSet extends WoodSet implements Mosaic {
-  private Supplier<Block> joshuaLog;
-  private Supplier<Block> strippedJoshuaLog;
-  private Supplier<Block> bundle;
-  private Supplier<Block> strippedBundle;
+public class JoshuaWoodSet extends AWoodSet implements Mosaic {
+  private NSHolder<Block, BranchingTrunkBlock> joshuaLog;
+  private NSHolder<Block, BranchingTrunkBlock> strippedJoshuaLog;
+  private NSHolder<Block, RotatedPillarBlock> bundle;
+  private NSHolder<Block, RotatedPillarBlock> strippedBundle;
 
-  private Supplier<Block> mosaic;
-  private Supplier<Block> mosaicStairs;
-  private Supplier<Block> mosaicSlab;
+  private NSHolder<Block, Block> mosaic;
+  private NSHolder<Block, StairBlock> mosaicStairs;
+  private NSHolder<Block, SlabBlock> mosaicSlab;
 
   public JoshuaWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
     super(name, sideColor, topColor, boatType);
@@ -27,6 +28,7 @@ public class JoshuaWoodSet extends WoodSet implements Mosaic {
 
   @Override
   public void registerWood() {
+    super.registerWood();
     joshuaLog = createJoshuaLog();
     strippedJoshuaLog = createStrippedJoshuaLog();
     bundle = createBundle();
@@ -35,55 +37,54 @@ public class JoshuaWoodSet extends WoodSet implements Mosaic {
     mosaic = createMosaic();
     mosaicStairs = createMosaicStairs();
     mosaicSlab = createMosaicSlab();
-    super.registerWood();
   }
 
-  private Supplier<Block> createJoshuaLog() {
-    return registry().registerBlock(getName() + "_log", () -> new BranchingTrunkBlock(BlockBehaviour.Properties.of().ignitedByLava().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD)));
+  private NSHolder<Block, BranchingTrunkBlock> createJoshuaLog() {
+    return registry().registerBlockWithItem(getName() + "_log", () -> new BranchingTrunkBlock(BlockBehaviour.Properties.of().ignitedByLava().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD)));
   }
 
-  private Supplier<Block> createStrippedJoshuaLog() {
-    return registry().registerBlock("stripped_" + getName() + "_log", () -> new BranchingTrunkBlock(BlockBehaviour.Properties.of().ignitedByLava().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD)));
+  private NSHolder<Block, BranchingTrunkBlock> createStrippedJoshuaLog() {
+    return registry().registerBlockWithItem("stripped_" + getName() + "_log", () -> new BranchingTrunkBlock(BlockBehaviour.Properties.of().ignitedByLava().mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD)));
   }
 
-  private Supplier<Block> createBundle() {
+  private NSHolder<Block, RotatedPillarBlock> createBundle() {
     String blockID = getName() + "_bundle";
-    return registry().registerBlock(blockID, () -> log(topColor, sideColor));
+    return registry().registerBlockWithItem(blockID, () -> log(topColor, sideColor));
   }
 
-  private Supplier<Block> createStrippedBundle() {
+  private NSHolder<Block, RotatedPillarBlock> createStrippedBundle() {
     String blockID = "stripped_" + getName() + "_bundle";
-    return registry().registerBlock(blockID, () -> log(topColor, sideColor));
+    return registry().registerBlockWithItem(blockID, () -> log(topColor, sideColor));
   }
 
-  public Supplier<Block> getBundle() {
+  public NSHolder<Block, RotatedPillarBlock> getBundle() {
     return bundle;
   }
 
-  public Supplier<Block> getStrippedBundle() {
+  public NSHolder<Block, RotatedPillarBlock> getStrippedBundle() {
     return strippedBundle;
   }
 
-  public Supplier<Block> getJoshuaLog() {
+  public NSHolder<Block, BranchingTrunkBlock> getJoshuaLog() {
     return joshuaLog;
   }
 
-  public Supplier<Block> getStrippedJoshuaLog() {
+  public NSHolder<Block, BranchingTrunkBlock> getStrippedJoshuaLog() {
     return strippedJoshuaLog;
   }
 
   @Override
-  public Supplier<Block> getMosaic() {
+  public NSHolder<Block, Block> getMosaic() {
     return mosaic;
   }
 
   @Override
-  public Supplier<Block> getMosaicStairs() {
+  public NSHolder<Block, StairBlock> getMosaicStairs() {
     return mosaicStairs;
   }
 
   @Override
-  public Supplier<Block> getMosaicSlab() {
+  public NSHolder<Block, SlabBlock> getMosaicSlab() {
     return mosaicSlab;
   }
 }

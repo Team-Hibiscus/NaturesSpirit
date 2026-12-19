@@ -1,5 +1,6 @@
 package net.hibiscus.natures_spirit.blocks;
 
+import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,10 +19,10 @@ import java.util.function.Supplier;
 
 public class VinesLeavesBlock extends LeavesBlock implements BonemealableBlock {
 
-  public Supplier<Block> vinePlantBlock;
-  public Supplier<Block> vineTipBlock;
+  public Supplier<DownwardsVinePlantBlock> vinePlantBlock;
+  public Supplier<DownwardsVineBlock> vineTipBlock;
 
-  public VinesLeavesBlock(Properties properties, Supplier<Block> vinePlantBlockInput, Supplier<Block> vineTipBlockInput) {
+  public VinesLeavesBlock(Properties properties, Supplier<DownwardsVinePlantBlock> vinePlantBlockInput, Supplier<DownwardsVineBlock> vineTipBlockInput) {
     super(properties);
     vinePlantBlock = vinePlantBlockInput;
     vineTipBlock = vineTipBlockInput;
@@ -43,7 +44,7 @@ public class VinesLeavesBlock extends LeavesBlock implements BonemealableBlock {
     Optional<BlockPos> optional = BlockUtil.getTopConnectedBlock(serverLevel, blockPos, vinePlantBlock.get(), Direction.DOWN, vineTipBlock.get());
     if (optional.isPresent()) {
       BlockState blockState2 = serverLevel.getBlockState(optional.get());
-      ((DownwardVineBlock) blockState2.getBlock()).performBonemeal(serverLevel, randomSource, optional.get(), blockState2);
+      ((DownwardsVineBlock) blockState2.getBlock()).performBonemeal(serverLevel, randomSource, optional.get(), blockState2);
     }
     if (optional.isEmpty()) {
       serverLevel.setBlock(blockPos.below(), vineTipBlock.get().defaultBlockState(), Block.UPDATE_CLIENTS);

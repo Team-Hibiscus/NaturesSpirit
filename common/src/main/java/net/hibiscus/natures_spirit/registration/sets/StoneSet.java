@@ -1,9 +1,12 @@
 package net.hibiscus.natures_spirit.registration.sets;
 
+import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
@@ -19,36 +22,37 @@ public class StoneSet {
   private final boolean hasCracked;
   private final boolean hasMossy;
   private final float hardness;
-  private Supplier<Block> cobbled;
-  private Supplier<Block> cobbledStairs;
-  private Supplier<Block> cobbledSlab;
-  private Supplier<Block> cobbledWall;
-  private Supplier<Block> mossyCobbled;
-  private Supplier<Block> mossyCobbledStairs;
-  private Supplier<Block> mossyCobbledSlab;
-  private Supplier<Block> mossyCobbledWall;
-  private Supplier<Block> base;
-  private Supplier<Block> baseStairs;
-  private Supplier<Block> baseSlab;
-  private Supplier<Block> polished;
-  private Supplier<Block> polishedStairs;
-  private Supplier<Block> polishedSlab;
-  private Supplier<Block> polishedWall;
-  private Supplier<Block> tiles;
-  private Supplier<Block> tilesStairs;
-  private Supplier<Block> tilesSlab;
-  private Supplier<Block> tilesWall;
-  private Supplier<Block> bricks;
-  private Supplier<Block> bricksStairs;
-  private Supplier<Block> bricksSlab;
-  private Supplier<Block> bricksWall;
-  private Supplier<Block> chiseled;
-  private Supplier<Block> crackedBricks;
-  private Supplier<Block> crackedTiles;
-  private Supplier<Block> mossyBricks;
-  private Supplier<Block> mossyBricksStairs;
-  private Supplier<Block> mossyBricksSlab;
-  private Supplier<Block> mossyBricksWall;
+  private final List<NSHolder<Block, ? extends Block>> allBlocks;
+  private NSHolder<Block, Block> cobbled;
+  private NSHolder<Block, StairBlock> cobbledStairs;
+  private NSHolder<Block, SlabBlock> cobbledSlab;
+  private NSHolder<Block, WallBlock> cobbledWall;
+  private NSHolder<Block, Block> mossyCobbled;
+  private NSHolder<Block, StairBlock> mossyCobbledStairs;
+  private NSHolder<Block, SlabBlock> mossyCobbledSlab;
+  private NSHolder<Block, WallBlock> mossyCobbledWall;
+  private NSHolder<Block, Block> base;
+  private NSHolder<Block, StairBlock> baseStairs;
+  private NSHolder<Block, SlabBlock> baseSlab;
+  private NSHolder<Block, Block> polished;
+  private NSHolder<Block, StairBlock> polishedStairs;
+  private NSHolder<Block, SlabBlock> polishedSlab;
+  private NSHolder<Block, WallBlock> polishedWall;
+  private NSHolder<Block, Block> tiles;
+  private NSHolder<Block, StairBlock> tilesStairs;
+  private NSHolder<Block, SlabBlock> tilesSlab;
+  private NSHolder<Block, WallBlock> tilesWall;
+  private NSHolder<Block, Block> bricks;
+  private NSHolder<Block, StairBlock> bricksStairs;
+  private NSHolder<Block, SlabBlock> bricksSlab;
+  private NSHolder<Block, WallBlock> bricksWall;
+  private NSHolder<Block, Block> chiseled;
+  private NSHolder<Block, Block> crackedBricks;
+  private NSHolder<Block, Block> crackedTiles;
+  private NSHolder<Block, Block> mossyBricks;
+  private NSHolder<Block, StairBlock> mossyBricksStairs;
+  private NSHolder<Block, SlabBlock> mossyBricksSlab;
+  private NSHolder<Block, WallBlock> mossyBricksWall;
   private boolean isRotatable;
 
   public StoneSet(String name, MapColor mapColor, float hardness, boolean hasCobbled, boolean hasCracked, boolean hasMossy, boolean hasTiles) {
@@ -59,6 +63,7 @@ public class StoneSet {
     this.hasCobbled = hasCobbled;
     this.hasCracked = hasCracked;
     this.hasMossy = hasMossy;
+    this.allBlocks = new ArrayList<>();
     registerStone();
   }
 
@@ -112,32 +117,46 @@ public class StoneSet {
     }
   }
 
-  private Supplier<Block> createRotatable(String name, Supplier<Block> template) {
-    return registry().registerBlock(name, () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(template.get()).destroyTime(hardness).mapColor(getMapColor())));
+  private NSHolder<Block, Block> createRotatable(String name, Supplier<Block> template) {
+    NSHolder<Block, Block> holder = registry().registerBlockWithItem(name, () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(template.get()).destroyTime(hardness).mapColor(getMapColor())));
+    allBlocks.add(holder);
+    return holder;
   }
 
   public String getName() {
     return name;
   }
 
-  private Supplier<Block> createBasic(String name, Supplier<Block> template) {
-    return registry().registerBlock(name, () -> new Block(BlockBehaviour.Properties.ofFullCopy(template.get()).destroyTime(hardness).mapColor(getMapColor())));
+  private NSHolder<Block, Block> createBasic(String name, Supplier<Block> template) {
+    NSHolder<Block, Block> holder = registry().registerBlockWithItem(name, () -> new Block(BlockBehaviour.Properties.ofFullCopy(template.get()).destroyTime(hardness).mapColor(getMapColor())));
+    allBlocks.add(holder);
+    return holder;
   }
 
-  private Supplier<Block> createStairs(String name, Supplier<? extends Block> template) {
-    return registry().registerBlock(name + "_stairs", () -> new StairBlock(template.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(template.get())));
+  private NSHolder<Block, StairBlock> createStairs(String name, Supplier<Block> template) {
+    NSHolder<Block, StairBlock> holder = registry().registerBlockWithItem(name + "_stairs", () -> new StairBlock(template.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(template.get())));
+    allBlocks.add(holder);
+    return holder;
   }
 
-  private Supplier<Block> createSlab(String name, Supplier<? extends Block> template) {
-    return registry().registerBlock(name + "_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(template.get())));
+  private NSHolder<Block, SlabBlock> createSlab(String name, Supplier<Block> template) {
+    NSHolder<Block, SlabBlock> holder = registry().registerBlockWithItem(name + "_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(template.get())));
+    allBlocks.add(holder);
+    return holder;
+  }
+
+  private NSHolder<Block, WallBlock> createWall(String name, Supplier<Block> template) {
+    NSHolder<Block, WallBlock> holder = registry().registerBlockWithItem(name + "_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(template.get()).forceSolidOn()));
+    allBlocks.add(holder);
+    return holder;
+  }
+
+  public List<NSHolder<Block, ? extends Block>> getAllBlocks() {
+    return allBlocks;
   }
 
   public boolean hasCobbled() {
     return hasCobbled;
-  }
-
-  private Supplier<Block> createWall(String name, Supplier<Block> template) {
-    return registry().registerBlock(name + "_wall", () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(template.get()).forceSolidOn()));
   }
 
   public boolean hasMossy() {
@@ -165,6 +184,7 @@ public class StoneSet {
     this.hasCracked = hasCracked;
     this.hasMossy = hasMossy;
     this.isRotatable = isRotatable;
+    this.allBlocks = new ArrayList<>();
     registerStone();
   }
 
@@ -172,121 +192,109 @@ public class StoneSet {
     return isRotatable;
   }
 
-  public Supplier<Block> getCobbled() {
+  public NSHolder<Block, Block> getCobbled() {
     return cobbled;
   }
 
-  public Supplier<Block> getCobbledStairs() {return cobbledStairs;}
+  public NSHolder<Block, StairBlock> getCobbledStairs() {return cobbledStairs;}
 
-  public Supplier<Block> getCobbledSlab() {
+  public NSHolder<Block, SlabBlock> getCobbledSlab() {
     return cobbledSlab;
   }
 
-  public Supplier<Block> getCobbledWall() {
+  public NSHolder<Block, WallBlock> getCobbledWall() {
     return cobbledWall;
   }
 
-  public Supplier<Block> getBase() {
+  public NSHolder<Block, Block> getBase() {
     return base;
   }
 
-  public Supplier<Block> getBaseStairs() {
-    return baseStairs;
-  }
+  public NSHolder<Block, StairBlock> getBaseStairs() {return baseStairs;}
 
-  public Supplier<Block> getBaseSlab() {
+  public NSHolder<Block, SlabBlock> getBaseSlab() {
     return baseSlab;
   }
 
-  public Supplier<Block> getPolished() {
+  public NSHolder<Block, Block> getPolished() {
     return polished;
   }
 
-  public Supplier<Block> getPolishedStairs() {
-    return polishedStairs;
-  }
+  public NSHolder<Block, StairBlock> getPolishedStairs() {return polishedStairs;}
 
-  public Supplier<Block> getPolishedSlab() {
+  public NSHolder<Block, SlabBlock> getPolishedSlab() {
     return polishedSlab;
   }
 
-  public Supplier<Block> getPolishedWall() {
+  public NSHolder<Block, WallBlock> getPolishedWall() {
     return polishedWall;
   }
 
-  public Supplier<Block> getTiles() {
+  public NSHolder<Block, Block> getTiles() {
     return tiles;
   }
 
-  public Supplier<Block> getTilesStairs() {
-    return tilesStairs;
-  }
+  public NSHolder<Block, StairBlock> getTilesStairs() {return tilesStairs;}
 
-  public Supplier<Block> getTilesSlab() {
+  public NSHolder<Block, SlabBlock> getTilesSlab() {
     return tilesSlab;
   }
 
-  public Supplier<Block> getTilesWall() {
+  public NSHolder<Block, WallBlock> getTilesWall() {
     return tilesWall;
   }
 
-  public Supplier<Block> getBricks() {
+  public NSHolder<Block, Block> getBricks() {
     return bricks;
   }
 
-  public Supplier<Block> getBricksStairs() {
-    return bricksStairs;
-  }
+  public NSHolder<Block, StairBlock> getBricksStairs() {return bricksStairs;}
 
-  public Supplier<Block> getBricksSlab() {
+  public NSHolder<Block, SlabBlock> getBricksSlab() {
     return bricksSlab;
   }
 
-  public Supplier<Block> getBricksWall() {
+  public NSHolder<Block, WallBlock> getBricksWall() {
     return bricksWall;
   }
 
-  public Supplier<Block> getChiseled() {
+  public NSHolder<Block, Block> getChiseled() {
     return chiseled;
   }
 
-  public Supplier<Block> getCrackedBricks() {
+  public NSHolder<Block, Block> getCrackedBricks() {
     return crackedBricks;
   }
 
-  public Supplier<Block> getCrackedTiles() {
+  public NSHolder<Block, Block> getCrackedTiles() {
     return crackedTiles;
   }
 
-  public Supplier<Block> getMossyBricks() {
+  public NSHolder<Block, Block> getMossyBricks() {
     return mossyBricks;
   }
 
-  public Supplier<Block> getMossyBricksStairs() {
-    return mossyBricksStairs;
-  }
+  public NSHolder<Block, StairBlock> getMossyBricksStairs() {return mossyBricksStairs;}
 
-  public Supplier<Block> getMossyBricksSlab() {
+  public NSHolder<Block, SlabBlock> getMossyBricksSlab() {
     return mossyBricksSlab;
   }
 
-  public Supplier<Block> getMossyBricksWall() {
+  public NSHolder<Block, WallBlock> getMossyBricksWall() {
     return mossyBricksWall;
   }
 
-  public Supplier<Block> getMossyCobbled() {
+  public NSHolder<Block, Block> getMossyCobbled() {
     return mossyCobbled;
   }
 
-  public Supplier<Block> getMossyCobbledStairs() {
-    return mossyCobbledStairs;
-  }
+  public NSHolder<Block, StairBlock> getMossyCobbledStairs() {return mossyCobbledStairs;}
 
-  public Supplier<Block> getMossyCobbledSlab() {
+  public NSHolder<Block, SlabBlock> getMossyCobbledSlab() {
     return mossyCobbledSlab;
   }
 
-  public Supplier<Block> getMossyCobbledWall() {
+  public NSHolder<Block, WallBlock> getMossyCobbledWall() {
     return mossyCobbledWall;
   }
 }

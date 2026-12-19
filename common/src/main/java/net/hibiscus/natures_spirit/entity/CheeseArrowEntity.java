@@ -10,8 +10,6 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import javax.annotation.Nullable;
-
 public class CheeseArrowEntity extends AbstractArrow {
 
 
@@ -19,11 +17,11 @@ public class CheeseArrowEntity extends AbstractArrow {
     super(entityType, world);
   }
 
-  public CheeseArrowEntity(Level world, LivingEntity owner, ItemStack stack, @Nullable ItemStack weapon) {
+  public CheeseArrowEntity(Level world, LivingEntity owner, ItemStack stack, ItemStack weapon) {
     super(NSEntityTypes.CHEESE_ARROW.get(), owner, world, stack, weapon);
   }
 
-  public CheeseArrowEntity(double x, double y, double z, Level world, ItemStack stack, @Nullable ItemStack weapon) {
+  public CheeseArrowEntity(double x, double y, double z, Level world, ItemStack stack, ItemStack weapon) {
     super(NSEntityTypes.CHEESE_ARROW.get(), x, y, z, world, stack, weapon);
   }
 

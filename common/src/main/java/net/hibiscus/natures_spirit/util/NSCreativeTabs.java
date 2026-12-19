@@ -13,8 +13,8 @@ public class NSCreativeTabs {
   public static void buildingBlocks(BiConsumer<ItemLike, ItemLike> consumer) {
     ArrayList<ItemLike> wood = new ArrayList<>();
     wood.add(Items.BAMBOO_BUTTON);
-    for (WoodSet woodset : NSBlocks.getWoodSets()) {
-      if (woodset instanceof LogWoodSet logWoodSet) {
+    for (AWoodSet woodset : NSBlocks.getWoodSets()) {
+      if (woodset instanceof ALogWoodSet logWoodSet) {
         wood.add(logWoodSet.getLog().get());
 
         if (logWoodSet instanceof BarkWoodSet barkWoodSet) {

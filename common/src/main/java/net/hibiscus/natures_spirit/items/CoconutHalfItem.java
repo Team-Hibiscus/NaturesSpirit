@@ -14,11 +14,11 @@ import net.minecraft.world.level.Level;
 
 public class CoconutHalfItem extends Item {
 
-  private final Item LeftOverItem;
+  private final Item leftOverItem;
 
   public CoconutHalfItem(Properties settings, Item item) {
     super(settings);
-    LeftOverItem = item;
+    leftOverItem = item;
   }
 
   @Override
@@ -39,10 +39,10 @@ public class CoconutHalfItem extends Item {
     }
 
     if (stack.isEmpty()) {
-      return new ItemStack(LeftOverItem);
+      return new ItemStack(leftOverItem);
     } else {
       if (user instanceof Player playerEntity && !playerEntity.getAbilities().instabuild) {
-        ItemStack itemStack = new ItemStack(LeftOverItem);
+        ItemStack itemStack = new ItemStack(leftOverItem);
         if (!playerEntity.getInventory().add(itemStack)) {
           playerEntity.drop(itemStack, false);
         }

@@ -1,7 +1,7 @@
 package net.hibiscus.natures_spirit.platform;
 
-import net.hibiscus.natures_spirit.platform.services.IPlatformHelper;
 import net.fabricmc.loader.api.FabricLoader;
+import net.hibiscus.natures_spirit.platform.services.IPlatformHelper;
 
 public class FabricPlatformHelper implements IPlatformHelper {
 

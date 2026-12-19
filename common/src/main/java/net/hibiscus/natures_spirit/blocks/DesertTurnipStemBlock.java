@@ -37,7 +37,7 @@ public class DesertTurnipStemBlock extends BushBlock implements BonemealableBloc
 
   private final Block rootBlock;
   private final DesertTurnipBlock vegetableBlock;
-  private final Supplier<Item> pickBlockItem;
+  private final Supplier<DesertTurnipItem> pickBlockItem;
 
   public DesertTurnipStemBlock(DesertTurnipBlock vegetableBlock, Block rootBlock, Properties settings) {
     super(settings);

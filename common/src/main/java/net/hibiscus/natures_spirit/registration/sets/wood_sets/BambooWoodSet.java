@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.NaturesSpirit.MOD_ID;
 
-public class BambooWoodSet extends LogWoodSet {
+public class BambooWoodSet extends ALogWoodSet {
   public BambooWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
     super(name, sideColor, topColor, boatType);
   }

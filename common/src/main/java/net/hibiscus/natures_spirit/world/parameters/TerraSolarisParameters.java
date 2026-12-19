@@ -8,9 +8,6 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 
-import javax.annotation.Nullable;
-import java.util.function.Consumer;
-
 
 public class TerraSolarisParameters extends Parameters {
 
@@ -104,7 +101,6 @@ public class TerraSolarisParameters extends Parameters {
     return temperature > 1 && humidity < 4 && weirdness.max() >= 0L ? Biomes.WINDSWEPT_SAVANNA : biomeKey;
   }
 
-  @Nullable
   private ResourceKey<Biome> getSteppeBiome(int humidity) {
     if (humidity < 3 && NSConfig.hasAridHighlands) {
       return NSBiomes.ARID_HIGHLANDS;

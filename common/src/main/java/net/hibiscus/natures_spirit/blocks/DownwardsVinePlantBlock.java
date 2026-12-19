@@ -1,6 +1,7 @@
 package net.hibiscus.natures_spirit.blocks;
 
 import com.mojang.serialization.MapCodec;
+import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -16,9 +17,9 @@ import java.util.function.Supplier;
 public class DownwardsVinePlantBlock extends GrowingPlantBodyBlock {
 
   public static final VoxelShape SHAPE = Block.box(1D, 0D, 1D, 15D, 16D, 15D);
-  public Supplier<Block> headBlock;
+  public Supplier<DownwardsVineBlock> headBlock;
 
-  public DownwardsVinePlantBlock(Properties properties, Supplier<Block> headBlock) {
+  public DownwardsVinePlantBlock(Properties properties, Supplier<DownwardsVineBlock> headBlock) {
     super(properties, Direction.DOWN, SHAPE, false);
     this.headBlock = headBlock;
   }

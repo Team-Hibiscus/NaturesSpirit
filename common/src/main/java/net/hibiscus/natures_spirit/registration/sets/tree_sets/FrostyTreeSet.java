@@ -2,6 +2,7 @@ package net.hibiscus.natures_spirit.registration.sets.tree_sets;
 
 import net.hibiscus.natures_spirit.blocks.ProjectileLeavesBlock;
 import net.hibiscus.natures_spirit.platform.services.IRegistryHelper;
+import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -11,39 +12,46 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 
-import java.util.function.Supplier;
-
 import static net.hibiscus.natures_spirit.platform.Services.registry;
-import static net.hibiscus.natures_spirit.platform.services.IRegistryHelper.LeavesHashMap;
 
 public class FrostyTreeSet extends TreeSet {
 
-  protected Supplier<Block> frostyLeaves;
+  protected NSHolder<Block, LeavesBlock> frostyLeaves;
 
-  public FrostyTreeSet(String name, TreeGrower treeGrower) {
+  protected FrostyTreeSet(String name, TreeGrower treeGrower) {
     super(name, treeGrower);
   }
 
   @Override
-  protected void registerTree() {
-    frostyLeaves = createFrostyLeaves();
-    super.registerTree();
+  protected NSHolder<Block, ? extends LeavesBlock> createLeaves() {
+    return registry().registerLeavesBlock(getName() + "_leaves", () -> new ProjectileLeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(IRegistryHelper::ocelotOrParrot).isSuffocating(IRegistryHelper::never).isViewBlocking(IRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(IRegistryHelper::never), frostyLeaves));
   }
 
-  @Override
-  public Supplier<Block> createLeaves() {
-    Supplier<Block> block = registry().registerTransparentBlock(getName() + "_leaves", () -> new ProjectileLeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(IRegistryHelper::ocelotOrParrot).isSuffocating(IRegistryHelper::never).isViewBlocking(IRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(IRegistryHelper::never), frostyLeaves));
-    LeavesHashMap.put(getName(), block);
-    return block;
+  protected NSHolder<Block, LeavesBlock> createFrostyLeaves() {
+    return registry().registerLeavesBlock("frosty_" + getName() + "_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(IRegistryHelper::ocelotOrParrot).isSuffocating(IRegistryHelper::never).isViewBlocking(IRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(IRegistryHelper::never)));
   }
 
-  public Supplier<Block> createFrostyLeaves() {
-    Supplier<Block> block = registry().registerTransparentBlock("frosty_" + getName() + "_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(IRegistryHelper::ocelotOrParrot).isSuffocating(IRegistryHelper::never).isViewBlocking(IRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(IRegistryHelper::never)));
-    LeavesHashMap.put("frosty_" + getName(), block);
-    return block;
-  }
-
-  public Supplier<Block> getFrostyLeaves() {
+  public NSHolder<Block, LeavesBlock> getFrostyLeaves() {
     return frostyLeaves;
   }
+
+
+  public static class Builder extends ABuilder<FrostyTreeSet> {
+
+    public Builder(String name, TreeGrower saplingGenerator) {
+      super(name, saplingGenerator);
+    }
+
+    @Override
+    protected FrostyTreeSet self() {
+      return new FrostyTreeSet(name, saplingGenerator);
+    }
+
+    @Override
+    public FrostyTreeSet build() {
+      getTreeSet().frostyLeaves = getTreeSet().createFrostyLeaves();
+      return super.build();
+    }
+  }
+
 }

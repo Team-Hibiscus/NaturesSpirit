@@ -25,7 +25,7 @@ public class ParticleLeavesBlock extends LeavesBlock {
   @Override
   public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
     super.animateTick(state, world, pos, random);
-    if (random.nextInt(chance) == 0) {
+    if (random.nextInt(chance) == 1) {
       BlockPos blockPos = pos.below();
       BlockState blockState = world.getBlockState(blockPos);
       if (!isFaceFull(blockState.getCollisionShape(world, blockPos), Direction.UP)) {
