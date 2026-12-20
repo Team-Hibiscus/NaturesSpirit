@@ -4,11 +4,18 @@ import com.mojang.serialization.MapCodec;
 import net.hibiscus.natures_spirit.registration.NSTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -20,6 +27,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.Optional;
 
 public class SucculentBlock extends BaseCoralPlantTypeBlock implements BonemealableBlock {
 
@@ -48,7 +57,15 @@ public class SucculentBlock extends BaseCoralPlantTypeBlock implements Bonemeala
 
   @Override
   public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity) {
-    if (!(entity instanceof LivingEntity) || entity.isShiftKeyDown() || entity.getType().is(NSTags.EntityTypes.CANT_SUCCULENT_SLOWED)) {
+
+    Optional<Registry<Enchantment>> registry = world.registryAccess().registry(Registries.ENCHANTMENT);
+    if (registry.isPresent()) {
+      Optional<Holder.Reference<Enchantment>> holder = registry.get().asLookup().get(Enchantments.SWIFT_SNEAK);
+      if (holder.isPresent() && entity instanceof LivingEntity livingEntity && EnchantmentHelper.getEnchantmentLevel(holder.get(), livingEntity) > 0) {
+        return;
+      }
+    }
+    if (!(entity instanceof LivingEntity livingEntity) || livingEntity.getType().is(NSTags.EntityTypes.CANT_SUCCULENT_SLOWED)) {
       return;
     }
     entity.makeStuckInBlock(state, new Vec3(0.8D, 0.75D, 0.8D));
