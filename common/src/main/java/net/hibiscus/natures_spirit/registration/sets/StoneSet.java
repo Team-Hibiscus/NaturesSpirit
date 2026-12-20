@@ -13,8 +13,6 @@ import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 
 public class StoneSet {
-
-
   private final String name;
   private final MapColor mapColor;
   private final boolean hasTiles;

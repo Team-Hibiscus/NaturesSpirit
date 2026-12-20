@@ -1,8 +1,8 @@
-// 1.21.1	2026-12-19T14:04:28.923837	Nature's Spirit/Tags for minecraft:item
+// 1.21.1	2026-12-19T22:25:01.438899	Nature's Spirit/Tags for minecraft:item
 0f6dcb3a586f97fa014f413927d43a9f9442494c data/minecraft/tags/item/walls.json
 530e46c6f22e13aabf30abab551f7d3130cac7bf data/minecraft/tags/item/diamond_ores.json
 8107eb89d0734ac4b505d2dab19b34018a0c0a8f data/minecraft/tags/item/redstone_ores.json
-daf8651fb9fb5c03772fdecadb48fc6cf92a10be data/natures_spirit/tags/item/kaolin_slabs.json
+39c112ed588a2cbc6f8de4b082d914cea6ee5dc7 data/natures_spirit/tags/item/kaolin_slabs.json
 665c9e5146971ab553e895ba14b562327fad625b data/c/tags/item/sandstone/blocks.json
 1023ff4ae3b36b7d8347c9099d5a4e024e820441 data/c/tags/item/cobblestones.json
 b6a502d4fc07fdbf9cfff9733a2473e5631f5e3a data/minecraft/tags/item/planks.json
@@ -12,14 +12,14 @@ c89cfbcead9d57888af58697a6e5f299d200544e data/minecraft/tags/item/wooden_stairs.
 cbc970a6f2a1aa18f421331c197d9e8bff29adec data/minecraft/tags/item/logs_that_burn.json
 2399d245e85698c8c141a68cebe230735d4a88ae data/minecraft/tags/item/arrows.json
 529a843612d829b8f4e50962d486bea26ece7fb9 data/minecraft/tags/item/stone_crafting_materials.json
-a7532e347e2e5bf46eb3381901dea1b2fec1b6b8 data/natures_spirit/tags/item/chalks.json
+01a0c5a3b109987310bce4eda6c633f3bb2641e2 data/natures_spirit/tags/item/chalks.json
 0974258cf89323d457ad645e8187e1c23586a86b data/minecraft/tags/item/wooden_slabs.json
 42566dd7e2f6290e8bbbee1348ebb62602f7d3dc data/natures_spirit/tags/item/mahogany_logs.json
 db4314b9140e8bf51ee0581afab727742852b4c8 data/natures_spirit/tags/item/willow_logs.json
 005c39fec975a1cd7e5b05216329f84c7aea671a data/minecraft/tags/item/chest_boats.json
 9784ffd641415c1285eb6470a466255bc2d41292 data/minecraft/tags/item/slabs.json
 a4d8be540346e420e13698f655d9b3d89ebd4b51 data/minecraft/tags/item/wooden_pressure_plates.json
-44e17a8382b0f447187753d6e6ef275b39d81615 data/natures_spirit/tags/item/kaolin_stairs.json
+73be3c705bd3044baea97d6e2cb29833009baf5d data/natures_spirit/tags/item/kaolin_stairs.json
 eab68402a4e7fcd50981c02001ffd83dae4d4c49 data/natures_spirit/tags/item/joshua_logs.json
 51c7943e42841e9c9b69eeea6329e45c5a0581b6 data/minecraft/tags/item/signs.json
 bd5d9ab020342c05fbf1aa537198112c658648db data/natures_spirit/tags/item/wisteria_logs.json
@@ -45,11 +45,11 @@ b3b93326994df8fbe44f2aa475604193bf32a5c5 data/minecraft/tags/item/dirt.json
 3fc5109e6ec84854c9b583b833ac72182288face data/minecraft/tags/item/tall_flowers.json
 81afedb57dbcd8b78e218d91e02ed441eb96b8f3 data/minecraft/tags/item/boats.json
 3a9618f93cfc9ced9d27b13e8024324649c8479e data/minecraft/tags/item/fence_gates.json
-d6007f826119250a723fb16ea982454ca67c753d data/natures_spirit/tags/item/chalk_slabs.json
+6eeede43f5ca586cfeff4090405c4f8067c2c0b9 data/natures_spirit/tags/item/chalk_slabs.json
 6823a8ea1ab6e9f17cea01479ef1de1f6654a3f9 data/natures_spirit/tags/item/ghaf_logs.json
-e1121b9af6a92e49060ca86c73ae2175498f900a data/natures_spirit/tags/item/paper_lanterns.json
+9b9d93f6ab338343d192c50c6dddba043ed570c3 data/natures_spirit/tags/item/paper_lanterns.json
 09dbbda287df77e8ed3198133d4ca017c9748add data/natures_spirit/tags/item/palo_verde_logs.json
-24a326c81d36e6903ba3dd047b6be3ab93608740 data/natures_spirit/tags/item/kaolin_brick_slabs.json
+e655891dfebfadce04bd366e32b756e99171c9b7 data/natures_spirit/tags/item/kaolin_brick_slabs.json
 41e43be6d6298587f11fc7422242b801d035727e data/natures_spirit/tags/item/fir_logs.json
 6214432839db123d07c6d4a24ec81804f71d0285 data/minecraft/tags/item/wooden_doors.json
 2ee2d96bb097927bf873a87b5b7fab8fe7b92399 data/natures_spirit/tags/item/larch_logs.json
@@ -64,13 +64,13 @@ cb38fda423196e95871dfdc12d7cd2182f3619cf data/natures_spirit/tags/item/cheese_ma
 342b56466a22555d17f5352a30487c11a9c4ebc6 data/minecraft/tags/item/stairs.json
 0b7268e5381432bbb8afd5a5c1ac14c17a77c2f0 data/minecraft/tags/item/leaves.json
 2ded6e0bdbe03cc0051fda6c934b360a1654a357 data/minecraft/tags/item/wooden_buttons.json
-aa15a0350cc1123b9168f7f408fcbeada347e5b1 data/natures_spirit/tags/item/chalk_stairs.json
-dc3313a5a93a71d2ef8cbfdfd14815e73a4b57c4 data/natures_spirit/tags/item/kaolins.json
-6dea100c2cf384303abde4c393714ea8de70a735 data/natures_spirit/tags/item/kaolin_bricks.json
+757d5d28f248ea1720b51ab9c1bec291fc3d46c7 data/natures_spirit/tags/item/chalk_stairs.json
+4ce4ad7585f44b3e7f39a2301c648a119f10bc96 data/natures_spirit/tags/item/kaolins.json
+674d7c0a1fca7efa0cfff0a922889204757f99f3 data/natures_spirit/tags/item/kaolin_bricks.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/natures_spirit/tags/item/disabled_pizza_toppings.json
 d6d77376b1ab660b7cd14a004c9d935f651ac4ca data/natures_spirit/tags/item/coconut_items.json
 e1b8d30e6b91a446df439d7ef8817272d5b489ea data/minecraft/tags/item/iron_ores.json
-6ef677ae8de4c98dad464f26b77e36b1b2924c37 data/natures_spirit/tags/item/kaolin_brick_stairs.json
+719083cf0a2cc5274a0e9a1391b6ff1d0e0ea4dd data/natures_spirit/tags/item/kaolin_brick_stairs.json
 7546e3bc49fc45965019eebc51819c46512f7d4e data/natures_spirit/tags/item/evergreen_leaves.json
 a7764c1f24484fb156c7ca33315210aa3ba9a4d7 data/natures_spirit/tags/item/cypress_logs.json
 c9bc3d6c65272adb7ac02cd4b68cb54cca45045b data/minecraft/tags/item/small_flowers.json
