@@ -5,6 +5,7 @@ import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.material.MapColor;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
@@ -23,6 +24,7 @@ public class BarkWoodSet extends ALogWoodSet {
     super.registerWood();
     wood = createWood();
     strippedWood = createStrippedWood();
+    allBlocks.addAll(List.of(getWood(), getStrippedWood()));
   }
 
   private NSBlockItemHolder<RotatedPillarBlock> createWood() {

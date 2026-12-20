@@ -5,6 +5,7 @@ import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.material.MapColor;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
@@ -22,6 +23,7 @@ public abstract class ALogWoodSet extends AWoodSet {
     super.registerWood();
     log = createLog();
     strippedLog = createStrippedLog();
+    allBlocks.addAll(List.of(getLog(), getStrippedLog()));
   }
 
   protected NSBlockItemHolder<RotatedPillarBlock> createLog() {

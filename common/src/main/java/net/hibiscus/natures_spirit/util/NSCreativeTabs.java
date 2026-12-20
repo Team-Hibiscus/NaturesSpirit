@@ -323,8 +323,8 @@ public class NSCreativeTabs {
 
     consumer.accept(Items.SOUL_LANTERN, NSBlocks.PAPER_LANTERN.get().asItem());
     ItemLike previous = NSBlocks.PAPER_LANTERN.get().asItem();
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.PAPER_LANTERN_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.PAPER_LANTERN_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
@@ -368,66 +368,66 @@ public class NSCreativeTabs {
   public static void coloredBlocks(BiConsumer<ItemLike, ItemLike> consumer) {
     consumer.accept(Items.PINK_TERRACOTTA, NSBlocks.KAOLIN.get().asItem());
     ItemLike previous = NSBlocks.KAOLIN.get().asItem();
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.KAOLIN_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
     consumer.accept(previous, NSBlocks.KAOLIN_STAIRS.get().asItem());
     previous = NSBlocks.KAOLIN_STAIRS.get().asItem();
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.KAOLIN_STAIRS_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_STAIRS_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
     consumer.accept(previous, NSBlocks.KAOLIN_SLAB.get().asItem());
     previous = NSBlocks.KAOLIN_SLAB.get().asItem();
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.KAOLIN_SLAB_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_SLAB_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
     consumer.accept(previous, NSBlocks.KAOLIN_BRICKS.get().asItem());
     previous = NSBlocks.KAOLIN_BRICKS.get().asItem();
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.KAOLIN_BRICKS_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_BRICKS_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
     consumer.accept(previous, NSBlocks.KAOLIN_BRICK_STAIRS.get().asItem());
     previous = NSBlocks.KAOLIN_BRICKS.get().asItem();
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.KAOLIN_BRICKS_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_BRICKS_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
     consumer.accept(previous, NSBlocks.KAOLIN_BRICK_SLAB.get().asItem());
     previous = NSBlocks.KAOLIN_BRICK_SLAB.get().asItem();
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.KAOLIN_BRICK_SLAB_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.KAOLIN_BRICK_SLAB_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.CHALK_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.CHALK_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.CHALK_STAIRS_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.CHALK_STAIRS_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.CHALK_SLAB_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.CHALK_SLAB_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
 
     consumer.accept(Items.PINK_CANDLE, NSBlocks.PAPER_LANTERN.get().asItem());
     previous = NSBlocks.PAPER_LANTERN.get().asItem();
-    for (NSColor color: NSColors.COLORS) {
-      Item current = NSBlocks.PAPER_LANTERN_COLORED_SET.getBlocks().get(color).get().asItem();
+    for (NSColors.Color color: NSColors.COLORS) {
+      Item current = NSBlocks.PAPER_LANTERN_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }

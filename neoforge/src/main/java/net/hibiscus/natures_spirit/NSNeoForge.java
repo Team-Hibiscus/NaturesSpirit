@@ -5,6 +5,8 @@ import net.hibiscus.natures_spirit.blocks.block_entities.PizzaToppingVariant;
 import net.hibiscus.natures_spirit.platform.NeoForgeRegistryHelper;
 import net.hibiscus.natures_spirit.registration.NSBlocks;
 import net.hibiscus.natures_spirit.registration.sets.wood_sets.AWoodSet;
+import net.hibiscus.natures_spirit.util.NSBlockHolder;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.hibiscus.natures_spirit.util.NSCreativeTabs;
 import net.hibiscus.natures_spirit.util.NSNeoItemGroups;
 import net.minecraft.network.chat.Component;
@@ -118,7 +120,7 @@ public class NSNeoForge {
     event.enqueueWork(() -> {
       NaturesSpirit.commonWork();
 
-      for (NSBlockItemHolder<FlowerPotBlock> block : NeoForgeRegistryHelper.FLOWER_POTS) {
+      for (NSBlockHolder<FlowerPotBlock> block : NeoForgeRegistryHelper.FLOWER_POTS) {
         ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(block.getId(), block);
       }
     });

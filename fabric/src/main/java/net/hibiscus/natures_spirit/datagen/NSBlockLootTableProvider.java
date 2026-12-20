@@ -7,14 +7,12 @@ import net.hibiscus.natures_spirit.platform.FabricRegistryHelper;
 import net.hibiscus.natures_spirit.registration.NSBlocks;
 import net.hibiscus.natures_spirit.registration.sets.plant_sets.FlowerSet;
 import net.hibiscus.natures_spirit.registration.sets.StoneSet;
-import net.hibiscus.natures_spirit.registration.sets.plant_sets.PottedHolder;
 import net.hibiscus.natures_spirit.registration.sets.tree_sets.FrostyTreeSet;
 import net.hibiscus.natures_spirit.registration.sets.tree_sets.TreeSet;
 import net.hibiscus.natures_spirit.registration.sets.tree_sets.VinesTreeSet;
 import net.hibiscus.natures_spirit.registration.sets.tree_sets.WisteriaTreeSet;
 import net.hibiscus.natures_spirit.registration.sets.wood_sets.*;
 import net.hibiscus.natures_spirit.util.NSBlockHolder;
-import net.hibiscus.natures_spirit.util.NSColor;
 import net.hibiscus.natures_spirit.util.NSColors;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.HolderLookup;
@@ -40,7 +38,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePrope
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import java.util.HashMap;
+
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.IntStream;
@@ -320,17 +318,17 @@ class NSBlockLootTableProvider extends FabricBlockLootTableProvider {
     this.dropSelf(NSBlocks.KAOLIN_BRICK_STAIRS.get());
     this.dropSelf(NSBlocks.PAPER_LANTERN.get());
 
-    for(NSColor color: NSColors.COLORS) {
-      this.dropSelf(NSBlocks.KAOLIN_COLORED_SET.getBlocks().get(color).get());
-      this.add(NSBlocks.KAOLIN_SLAB_COLORED_SET.getBlocks().get(color).get(), this::createSlabItemTable);
-      this.dropSelf(NSBlocks.KAOLIN_STAIRS_COLORED_SET.getBlocks().get(color).get());
-      this.dropSelf(NSBlocks.KAOLIN_BRICKS_COLORED_SET.getBlocks().get(color).get());
-      this.add(NSBlocks.KAOLIN_BRICK_SLAB_COLORED_SET.getBlocks().get(color).get(), this::createSlabItemTable);
-      this.dropSelf(NSBlocks.KAOLIN_BRICK_STAIRS_COLORED_SET.getBlocks().get(color).get());
-      this.dropSelf(NSBlocks.PAPER_LANTERN_COLORED_SET.getBlocks().get(color).get());
-      this.dropSelf(NSBlocks.CHALK_COLORED_SET.getBlocks().get(color).get());
-      this.add(NSBlocks.CHALK_SLAB_COLORED_SET.getBlocks().get(color).get(), this::createSlabItemTable);
-      this.dropSelf(NSBlocks.CHALK_STAIRS_COLORED_SET.getBlocks().get(color).get());
+    for(NSColors.Color color: NSColors.COLORS) {
+      this.dropSelf(NSBlocks.KAOLIN_COLORED_SET.getAllBlocks().get(color).get());
+      this.add(NSBlocks.KAOLIN_SLAB_COLORED_SET.getAllBlocks().get(color).get(), this::createSlabItemTable);
+      this.dropSelf(NSBlocks.KAOLIN_STAIRS_COLORED_SET.getAllBlocks().get(color).get());
+      this.dropSelf(NSBlocks.KAOLIN_BRICKS_COLORED_SET.getAllBlocks().get(color).get());
+      this.add(NSBlocks.KAOLIN_BRICK_SLAB_COLORED_SET.getAllBlocks().get(color).get(), this::createSlabItemTable);
+      this.dropSelf(NSBlocks.KAOLIN_BRICK_STAIRS_COLORED_SET.getAllBlocks().get(color).get());
+      this.dropSelf(NSBlocks.PAPER_LANTERN_COLORED_SET.getAllBlocks().get(color).get());
+      this.dropSelf(NSBlocks.CHALK_COLORED_SET.getAllBlocks().get(color).get());
+      this.add(NSBlocks.CHALK_SLAB_COLORED_SET.getAllBlocks().get(color).get(), this::createSlabItemTable);
+      this.dropSelf(NSBlocks.CHALK_STAIRS_COLORED_SET.getAllBlocks().get(color).get());
     }
 
     this.dropSelf(NSBlocks.DESERT_TURNIP_ROOT_BLOCK.get());

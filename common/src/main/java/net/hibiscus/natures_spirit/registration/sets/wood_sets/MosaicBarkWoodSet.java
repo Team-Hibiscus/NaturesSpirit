@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.material.MapColor;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 
@@ -25,6 +26,7 @@ public class MosaicBarkWoodSet extends BarkWoodSet implements Mosaic {
     mosaic = createMosaic();
     mosaicStairs = createMosaicStairs();
     mosaicSlab = createMosaicSlab();
+    allBlocks.addAll(List.of(getMosaic(), getMosaicStairs(), getMosaicSlab()));
   }
 
   @Override

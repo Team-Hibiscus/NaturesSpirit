@@ -48,6 +48,7 @@ public class FrostyTreeSet extends TreeSet {
     @Override
     public FrostyTreeSet build() {
       getTreeSet().frostyLeaves = getTreeSet().createFrostyLeaves();
+      getTreeSet().allBlocks.add(getTreeSet().frostyLeaves);
       return super.build();
     }
   }

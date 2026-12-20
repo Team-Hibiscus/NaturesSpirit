@@ -128,7 +128,7 @@ public class NSBlockTagGenerator extends FabricTagProvider.BlockTagProvider {
     addTreeTags(NSBlocks.getTreeSets());
 
     for (ColoredSet<? extends Block> coloredSet: NSBlocks.getColoredSets()) {
-      tag(coloredSet.getBlockTag()).addAll(coloredSet.getBlocks().values().stream().map(NSHolder::getKey).toList());
+      tag(coloredSet.getBlockTag()).addAll(coloredSet.getAllBlocks().values().stream().map(NSHolder::getKey).toList());
       if (coloredSet.getBaseBlock() != null) {
         tag(coloredSet.getBlockTag()).add(coloredSet.getBaseBlock().getKey());
       }

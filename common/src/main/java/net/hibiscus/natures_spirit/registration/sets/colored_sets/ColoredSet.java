@@ -1,8 +1,8 @@
 package net.hibiscus.natures_spirit.registration.sets.colored_sets;
 
 import net.hibiscus.natures_spirit.NaturesSpirit;
+import net.hibiscus.natures_spirit.registration.NSTags;
 import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
-import net.hibiscus.natures_spirit.util.NSColor;
 import net.hibiscus.natures_spirit.util.NSColors;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
@@ -17,7 +17,7 @@ import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 public class ColoredSet<T extends Block> {
 
-  protected final HashMap<NSColor, NSBlockItemHolder<T>> blocks;
+  protected final HashMap<NSColors.Color, NSBlockItemHolder<T>> allBlocks;
   protected final String name;
   protected final BlockBehaviour.Properties properties;
 
@@ -30,17 +30,17 @@ public class ColoredSet<T extends Block> {
   private final TagKey<Item> itemTag;
 
   protected  <U extends Function<BlockBehaviour.Properties, T>> ColoredSet(String name, U template, BlockBehaviour.Properties properties) {
-    this.blocks = new HashMap<>();
+    this.allBlocks = new HashMap<>();
     this.name = name;
     this.template = template;
     this.properties = properties;
     String tagName = name.endsWith("s") ? name : name + "s";
-    this.blockTag = TagKey.create(Registries.BLOCK, NaturesSpirit.id(tagName));
-    this.itemTag = TagKey.create(Registries.ITEM, NaturesSpirit.id(tagName));
+    this.blockTag = NSTags.Blocks.createTag(tagName);
+    this.itemTag = NSTags.Items.createTag(tagName);
   }
 
-  public HashMap<NSColor, NSBlockItemHolder<T>> getBlocks() {
-    return blocks;
+  public HashMap<NSColors.Color, NSBlockItemHolder<T>> getAllBlocks() {
+    return allBlocks;
   }
 
   public NSBlockItemHolder<T> getBaseBlock() {
@@ -104,10 +104,10 @@ public class ColoredSet<T extends Block> {
     @Override
     public ColoredSet<T> build() {
       ColoredSet<T> coloredSet1 = getColoredSet();
-      for(NSColor color: NSColors.COLORS) {
+      for(NSColors.Color color: NSColors.COLORS) {
         coloredSet1.template = coloredSet1.template.compose((input) -> input.mapColor(coloredSet1.terracottaColors ? color.terracottaColor() : color.mapColor()));
         NSBlockItemHolder<T> holder = registry().registerBlockWithItem(color.name() + "_" + coloredSet1.name, () -> coloredSet1.template.apply(coloredSet1.properties));
-        coloredSet1.blocks.put(color, holder);
+        coloredSet1.allBlocks.put(color, holder);
       }
       return coloredSet1;
     }

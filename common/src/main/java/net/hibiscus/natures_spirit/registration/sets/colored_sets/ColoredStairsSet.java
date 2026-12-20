@@ -1,7 +1,6 @@
 package net.hibiscus.natures_spirit.registration.sets.colored_sets;
 
 import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
-import net.hibiscus.natures_spirit.util.NSColor;
 import net.hibiscus.natures_spirit.util.NSColors;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
@@ -39,10 +38,10 @@ public class ColoredStairsSet extends ColoredSet<StairBlock> {
     @Override
     public ColoredStairsSet build() {
       ColoredStairsSet coloredSet1 = getColoredSet();
-      for(NSColor color: NSColors.COLORS) {
-        coloredSet1.template = (p) -> new StairBlock(coloredSet1.fullBlocksSet.get().getBlocks().get(color).get().defaultBlockState(), p.mapColor(coloredSet1.terracottaColors ? color.terracottaColor(): color.mapColor()));
+      for(NSColors.Color color: NSColors.COLORS) {
+        coloredSet1.template = (p) -> new StairBlock(coloredSet1.fullBlocksSet.get().getAllBlocks().get(color).get().defaultBlockState(), p.mapColor(coloredSet1.terracottaColors ? color.terracottaColor() : color.mapColor()));
         NSBlockItemHolder<StairBlock> holder = registry().registerBlockWithItem(color.name() + "_" + name, () -> coloredSet1.template.apply(properties));
-        coloredSet1.blocks.put(color, holder);
+        coloredSet1.allBlocks.put(color, holder);
       }
       return coloredSet1;
     }

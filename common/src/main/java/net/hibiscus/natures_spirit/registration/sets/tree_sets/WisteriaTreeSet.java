@@ -44,6 +44,9 @@ public class WisteriaTreeSet extends VinesTreeSet {
       wisteriaTreeSet.vines = wisteriaTreeSet.createVines();
       wisteriaTreeSet.vinesPlant = wisteriaTreeSet.createVinesPlant();
       wisteriaTreeSet.partLeaves = wisteriaTreeSet.createPartLeaves();
+      wisteriaTreeSet.allBlocks.add(wisteriaTreeSet.vines);
+      wisteriaTreeSet.allBlocks.add(wisteriaTreeSet.vinesPlant);
+      wisteriaTreeSet.allBlocks.add(wisteriaTreeSet.partLeaves);
       return super.build();
     }
   }

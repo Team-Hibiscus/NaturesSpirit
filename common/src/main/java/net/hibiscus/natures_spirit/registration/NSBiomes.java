@@ -6,11 +6,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class NSBiomes {
 
-  public static HashMap<String, ResourceKey<Biome>> BiomesHashMap = new HashMap<>();
+  public static final List<ResourceKey<Biome>> BIOMES = new ArrayList<>();
   public static final ResourceKey<Biome> SUGI_FOREST = register("sugi_forest");
   public static final ResourceKey<Biome> WINDSWEPT_SUGI_FOREST = register("windswept_sugi_forest");
   public static final ResourceKey<Biome> BLOOMING_SUGI_FOREST = register("blooming_sugi_forest");
@@ -86,7 +88,7 @@ public class NSBiomes {
 
   private static ResourceKey<Biome> register(String name) {
     ResourceKey<Biome> registryKey = NaturesSpirit.key(Registries.BIOME, name);
-    BiomesHashMap.put(name, registryKey);
+    BIOMES.add(registryKey);
     return registryKey;
   }
 }

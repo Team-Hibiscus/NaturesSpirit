@@ -4,6 +4,7 @@ import com.google.common.base.Suppliers;
 import net.hibiscus.natures_spirit.NaturesSpirit;
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
 import net.hibiscus.natures_spirit.items.NSBoatItem;
+import net.hibiscus.natures_spirit.registration.NSTags;
 import net.hibiscus.natures_spirit.util.NSBlockHolder;
 import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.hibiscus.natures_spirit.util.NSHolder;
@@ -21,6 +22,8 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.NaturesSpirit.MOD_ID;
@@ -53,18 +56,21 @@ public abstract class AWoodSet {
   protected NSHolder<Item, HangingSignItem> hangingSignItem;
   protected NSHolder<Item, NSBoatItem> boatItem;
   protected NSHolder<Item, NSBoatItem> chestBoatItem;
+  protected final List<NSBlockHolder<?>> allBlocks;
 
   public AWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
     this.name = name;
     this.sideColor = sideColor;
     this.topColor = topColor;
     this.boatType = boatType;
+    this.allBlocks = new ArrayList<>();
     registerWood();
   }
 
   public void registerWood() {
     blockSetType = createBlockSetType();
     woodType = Suppliers.memoize(() -> WoodType.register(new WoodType(MOD_ID + ":" + getName(), blockSetType.get())));
+
     planks = createPlanks();
     stairs = createStairs();
     slab = createSlab();
@@ -78,12 +84,16 @@ public abstract class AWoodSet {
     wallSign = createWallSign();
     hangingSign = createHangingSign();
     hangingWallSign = createWallHangingSign();
+
+    allBlocks.addAll(List.of(getPlanks(), getStairs(), getSlab(), getFence(), getFenceGate(), getPressurePlate(), getButton(), getDoor(), getTrapDoor(), getSign(), getHangingSign()));
+
     signItem = createSignItem();
     hangingSignItem = createHangingSignItem();
     boatItem = registry().registerItem(getName() + "_boat", () -> new NSBoatItem(false, getBoatType().get(), new Item.Properties().stacksTo(1)));
     chestBoatItem = registry().registerItem(getName() + "_chest_boat", () -> new NSBoatItem(true, getBoatType().get(), new Item.Properties().stacksTo(1)));
-    blockLogsTag = TagKey.create(Registries.BLOCK, NaturesSpirit.id(getName() + "_logs"));
-    itemLogsTag = TagKey.create(Registries.ITEM, NaturesSpirit.id(getName() + "_logs"));
+
+    blockLogsTag = NSTags.Blocks.createTag(getName() + "_logs");
+    itemLogsTag = NSTags.Items.createTag(getName() + "_logs");
   }
 
   protected Supplier<BlockSetType> createBlockSetType() {
@@ -190,6 +200,10 @@ public abstract class AWoodSet {
   public TagKey<Block> getBlockLogsTag() {return blockLogsTag;}
 
   public TagKey<Item> getItemLogsTag() {return itemLogsTag;}
+
+  public List<NSBlockHolder<?>> getAllBlocks() {
+    return allBlocks;
+  }
 
   public NSBlockItemHolder<ButtonBlock> getButton() {
     return button;

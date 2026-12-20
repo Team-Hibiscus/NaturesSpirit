@@ -2,6 +2,7 @@ package net.hibiscus.natures_spirit.registration.sets.tree_sets;
 
 import net.hibiscus.natures_spirit.platform.services.IRegistryHelper;
 import net.hibiscus.natures_spirit.registration.sets.plant_sets.PottedHolder;
+import net.hibiscus.natures_spirit.util.NSBlockHolder;
 import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.grower.TreeGrower;
@@ -9,19 +10,24 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 
 public class TreeSet {
-  protected String name;
+  protected final String name;
   protected NSBlockItemHolder<? extends LeavesBlock> leaves;
   protected PottedHolder<SaplingBlock> sapling;
   protected NSBlockItemHolder<FlowerPotBlock> pottedSapling;
-  protected TreeGrower saplingGenerator;
+  protected final TreeGrower saplingGenerator;
+  protected final List<NSBlockHolder<?>> allBlocks;
 
   protected TreeSet(String name, TreeGrower saplingGenerator) {
     this.name = name;
     this.saplingGenerator = saplingGenerator;
+    this.allBlocks = new ArrayList<>();
   }
 
   protected NSBlockItemHolder<? extends LeavesBlock> createLeaves() {
@@ -34,6 +40,10 @@ public class TreeSet {
 
   public String getName() {
     return name;
+  }
+
+  public List<NSBlockHolder<?>> getAllBlocks() {
+    return allBlocks;
   }
 
   public NSBlockItemHolder<? extends LeavesBlock> getLeaves() {
@@ -66,6 +76,8 @@ public class TreeSet {
       T tree = getTreeSet();
       tree.leaves = tree.createLeaves();
       tree.sapling = tree.createSapling(tree.saplingGenerator);
+      tree.allBlocks.add(tree.leaves);
+      tree.allBlocks.add(tree.sapling);
       return tree;
     }
 

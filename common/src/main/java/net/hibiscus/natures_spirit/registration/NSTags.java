@@ -9,9 +9,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class NSTags {
 
   public static class Items {
+
+    private static final List<TagKey<Item>> ALL_TAGS = new ArrayList<>();
 
     public static final TagKey<Item> DISABLED_PIZZA_TOPPINGS = createTag("disabled_pizza_toppings");
     public static final TagKey<Item> CHEESE_MAKER = createTag("cheese_maker");
@@ -28,8 +33,14 @@ public class NSTags {
     public static final TagKey<Item> MOSAIC_STAIRS = createTag("mosaic_stairs");
     public static final TagKey<Item> MOSAIC_SLABS = createTag("mosaic_slabs");
 
-    private static TagKey<Item> createTag(String name) {
-      return TagKey.create(Registries.ITEM, NaturesSpirit.id( name));
+    public static TagKey<Item> createTag(String name) {
+      TagKey<Item> key = TagKey.create(Registries.ITEM, NaturesSpirit.id( name));
+      ALL_TAGS.add(key);
+      return key;
+    }
+
+    public static List<TagKey<Item>> getAllTags() {
+      return ALL_TAGS;
     }
   }
 
@@ -38,12 +49,14 @@ public class NSTags {
     public static final TagKey<EntityType<?>> CANT_SUCCULENT_SLOWED = createTag("cant_succulent_slowed");
     public static final TagKey<EntityType<?>> IMPERMEABLE_TO_AZOLLA = createTag("impermeable_to_azolla");
 
-    private static TagKey<EntityType<?>> createTag(String name) {
+    public static TagKey<EntityType<?>> createTag(String name) {
       return TagKey.create(Registries.ENTITY_TYPE, NaturesSpirit.id(name));
     }
   }
 
   public static class Blocks {
+
+    private static final List<TagKey<Block>> ALL_TAGS = new ArrayList<>();
 
     public static final TagKey<Block> TURNIP_STEM_GROWS_ON = createTag("turnip_stem_grows_on");
     public static final TagKey<Block> TURNIP_ROOT_REPLACEABLE = createTag("turnip_root_replaceable");
@@ -60,8 +73,14 @@ public class NSTags {
     public static final TagKey<Block> MOSAIC_SLABS = createTag("mosaic_slabs");
     public static final TagKey<Block> CHERT_ORE_REPLACEABLES = createTag("chert_ore_replaceables");
 
-    private static TagKey<Block> createTag(String name) {
-      return TagKey.create(Registries.BLOCK, NaturesSpirit.id( name));
+    public static TagKey<Block> createTag(String name) {
+      TagKey<Block> key = TagKey.create(Registries.BLOCK, NaturesSpirit.id( name));
+      ALL_TAGS.add(key);
+      return key;
+    }
+
+    public static List<TagKey<Block>> getAllTags() {
+      return ALL_TAGS;
     }
   }
   public static class CommonBlocks {
@@ -75,7 +94,7 @@ public class NSTags {
     public static final TagKey<Block> STRIPPED_LOGS = createTag("stripped_logs");
     public static final TagKey<Block> STRIPPED_WOODS = createTag("stripped_woods");
 
-    private static TagKey<Block> createTag(String name) {
+    public static TagKey<Block> createTag(String name) {
       return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", name));
     }
   }
@@ -92,7 +111,7 @@ public class NSTags {
     public static final TagKey<Item> STRIPPED_LOGS = createTag("stripped_logs");
     public static final TagKey<Item> AXES = createTag("axes");
 
-    private static TagKey<Item> createTag(String name) {
+    public static TagKey<Item> createTag(String name) {
       return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", name));
     }
   }

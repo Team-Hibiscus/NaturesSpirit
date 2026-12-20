@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
@@ -33,10 +34,12 @@ public class JoshuaWoodSet extends AWoodSet implements Mosaic {
     strippedJoshuaLog = createStrippedJoshuaLog();
     bundle = createBundle();
     strippedBundle = createStrippedBundle();
+    allBlocks.addAll(List.of(getJoshuaLog(), getStrippedJoshuaLog(), getBundle(), getStrippedBundle()));
 
     mosaic = createMosaic();
     mosaicStairs = createMosaicStairs();
     mosaicSlab = createMosaicSlab();
+    allBlocks.addAll(List.of(getMosaic(), getMosaicStairs(), getMosaicSlab()));
   }
 
   private NSBlockItemHolder<BranchingTrunkBlock> createJoshuaLog() {

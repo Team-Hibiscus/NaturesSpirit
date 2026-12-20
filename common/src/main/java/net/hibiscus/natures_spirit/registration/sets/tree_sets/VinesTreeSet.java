@@ -60,6 +60,8 @@ public class VinesTreeSet extends TreeSet {
       VinesTreeSet vinesTreeSet = getTreeSet();
       vinesTreeSet.vines = vinesTreeSet.createVines();
       vinesTreeSet.vinesPlant = vinesTreeSet.createVinesPlant();
+      vinesTreeSet.allBlocks.add(vinesTreeSet.vines);
+      vinesTreeSet.allBlocks.add(vinesTreeSet.vinesPlant);
       return super.build();
     }
   }

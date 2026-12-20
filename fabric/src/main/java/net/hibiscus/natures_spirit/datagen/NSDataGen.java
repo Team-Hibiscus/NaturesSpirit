@@ -15,7 +15,7 @@ public class NSDataGen implements DataGeneratorEntrypoint {
 
 //    pack.addProvider(NSWorldGenerator::new);
 //    pack.addProvider(NSModelGenerator::new);
-//    pack.addProvider(NSLangGenerator::new);
+    pack.addProvider(NSLangGenerator::new);
 //    pack.addProvider(NSRecipeGenerator::new);
     pack.addProvider(NSBlockLootTableProvider::new);
     NSBlockTagGenerator blockTagProvider = pack.addProvider(NSBlockTagGenerator::new);
