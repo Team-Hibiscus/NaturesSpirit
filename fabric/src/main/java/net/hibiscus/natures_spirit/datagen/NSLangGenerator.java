@@ -7,6 +7,7 @@ import net.hibiscus.natures_spirit.registration.*;
 import net.hibiscus.natures_spirit.registration.sets.colored_sets.ColoredSet;
 import net.hibiscus.natures_spirit.registration.sets.plant_sets.FlowerSet;
 import net.hibiscus.natures_spirit.registration.sets.StoneSet;
+import net.hibiscus.natures_spirit.registration.sets.tree_sets.TreeSet;
 import net.hibiscus.natures_spirit.registration.sets.wood_sets.AWoodSet;
 import net.hibiscus.natures_spirit.util.NSBlockHolder;
 import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
@@ -119,6 +120,15 @@ class NSLangGenerator extends FabricLanguageProvider {
     for (TagKey<Block> tagKey: NSTags.Blocks.getAllTags()) {
       generateBlockTagTranslations(tagKey, translationBuilder);
     }
+
+    for (TreeSet treeSet: getTreeSets()) {
+      for (NSBlockHolder<?> holder: treeSet.getAllBlocks()) {
+        generateBlockTranslations(holder.get(), translationBuilder);
+      }
+    }
+
+    generateBlockTranslations(YELLOW_ASPEN_LEAVES.get(), translationBuilder);
+    generateBlockTranslations(WISTERIA_LEAVES.get(), translationBuilder);
 
     translationBuilder.add("itemGroup.natures_spirit.item_group", "Nature's Spirit");
     translationBuilder.add("stat.minecraft.eat_pizza_slice", "Pizza Slices Eaten");

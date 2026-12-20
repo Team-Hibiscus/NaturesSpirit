@@ -1,7 +1,7 @@
 package net.hibiscus.natures_spirit.registration.sets.tree_sets;
 
 import net.hibiscus.natures_spirit.platform.services.IRegistryHelper;
-import net.hibiscus.natures_spirit.registration.sets.plant_sets.PottedHolder;
+import net.hibiscus.natures_spirit.registration.sets.plant_sets.PottedWithItemHolder;
 import net.hibiscus.natures_spirit.util.NSBlockHolder;
 import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.minecraft.world.level.block.*;
@@ -19,7 +19,7 @@ import static net.hibiscus.natures_spirit.platform.Services.registry;
 public class TreeSet {
   protected final String name;
   protected NSBlockItemHolder<? extends LeavesBlock> leaves;
-  protected PottedHolder<SaplingBlock> sapling;
+  protected PottedWithItemHolder<SaplingBlock> sapling;
   protected NSBlockItemHolder<FlowerPotBlock> pottedSapling;
   protected final TreeGrower saplingGenerator;
   protected final List<NSBlockHolder<?>> allBlocks;
@@ -34,8 +34,8 @@ public class TreeSet {
     return registry().registerLeavesBlock(getName() + "_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(IRegistryHelper::ocelotOrParrot).isSuffocating(IRegistryHelper::never).isViewBlocking(IRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(IRegistryHelper::never)));
   }
 
-  protected PottedHolder<SaplingBlock> createSapling(TreeGrower saplingGenerator) {
-    return new PottedHolder<>(getName() + "_sapling", () -> new SaplingBlock(saplingGenerator, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SAPLING)));
+  protected PottedWithItemHolder<SaplingBlock> createSapling(TreeGrower saplingGenerator) {
+    return new PottedWithItemHolder<>(getName() + "_sapling", () -> new SaplingBlock(saplingGenerator, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SAPLING)));
   }
 
   public String getName() {
@@ -50,7 +50,7 @@ public class TreeSet {
     return leaves;
   }
 
-  public PottedHolder<SaplingBlock> getSapling() {
+  public PottedWithItemHolder<SaplingBlock> getSapling() {
     return sapling;
   }
 

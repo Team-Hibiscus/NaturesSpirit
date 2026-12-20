@@ -395,9 +395,9 @@ public class NSCreativeTabs {
       previous = current;
     }
     consumer.accept(previous, NSBlocks.KAOLIN_BRICK_STAIRS.get().asItem());
-    previous = NSBlocks.KAOLIN_BRICKS.get().asItem();
+    previous = NSBlocks.KAOLIN_BRICK_STAIRS.get().asItem();
     for (NSColors.Color color: NSColors.COLORS) {
-      Item current = NSBlocks.KAOLIN_BRICKS_COLORED_SET.getAllBlocks().get(color).get().asItem();
+      Item current = NSBlocks.KAOLIN_BRICK_STAIRS_COLORED_SET.getAllBlocks().get(color).get().asItem();
       consumer.accept(previous, current);
       previous = current;
     }
