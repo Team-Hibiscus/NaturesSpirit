@@ -146,7 +146,7 @@ public class NSFabric implements ModInitializer {
       ResourceManagerHelper.registerBuiltinResourcePack(
           NaturesSpirit.id("ns_retexture"), modContainer.get(),
           Component.translatable("pack.natures_spirit.ns_retexture"),
-          ResourcePackActivationType.DEFAULT_ENABLED
+          ResourcePackActivationType.NORMAL
       );
     }
   }

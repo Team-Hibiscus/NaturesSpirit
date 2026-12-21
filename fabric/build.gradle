@@ -64,7 +64,6 @@ loom {
     }
 }
 
-
 sourceSets {
     main {
         resources {

@@ -51,4 +51,12 @@ repositories {
     }
 }
 
-sourceSets.main.resources { srcDir project(':common').file('src/generated/resources') }
+sourceSets {
+    main {
+        resources {
+            srcDirs += [
+                    project(':common').file('src/main/generated')
+            ]
+        }
+    }
+}

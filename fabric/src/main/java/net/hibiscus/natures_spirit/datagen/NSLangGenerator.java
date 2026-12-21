@@ -288,6 +288,9 @@ class NSLangGenerator extends FabricLanguageProvider {
     translationBuilder.add("pack.natures_spirit.modified_windswept_hills", "Modified Windswept Hills");
     translationBuilder.add("pack.natures_spirit.modified_jungle", "Modified Jungles");
     translationBuilder.add("pack.natures_spirit.modified_flower_forest", "Modified Flower Forests");
+    translationBuilder.add("pack.natures_spirit.modified_plains", "Modified Plains");
+    translationBuilder.add("pack.natures_spirit.modified_taiga", "Modified Taiga");
+    translationBuilder.add("pack.natures_spirit.ns_retexture", "Upcoming NS Retextures (WIP)");
 
     translationBuilder.add("painting.natures_spirit.redwood.title", "Woody Spires");
     translationBuilder.add("painting.natures_spirit.redwood.author", "Aeramisu");

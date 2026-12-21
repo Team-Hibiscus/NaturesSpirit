@@ -52,6 +52,16 @@ configurations {
 
 artifacts {
     commonJava sourceSets.main.java.sourceDirectories.singleFile
-    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+    sourceSets.main.resources.sourceDirectories.files.each {
+        commonResources it
+    }
 }
-
+sourceSets {
+    main {
+        resources {
+            srcDirs += [
+                    project(':common').file('src/main/generated')
+            ]
+        }
+    }
+}

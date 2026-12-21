@@ -127,7 +127,7 @@ public class NSNeoForge {
   }
 
   public static void addPackFinders(AddPackFindersEvent event) {
-    event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MOD_ID, "resourcepacks/ns_retexture"), PackType.CLIENT_RESOURCES, Component.translatable("pack.natures_spirit.ns_retexture"), PackSource.BUILT_IN, false, Pack.Position.TOP);
+    event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MOD_ID, "resourcepacks/ns_retexture"), PackType.CLIENT_RESOURCES, Component.translatable("pack.natures_spirit.ns_retexture"), PackSource.FEATURE, false, Pack.Position.TOP);
     event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MOD_ID, "resourcepacks/plank_consistency"), PackType.CLIENT_RESOURCES, Component.translatable("pack.natures_spirit.plank_consistency"), PackSource.FEATURE, false, Pack.Position.TOP);
     event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MOD_ID, "resourcepacks/emissive_ores_compatibility"), PackType.CLIENT_RESOURCES, Component.translatable("pack.natures_spirit.emissive_ores_compatibility"), PackSource.FEATURE, false, Pack.Position.TOP);
     if (NSConfig.badlandsToggle) {
