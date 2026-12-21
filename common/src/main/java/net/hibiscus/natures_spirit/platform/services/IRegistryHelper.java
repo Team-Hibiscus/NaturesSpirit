@@ -1,6 +1,8 @@
 package net.hibiscus.natures_spirit.platform.services;
 
 import com.mojang.serialization.MapCodec;
+import net.hibiscus.natures_spirit.util.NSBlockHolder;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.hibiscus.natures_spirit.util.NSHolder;
 import net.hibiscus.natures_spirit.util.NSSupplier;
 import net.minecraft.advancements.CriterionTrigger;
@@ -38,19 +40,19 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public interface IRegistryHelper {
-   List<NSHolder<Block,? extends Block>> CUTOUTS = new ArrayList<>();
-   List<NSHolder<Block,? extends LeavesBlock>> LEAVES = new ArrayList<>();
-   List<NSHolder<Block,FlowerPotBlock>> FLOWER_POTS = new ArrayList<>();
+   List<NSBlockHolder<? extends Block>> CUTOUTS = new ArrayList<>();
+   List<NSBlockItemHolder<? extends LeavesBlock>> LEAVES = new ArrayList<>();
+   List<NSBlockHolder<FlowerPotBlock>> FLOWER_POTS = new ArrayList<>();
 
    void registerFlammableBlock(Block block, int encouragement, int flammability);
 
-   NSHolder<Block, FlowerPotBlock> registerFlowerPotBlock(String name, Supplier<FlowerPotBlock> block);
-   <T extends Block> NSHolder<Block, T> registerTransparentBlock(String name, Supplier<T> block);
-   <T extends Block> NSHolder<Block, T> registerTransparentBlockWithItem(String name, Supplier<T> block);
-   <T extends LeavesBlock> NSHolder<Block, T> registerLeavesBlock(String name, Supplier<T> block);
-   <T extends Block> NSHolder<Block, T> registerTallPlantBlock(String name, Supplier<T> block);
-   <T extends Block> NSHolder<Block, T> registerBlock(String name, Supplier<T> block);
-   <T extends Block> NSHolder<Block, T> registerBlockWithItem(String name, Supplier<T> block);
+   NSBlockHolder<FlowerPotBlock> registerFlowerPotBlock(String name, Supplier<FlowerPotBlock> block);
+   <T extends Block> NSBlockHolder<T> registerTransparentBlock(String name, Supplier<T> block);
+   <T extends Block> NSBlockItemHolder<T> registerTransparentBlockWithItem(String name, Supplier<T> block);
+   <T extends LeavesBlock> NSBlockItemHolder<T> registerLeavesBlock(String name, Supplier<T> block);
+   <T extends Block> NSBlockItemHolder<T> registerTallPlantBlock(String name, Supplier<T> block);
+   <T extends Block> NSBlockHolder<T> registerBlock(String name, Supplier<T> block);
+   <T extends Block> NSBlockItemHolder<T> registerBlockWithItem(String name, Supplier<T> block);
 
    <T extends BlockEntity> NSHolder<BlockEntityType<?>, BlockEntityType<T>> registerBlockEntity(String name, Supplier<BlockEntityType<T>> blockEntity);
    <T extends Item> NSHolder<Item, T> registerItem(String name, Supplier<T> item);

@@ -1,9 +1,9 @@
 package net.hibiscus.natures_spirit.util;
 
-import java.util.function.Supplier;
-
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+
+import java.util.function.Supplier;
 
 public class NSHolder<T, U extends T> implements Supplier<U> {
 

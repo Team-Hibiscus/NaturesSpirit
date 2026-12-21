@@ -1,6 +1,5 @@
 package net.hibiscus.natures_spirit.blocks;
 
-import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.BlockUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

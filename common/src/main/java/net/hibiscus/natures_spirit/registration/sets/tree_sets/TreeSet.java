@@ -1,46 +1,56 @@
 package net.hibiscus.natures_spirit.registration.sets.tree_sets;
 
 import net.hibiscus.natures_spirit.platform.services.IRegistryHelper;
-import net.hibiscus.natures_spirit.registration.sets.plant_sets.PottedHolder;
-import net.hibiscus.natures_spirit.util.NSHolder;
+import net.hibiscus.natures_spirit.registration.sets.plant_sets.PottedWithItemHolder;
+import net.hibiscus.natures_spirit.util.NSBlockHolder;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 
 public class TreeSet {
-  protected String name;
-  protected NSHolder<Block, ? extends LeavesBlock> leaves;
-  protected PottedHolder<SaplingBlock> sapling;
-  protected NSHolder<Block, FlowerPotBlock> pottedSapling;
-  protected TreeGrower saplingGenerator;
+  protected final String name;
+  protected NSBlockItemHolder<? extends LeavesBlock> leaves;
+  protected PottedWithItemHolder<SaplingBlock> sapling;
+  protected NSBlockItemHolder<FlowerPotBlock> pottedSapling;
+  protected final TreeGrower saplingGenerator;
+  protected final List<NSBlockHolder<?>> allBlocks;
 
   protected TreeSet(String name, TreeGrower saplingGenerator) {
     this.name = name;
     this.saplingGenerator = saplingGenerator;
+    this.allBlocks = new ArrayList<>();
   }
 
-  protected NSHolder<Block, ? extends LeavesBlock> createLeaves() {
+  protected NSBlockItemHolder<? extends LeavesBlock> createLeaves() {
     return registry().registerLeavesBlock(getName() + "_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(IRegistryHelper::ocelotOrParrot).isSuffocating(IRegistryHelper::never).isViewBlocking(IRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(IRegistryHelper::never)));
   }
 
-  protected PottedHolder<SaplingBlock> createSapling(TreeGrower saplingGenerator) {
-    return new PottedHolder<>(getName() + "_sapling", () -> new SaplingBlock(saplingGenerator, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SAPLING)));
+  protected PottedWithItemHolder<SaplingBlock> createSapling(TreeGrower saplingGenerator) {
+    return new PottedWithItemHolder<>(getName() + "_sapling", () -> new SaplingBlock(saplingGenerator, BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SAPLING)));
   }
 
   public String getName() {
     return name;
   }
 
-  public NSHolder<Block, ? extends LeavesBlock> getLeaves() {
+  public List<NSBlockHolder<?>> getAllBlocks() {
+    return allBlocks;
+  }
+
+  public NSBlockItemHolder<? extends LeavesBlock> getLeaves() {
     return leaves;
   }
 
-  public PottedHolder<SaplingBlock> getSapling() {
+  public PottedWithItemHolder<SaplingBlock> getSapling() {
     return sapling;
   }
 
@@ -66,6 +76,8 @@ public class TreeSet {
       T tree = getTreeSet();
       tree.leaves = tree.createLeaves();
       tree.sapling = tree.createSapling(tree.saplingGenerator);
+      tree.allBlocks.add(tree.leaves);
+      tree.allBlocks.add(tree.sapling);
       return tree;
     }
 

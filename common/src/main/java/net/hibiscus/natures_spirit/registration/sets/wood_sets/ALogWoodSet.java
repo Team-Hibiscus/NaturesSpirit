@@ -1,18 +1,18 @@
 package net.hibiscus.natures_spirit.registration.sets.wood_sets;
 
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
-import net.hibiscus.natures_spirit.util.NSHolder;
-import net.minecraft.world.level.block.Block;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.material.MapColor;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 public abstract class ALogWoodSet extends AWoodSet {
-  protected NSHolder<Block, RotatedPillarBlock> log;
-  protected NSHolder<Block, RotatedPillarBlock> strippedLog;
+  protected NSBlockItemHolder<RotatedPillarBlock> log;
+  protected NSBlockItemHolder<RotatedPillarBlock> strippedLog;
 
   public ALogWoodSet(String name, MapColor sideColor, MapColor topColor, Supplier<NSBoatEntity.Type> boatType) {
     super(name, sideColor, topColor, boatType);
@@ -23,14 +23,15 @@ public abstract class ALogWoodSet extends AWoodSet {
     super.registerWood();
     log = createLog();
     strippedLog = createStrippedLog();
+    allBlocks.addAll(List.of(getLog(), getStrippedLog()));
   }
 
-  protected NSHolder<Block, RotatedPillarBlock> createLog() {
+  protected NSBlockItemHolder<RotatedPillarBlock> createLog() {
     String blockID = getLogName();
     return registry().registerBlockWithItem(blockID, () -> log(topColor, sideColor));
   }
 
-  protected NSHolder<Block, RotatedPillarBlock> createStrippedLog() {
+  protected NSBlockItemHolder<RotatedPillarBlock> createStrippedLog() {
     String blockID = "stripped_" + getLogName();
     return registry().registerBlockWithItem(blockID, () -> log(topColor, sideColor));
   }
@@ -39,7 +40,7 @@ public abstract class ALogWoodSet extends AWoodSet {
     return getName() + "_log";
   }
 
-  public NSHolder<Block, RotatedPillarBlock> getLog() {return log;}
+  public NSBlockItemHolder<RotatedPillarBlock> getLog() {return log;}
 
-  public NSHolder<Block, RotatedPillarBlock> getStrippedLog() {return strippedLog;}
+  public NSBlockItemHolder<RotatedPillarBlock> getStrippedLog() {return strippedLog;}
 }

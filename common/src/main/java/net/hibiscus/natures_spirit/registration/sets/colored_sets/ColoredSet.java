@@ -1,9 +1,9 @@
 package net.hibiscus.natures_spirit.registration.sets.colored_sets;
 
 import net.hibiscus.natures_spirit.NaturesSpirit;
-import net.hibiscus.natures_spirit.util.NSColor;
+import net.hibiscus.natures_spirit.registration.NSTags;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.hibiscus.natures_spirit.util.NSColors;
-import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -12,39 +12,38 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.HashMap;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 
 public class ColoredSet<T extends Block> {
 
-  protected final HashMap<NSColor, NSHolder<Block, T>> blocks;
+  protected final HashMap<NSColors.Color, NSBlockItemHolder<T>> allBlocks;
   protected final String name;
   protected final BlockBehaviour.Properties properties;
 
   protected Function<BlockBehaviour.Properties, T> template;
 
   protected boolean terracottaColors;
-  protected NSHolder<Block, T> baseBlock;
+  protected NSBlockItemHolder<T> baseBlock;
 
   private final TagKey<Block> blockTag;
   private final TagKey<Item> itemTag;
 
   protected  <U extends Function<BlockBehaviour.Properties, T>> ColoredSet(String name, U template, BlockBehaviour.Properties properties) {
-    this.blocks = new HashMap<>();
+    this.allBlocks = new HashMap<>();
     this.name = name;
     this.template = template;
     this.properties = properties;
     String tagName = name.endsWith("s") ? name : name + "s";
-    this.blockTag = TagKey.create(Registries.BLOCK, NaturesSpirit.id(tagName));
-    this.itemTag = TagKey.create(Registries.ITEM, NaturesSpirit.id(tagName));
+    this.blockTag = NSTags.Blocks.createTag(tagName);
+    this.itemTag = NSTags.Items.createTag(tagName);
   }
 
-  public HashMap<NSColor, NSHolder<Block, T>> getBlocks() {
-    return blocks;
+  public HashMap<NSColors.Color, NSBlockItemHolder<T>> getAllBlocks() {
+    return allBlocks;
   }
 
-  public NSHolder<Block, T> getBaseBlock() {
+  public NSBlockItemHolder<T> getBaseBlock() {
     return baseBlock;
   }
 
@@ -78,7 +77,7 @@ public class ColoredSet<T extends Block> {
       return coloredSet;
     }
 
-    public ABuilder<T, U> baseBlock(NSHolder<Block, T> baseBlock) {
+    public ABuilder<T, U> baseBlock(NSBlockItemHolder<T> baseBlock) {
       getColoredSet().baseBlock = baseBlock;
       return this;
     }
@@ -105,10 +104,10 @@ public class ColoredSet<T extends Block> {
     @Override
     public ColoredSet<T> build() {
       ColoredSet<T> coloredSet1 = getColoredSet();
-      for(NSColor color: NSColors.COLORS) {
+      for(NSColors.Color color: NSColors.COLORS) {
         coloredSet1.template = coloredSet1.template.compose((input) -> input.mapColor(coloredSet1.terracottaColors ? color.terracottaColor() : color.mapColor()));
-        NSHolder<Block, T> holder = registry().registerBlockWithItem(color.name() + "_" + coloredSet1.name, () -> coloredSet1.template.apply(coloredSet1.properties));
-        coloredSet1.blocks.put(color, holder);
+        NSBlockItemHolder<T> holder = registry().registerBlockWithItem(color.name() + "_" + coloredSet1.name, () -> coloredSet1.template.apply(coloredSet1.properties));
+        coloredSet1.allBlocks.put(color, holder);
       }
       return coloredSet1;
     }

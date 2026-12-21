@@ -1,14 +1,11 @@
 package net.hibiscus.natures_spirit.world.parameters;
 
-import com.mojang.datafixers.util.Pair;
 import net.hibiscus.natures_spirit.NSConfig;
 import net.hibiscus.natures_spirit.registration.NSBiomes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
-
-import java.util.function.Consumer;
 
 public class TerraLaetaParameters extends Parameters {
   ResourceKey<Biome> commonBiomeDesertHot = NSConfig.hasXericPlains && NSConfig.hasDrylands ? NSBiomes.DRYLANDS : Biomes.DESERT;

@@ -5,11 +5,8 @@ import net.hibiscus.natures_spirit.entity.CheeseArrowEntity;
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
 import net.hibiscus.natures_spirit.entity.NSChestBoatEntity;
 import net.hibiscus.natures_spirit.util.NSHolder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-
-import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 

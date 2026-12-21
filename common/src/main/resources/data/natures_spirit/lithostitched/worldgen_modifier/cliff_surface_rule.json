@@ -32,6 +32,8 @@
                 "natures_spirit:prairie",
                 "natures_spirit:oak_savanna",
                 "natures_spirit:windswept_sugi_forest",
+                "natures_spirit:blooming_sugi_forest",
+                "natures_spirit:sugi_forest",
                 "natures_spirit:tropical_woods",
                 "natures_spirit:sparse_tropical_woods",
                 "natures_spirit:tropical_basin",
@@ -80,7 +82,9 @@
                         "natures_spirit:snowy_fir_forest",
                         "natures_spirit:prairie",
                         "natures_spirit:oak_savanna",
-                        "natures_spirit:windswept_sugi_forest"
+                        "natures_spirit:windswept_sugi_forest",
+                        "natures_spirit:blooming_sugi_forest",
+                        "natures_spirit:sugi_forest"
                       ]
                     },
                     "then_run": {

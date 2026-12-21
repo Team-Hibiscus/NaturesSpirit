@@ -2,7 +2,7 @@ package net.hibiscus.natures_spirit.registration.sets.wood_sets;
 
 import com.google.common.base.Suppliers;
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
-import net.hibiscus.natures_spirit.util.NSHolder;
+import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.*;
@@ -37,31 +37,31 @@ public class NetherWoodSet extends BarkWoodSet {
   }
 
   @Override
-  protected NSHolder<Block, Block> createPlanks() {
+  protected NSBlockItemHolder<Block> createPlanks() {
     String blockID = getName() + "_planks";
     return registry().registerBlockWithItem(blockID, () -> new Block(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   @Override
-  protected NSHolder<Block, StairBlock> createStairs() {
+  protected NSBlockItemHolder<StairBlock> createStairs() {
     String blockID = getName() + "_stairs";
     return registry().registerBlockWithItem(blockID, () -> new StairBlock(getBase().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   @Override
-  protected NSHolder<Block, SlabBlock> createSlab() {
+  protected NSBlockItemHolder<SlabBlock> createSlab() {
     String blockID = getName() + "_slab";
     return registry().registerBlockWithItem(blockID, () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   @Override
-  protected NSHolder<Block, FenceBlock> createFence() {
+  protected NSBlockItemHolder<FenceBlock> createFence() {
     String blockID = getName() + "_fence";
     return registry().registerBlockWithItem(blockID, () -> new FenceBlock(BlockBehaviour.Properties.ofFullCopy(getBase()).sound(getBlockSetType().get().soundType()).mapColor(getTopColor())));
   }
 
   @Override
-  protected NSHolder<Block, FenceGateBlock> createFenceGate() {
+  protected NSBlockItemHolder<FenceGateBlock> createFenceGate() {
     String blockID = getName() + "_fence_gate";
     return registry().registerBlockWithItem(blockID, () -> new FenceGateBlock(getWoodType().get(), BlockBehaviour.Properties.of().mapColor(getBase().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F)));
   }

@@ -6,7 +6,6 @@ import net.hibiscus.natures_spirit.util.NSHolder;
 import net.minecraft.core.component.DataComponentType;
 
 import java.util.List;
-import java.util.function.Supplier;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 

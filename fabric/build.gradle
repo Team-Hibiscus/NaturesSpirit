@@ -63,3 +63,13 @@ loom {
         }
     }
 }
+
+sourceSets {
+    main {
+        resources {
+            srcDirs += [
+                    project(':common').file('src/main/generated')
+            ]
+        }
+    }
+}
