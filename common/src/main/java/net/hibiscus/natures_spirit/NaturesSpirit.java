@@ -19,6 +19,7 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.function.BiConsumer;
 
 import static net.hibiscus.natures_spirit.platform.Services.registry;
 import static net.hibiscus.natures_spirit.platform.services.IRegistryHelper.LEAVES;
@@ -41,6 +42,18 @@ public class NaturesSpirit {
     NSStatTypes.init();
     NSVillagers.init();
     NSWorldGen.init();
+  }
+
+  private static void registerBlockItemAliases(BiConsumer<ResourceLocation, ResourceLocation> consumer) {
+//    consumer.accept(NaturesSpirit.id("wisteria_door"), NaturesSpirit.id("elm_door"));
+  }
+  public static void registerBlockAliases(BiConsumer<ResourceLocation, ResourceLocation> consumer) {
+    registerBlockItemAliases(consumer);
+//    consumer.accept(NaturesSpirit.id("wisteria_door"), NaturesSpirit.id("fir_door"));
+  }
+  public static void registerItemAliases(BiConsumer<ResourceLocation, ResourceLocation> consumer) {
+    registerBlockItemAliases(consumer);
+//    consumer.accept(NaturesSpirit.id("wisteria_door"), NaturesSpirit.id("fir_door"));
   }
 
   public static void commonWork() {

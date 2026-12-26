@@ -44,6 +44,8 @@ public class NSFabric implements ModInitializer {
 
   @Override
   public void onInitialize() {
+    NaturesSpirit.registerBlockAliases(BuiltInRegistries.BLOCK::addAlias);
+    NaturesSpirit.registerItemAliases(BuiltInRegistries.ITEM::addAlias);
     NaturesSpirit.init();
     CONFIG.load();
     packs();

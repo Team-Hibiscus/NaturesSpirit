@@ -1,10 +1,7 @@
 package net.hibiscus.natures_spirit.client;
 
 import net.hibiscus.natures_spirit.NaturesSpirit;
-import net.hibiscus.natures_spirit.client.render.CheeseArrowEntityRenderer;
-import net.hibiscus.natures_spirit.client.render.NSBoatRenderer;
-import net.hibiscus.natures_spirit.client.render.PizzaBlockEntityRenderer;
-import net.hibiscus.natures_spirit.client.render.PizzaToppingModel;
+import net.hibiscus.natures_spirit.client.render.*;
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
 import net.hibiscus.natures_spirit.registration.NSBlocks;
 import net.hibiscus.natures_spirit.registration.NSEntityTypes;
@@ -84,11 +81,17 @@ public class NSClient {
   }
 
   private static void registerLayerDefinitions() {
+
     layer(PIZZA_TOPPING, PizzaToppingModel::getTexturedModelData);
+
     for (NSBoatEntity.Type type : NSBoatEntity.Type.values()) {
       layer(NSBoatRenderer.createBoatModelName(type), BoatModel::createBodyModel);
       layer(NSBoatRenderer.createChestBoatModelName(type), ChestBoatModel::createBodyModel);
     }
+
+    layer(CoconutModel.LAYER_LOCATION, CoconutModel::createBodyLayer);
+    layer(WallCoconutModel.LAYER_LOCATION, CoconutModel::createBodyLayer);
+
   }
 
   public static void registerBlockColors(BiConsumer<BlockColor, Block> consumer) {

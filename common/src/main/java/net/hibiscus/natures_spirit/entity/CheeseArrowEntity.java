@@ -4,11 +4,15 @@ import net.hibiscus.natures_spirit.registration.NSBlocks;
 import net.hibiscus.natures_spirit.registration.NSEntityTypes;
 import net.hibiscus.natures_spirit.registration.NSParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class CheeseArrowEntity extends AbstractArrow {
 
@@ -34,8 +38,13 @@ public class CheeseArrowEntity extends AbstractArrow {
   }
 
   protected void doPostHurtEffects(LivingEntity target) {
+    for (MobEffectInstance instance: target.getActiveEffects()) {
+      target.removeEffect(instance.getEffect());
+      if (instance.getDuration() - 300 > 0) {
+        target.addEffect(new MobEffectInstance(instance.getEffect(), instance.getDuration() - 300, instance.getAmplifier()));
+      }
+    }
     super.doPostHurtEffects(target);
-    target.removeAllEffects();
   }
 
   public void addAdditionalSaveData(CompoundTag nbt) {

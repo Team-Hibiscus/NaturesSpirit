@@ -9,6 +9,7 @@ import net.hibiscus.natures_spirit.util.NSBlockHolder;
 import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
 import net.hibiscus.natures_spirit.util.NSCreativeTabs;
 import net.hibiscus.natures_spirit.util.NSNeoItemGroups;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
@@ -47,6 +48,8 @@ public class NSNeoForge {
 
   public NSNeoForge(IEventBus eventBus) {
     NaturesSpirit.init();
+    NaturesSpirit.registerBlockAliases(BuiltInRegistries.BLOCK::addAlias);
+    NaturesSpirit.registerItemAliases(BuiltInRegistries.ITEM::addAlias);
     NeoForgeRegistryHelper.BLOCKS.register(eventBus);
     NeoForgeRegistryHelper.ITEMS.register(eventBus);
     NeoForgeRegistryHelper.BLOCK_ENTITIES.register(eventBus);
