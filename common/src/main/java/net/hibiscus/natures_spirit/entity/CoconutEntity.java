@@ -1,6 +1,8 @@
 package net.hibiscus.natures_spirit.entity;
 
 
+import net.hibiscus.natures_spirit.registration.NSBlocks;
+import net.hibiscus.natures_spirit.registration.NSEntityTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -8,15 +10,16 @@ import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.Container;
-import net.minecraft.world.Containers;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.*;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.ProfilePublicKey;
+import net.minecraft.world.entity.projectile.ThrownEgg;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
@@ -36,7 +39,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class CoconutEntity extends Entity implements Container, Leashable {
+public class CoconutEntity extends Entity implements Container, Leashable, Attackable {
 
 
   private final SimpleContainer inv = new SimpleContainer(1);
@@ -45,6 +48,7 @@ public class CoconutEntity extends Entity implements Container, Leashable {
     public CoconutEntity(EntityType<?> entityType, Level level) {
         super(entityType, level);
     }
+
 
 
     @Override
@@ -66,6 +70,17 @@ public class CoconutEntity extends Entity implements Container, Leashable {
 
     public SimpleContainer getInv() {
         return this.inv;
+    }
+
+
+    @Override
+    public InteractionResult interact(Player player, InteractionHand hand) {
+        if(player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND){
+            this.kill();
+            player.addItem(new ItemStack(NSBlocks.COCONUT_BLOCK.asItem(), 1));
+        }
+
+        return super.interact(player, hand);
     }
 
     @Override
@@ -223,8 +238,28 @@ public class CoconutEntity extends Entity implements Container, Leashable {
   @Override
   public void onExplosionHit(@Nullable Entity entity) {
     if (entity != null) {
-//      this.setDeltaMovement(this.getDeltaMovement().add(entity.getDeltaMovement().scale(1)));
+//      this.setDeltaMovement(this.getDeltaMovement().add(entity.getDeltaMovement().scale(1).reverse()));
     }
     super.onExplosionHit(entity);
   }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!this.level().isClientSide()){
+            if (source.getDirectEntity() != null) {
+                Entity directEntity = source.getDirectEntity();
+                this.setDeltaMovement(this.getDeltaMovement().add(new Vec3(this.getX() - directEntity.getX(), (directEntity.isCrouching() ? 0 : this.getY() - directEntity.getY()), this.getZ() - directEntity.getZ()).normalize().scale(0.5F * Math.pow(amount, 0.25F) * (directEntity.isCrouching() ? 0.25 : 1 ) )));
+                if(directEntity.isCrouching()){
+                    this.setDeltaMovement(this.getDeltaMovement().add(new Vec3(0,0.625*Math.pow(amount,0.25),0)));
+                }
+
+            }
+        }
+        return super.hurt(source, amount);
+    }
+
+    @Override
+    public @Nullable LivingEntity getLastAttacker() {
+        return null;
+    }
 }
