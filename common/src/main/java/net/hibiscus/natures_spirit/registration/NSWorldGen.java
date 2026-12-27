@@ -35,6 +35,7 @@ public class NSWorldGen {
   public static final NSHolder<TrunkPlacerType<?>, TrunkPlacerType<SaxaulTrunkPlacer>> SAXAUL_TRUNK_PLACER = registry().registerTrunkPlacer("saxaul_trunk_placer", () -> new TrunkPlacerType(SaxaulTrunkPlacer.CODEC));
   public static final NSHolder<TrunkPlacerType<?>, TrunkPlacerType<GhafTrunkPlacer>> GHAF_TRUNK_PLACER = registry().registerTrunkPlacer("ghaf_trunk_placer", () -> new TrunkPlacerType(GhafTrunkPlacer.CODEC));
   public static final NSHolder<TrunkPlacerType<?>, TrunkPlacerType<MapleTrunkPlacer>> MAPLE_TRUNK_PLACER = registry().registerTrunkPlacer("maple_trunk_placer", () -> new TrunkPlacerType(MapleTrunkPlacer.CODEC));
+  public static final NSHolder<TrunkPlacerType<?>, TrunkPlacerType<DeodarTrunkPlacer>> DEORDAR_TRUNK_PLACER = registry().registerTrunkPlacer("deodar_trunk_placer", () -> new TrunkPlacerType(DeodarTrunkPlacer.CODEC));
   public static final NSHolder<TrunkPlacerType<?>, TrunkPlacerType<MahoganyTrunkPlacer>> MAHOGANY_TRUNK_PLACER = registry().registerTrunkPlacer("mahogany_trunk_placer", () -> new TrunkPlacerType(MahoganyTrunkPlacer.CODEC));
   public static final NSHolder<TrunkPlacerType<?>, TrunkPlacerType<CoconutTrunkPlacer>> COCONUT_TRUNK_PLACER = registry().registerTrunkPlacer("coconut_trunk_placer", () -> new TrunkPlacerType(CoconutTrunkPlacer.CODEC));
   public static final NSHolder<TrunkPlacerType<?>, TrunkPlacerType<RedwoodTrunkPlacer>> REDWOOD_TRUNK_PLACER = registry().registerTrunkPlacer("redwood_trunk_placer", () -> new TrunkPlacerType(RedwoodTrunkPlacer.CODEC));
