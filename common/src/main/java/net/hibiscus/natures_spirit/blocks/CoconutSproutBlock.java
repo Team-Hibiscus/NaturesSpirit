@@ -47,9 +47,6 @@ public class CoconutSproutBlock extends HorizontalDirectionalBlock implements Bo
     public static final IntegerProperty AGE;
 
 
-
-
-
     public CoconutSproutBlock(Properties properties) {
         super(properties);
         this.registerDefaultState((BlockState)((BlockState)((BlockState)this.stateDefinition.any()).setValue(FACING, Direction.NORTH)).setValue(AGE, 0));

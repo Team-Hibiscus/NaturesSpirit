@@ -7,6 +7,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
@@ -20,6 +22,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.ProfilePublicKey;
 import net.minecraft.world.entity.projectile.ThrownEgg;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
@@ -39,9 +42,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class CoconutEntity extends Entity implements Container, Leashable, Attackable {
-
-
+public class CoconutEntity extends Entity implements Container, Leashable {
+    public static final EntityDataAccessor<Boolean> DATA_ID_MILKED;
   private final SimpleContainer inv = new SimpleContainer(1);
   private Leashable.LeashData leashData;
 
@@ -50,10 +52,9 @@ public class CoconutEntity extends Entity implements Container, Leashable, Attac
     }
 
 
-
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-
+        builder.define(DATA_ID_MILKED,false);
     }
 
     @Override
@@ -73,11 +74,19 @@ public class CoconutEntity extends Entity implements Container, Leashable, Attac
     }
 
 
+
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if(player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND){
-            this.kill();
-            player.addItem(new ItemStack(NSBlocks.COCONUT_BLOCK.asItem(), 1));
+        if(!this.level().isClientSide()) {
+            if(player.getItemInHand(hand).is(Items.BONE_MEAL)) {
+                this.kill();
+                this.level().setBlockAndUpdate(BlockPos.containing(this.position()), NSBlocks.COCONUT_TREE_SET.getSapling().get().defaultBlockState());
+            } else if (player.getItemInHand(hand).is(Items.BUCKET)){
+                //replace item with milk bucket
+            } else if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
+                this.kill();
+                player.addItem(new ItemStack(NSBlocks.COCONUT_BLOCK.asItem(), 1));
+            }
         }
 
         return super.interact(player, hand);
@@ -258,8 +267,7 @@ public class CoconutEntity extends Entity implements Container, Leashable, Attac
         return super.hurt(source, amount);
     }
 
-    @Override
-    public @Nullable LivingEntity getLastAttacker() {
-        return null;
+    static {
+        DATA_ID_MILKED = SynchedEntityData.defineId(CoconutEntity.class, EntityDataSerializers.BOOLEAN);
     }
 }
