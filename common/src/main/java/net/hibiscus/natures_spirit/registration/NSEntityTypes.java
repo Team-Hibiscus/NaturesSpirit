@@ -19,6 +19,6 @@ public class NSEntityTypes {
   private static final EntityType.Builder<CheeseArrowEntity> CHEESE_ARROW_ENTITY_BUILDER = EntityType.Builder.of(CheeseArrowEntity::new, MobCategory.MISC);
   public static final NSHolder<EntityType<?>, EntityType<CheeseArrowEntity>> CHEESE_ARROW = registry().registerEntity("cheese_arrow", () -> CHEESE_ARROW_ENTITY_BUILDER.sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("cheese_arrow"));
 
-  public static final NSHolder<EntityType<?>, EntityType<CoconutEntity>> COCONUT = registry().registerEntity("coconut",() -> EntityType.Builder.of(CoconutEntity::new, MobCategory.MISC).sized(3.0F,3.0F).build("coconut"));
+  public static final NSHolder<EntityType<?>, EntityType<CoconutEntity>> COCONUT = registry().registerEntity("coconut",() -> EntityType.Builder.of(CoconutEntity::new, MobCategory.MISC).sized(.625F,.625F).build("coconut"));
   public static void init() {}
 }

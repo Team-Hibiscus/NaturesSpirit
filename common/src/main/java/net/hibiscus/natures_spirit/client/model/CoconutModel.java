@@ -24,7 +24,11 @@ public class CoconutModel extends EntityModel<CoconutEntity> {
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition bb_main = partdefinition.addOrReplaceChild("bb_main", CubeListBuilder.create().texOffs(0, 0).addBox(-6.0F, -10.0F, -5.0F, 10.0F, 10.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+		PartDefinition bb_main = partdefinition.addOrReplaceChild("bb_main",
+        CubeListBuilder.create().texOffs(0, 0)
+            .addBox(-5.0F, 0, -5.0F, 10.0F, 10.0F, 10.0F,
+                new CubeDeformation(0.0F)),
+        PartPose.offsetAndRotation(0.0F, 0, 0.0F, 0, 0, 0));
 
 		return LayerDefinition.create(meshdefinition, 64, 64);
 	}
