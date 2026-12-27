@@ -2,6 +2,7 @@ package net.hibiscus.natures_spirit.registration;
 
 
 import net.hibiscus.natures_spirit.entity.CheeseArrowEntity;
+import net.hibiscus.natures_spirit.entity.CoconutEntity;
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
 import net.hibiscus.natures_spirit.entity.NSChestBoatEntity;
 import net.hibiscus.natures_spirit.util.NSHolder;
@@ -17,5 +18,7 @@ public class NSEntityTypes {
   public static final NSHolder<EntityType<?>, EntityType<NSChestBoatEntity>> NS_CHEST_BOAT = registry().registerEntity("ns_chest_boat", () -> EntityType.Builder.<NSChestBoatEntity>of(NSChestBoatEntity::new, MobCategory.MISC).sized(1.375f, 0.5625f).build("ns_chest_boat"));
   private static final EntityType.Builder<CheeseArrowEntity> CHEESE_ARROW_ENTITY_BUILDER = EntityType.Builder.of(CheeseArrowEntity::new, MobCategory.MISC);
   public static final NSHolder<EntityType<?>, EntityType<CheeseArrowEntity>> CHEESE_ARROW = registry().registerEntity("cheese_arrow", () -> CHEESE_ARROW_ENTITY_BUILDER.sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("cheese_arrow"));
+
+  public static final NSHolder<EntityType<?>, EntityType<CoconutEntity>> COCONUT = registry().registerEntity("coconut",() -> EntityType.Builder.of(CoconutEntity::new, MobCategory.MISC).sized(3.0F,3.0F).build("coconut"));
   public static void init() {}
 }

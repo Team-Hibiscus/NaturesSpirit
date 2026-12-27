@@ -4,6 +4,7 @@ package net.hibiscus.natures_spirit.client.model;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hibiscus.natures_spirit.NaturesSpirit;
+import net.hibiscus.natures_spirit.entity.WallCoconutEntity;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;

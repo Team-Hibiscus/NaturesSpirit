@@ -82,8 +82,8 @@ public class NSClient {
     entityRenderer(NSEntityTypes.NS_BOAT, context -> new NSBoatRenderer(context, false));
     entityRenderer(NSEntityTypes.NS_CHEST_BOAT, context -> new NSBoatRenderer(context, true));
 
-    entityRenderer(NSEntityTypes.COCONUT, context -> CoconutRenderer::new);
-    entityRenderer(NSEntityTypes.WALL_COCONUT, context -> WallCoconutRenderer::new);
+    entityRenderer(NSEntityTypes.COCONUT, CoconutRenderer::new);
+    //entityRenderer(NSEntityTypes.WALL_COCONUT, context -> WallCoconutRenderer::new);
   }
 
   private static void registerLayerDefinitions() {
