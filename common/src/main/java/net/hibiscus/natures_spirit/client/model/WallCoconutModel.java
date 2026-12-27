@@ -1,4 +1,4 @@
-package net.hibiscus.natures_spirit.client.render;
+package net.hibiscus.natures_spirit.client.model;
 
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -10,7 +10,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
-public class WallCoconutModel<T extends WallCoconutEntity> extends EntityModel<T> {
+public class WallCoconutModel extends EntityModel<WallCoconutEntity> {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(NaturesSpirit.id("wall_coconut"), "main");
 	private final ModelPart bb_main;

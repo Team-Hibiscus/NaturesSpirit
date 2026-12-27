@@ -1,4 +1,4 @@
-package net.hibiscus.natures_spirit.client.render;
+package net.hibiscus.natures_spirit.client.model;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
