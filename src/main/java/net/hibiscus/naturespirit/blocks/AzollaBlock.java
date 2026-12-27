@@ -31,16 +31,13 @@ public class AzollaBlock extends PinkPetalsBlock {
   }
 
   @Override
-  public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-    if (!state.canSurvive(world, pos)) {
-      world.destroyBlock(pos, true);
-    }
-  }
-
-  @Override
   protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos) {
     FluidState fluidStateUp = world.getFluidState(pos.above());
     return fluidStateUp.isEmpty() && (super.mayPlaceOn(floor, world, pos) || floor.is(Blocks.FARMLAND) || isWater(world, pos));
+  }
+
+  private boolean isWater(BlockGetter world, BlockPos pos) {
+    return world.getFluidState(pos).isSourceOfType(Fluids.WATER);
   }
 
   @Override
@@ -55,12 +52,15 @@ public class AzollaBlock extends PinkPetalsBlock {
   }
 
   @Override
-  public boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
-    return true;
+  public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+    if (!state.canSurvive(world, pos)) {
+      world.destroyBlock(pos, true);
+    }
   }
 
-  private boolean isWater(BlockGetter world, BlockPos pos) {
-    return world.getFluidState(pos).isSourceOfType(Fluids.WATER);
+  @Override
+  public boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
+    return true;
   }
 
   @Override

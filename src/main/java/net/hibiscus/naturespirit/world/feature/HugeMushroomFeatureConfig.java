@@ -35,8 +35,7 @@ public class HugeMushroomFeatureConfig implements FeatureConfiguration {
   public final int firstRandomHeight;
   public final int secondRandomHeight;
 
-  public HugeMushroomFeatureConfig(BlockStateProvider capProvider, BlockStateProvider stemProvider, int foliageRadius, int baseHeight, int firstRandomHeight,
-      int secondRandomHeight) {
+  public HugeMushroomFeatureConfig(BlockStateProvider capProvider, BlockStateProvider stemProvider, int foliageRadius, int baseHeight, int firstRandomHeight, int secondRandomHeight) {
     this.capProvider = capProvider;
     this.stemProvider = stemProvider;
     this.foliageRadius = foliageRadius;

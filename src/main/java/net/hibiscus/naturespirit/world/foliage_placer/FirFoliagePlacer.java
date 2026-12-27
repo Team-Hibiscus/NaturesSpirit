@@ -30,8 +30,7 @@ public class FirFoliagePlacer extends FoliagePlacer {
     return NSWorldGen.FIR_FOLIAGE_PLACER_TYPE.get();
   }
 
-  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius,
-      int offset) {
+  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
     BlockPos blockPos = treeNode.pos();
     BlockPos.MutableBlockPos mutable = blockPos.mutable();
     boolean nextBoolean = random.nextBoolean();
@@ -173,6 +172,14 @@ public class FirFoliagePlacer extends FoliagePlacer {
 
   }
 
+  public int foliageHeight(RandomSource random, int trunkHeight, TreeConfiguration config) {
+    return Math.max(8, trunkHeight - this.trunkHeight.sample(random));
+  }
+
+  protected boolean shouldSkipLocation(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
+    return dx == radius && dz == radius && radius > 0;
+  }
+
   protected void placeLeavesRow(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, BlockPos centerPos, int radius, int y, boolean giantTrunk) {
     int i = giantTrunk ? 1 : 0;
     BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
@@ -186,14 +193,5 @@ public class FirFoliagePlacer extends FoliagePlacer {
       }
     }
 
-  }
-
-
-  public int foliageHeight(RandomSource random, int trunkHeight, TreeConfiguration config) {
-    return Math.max(8, trunkHeight - this.trunkHeight.sample(random));
-  }
-
-  protected boolean shouldSkipLocation(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
-    return dx == radius && dz == radius && radius > 0;
   }
 }

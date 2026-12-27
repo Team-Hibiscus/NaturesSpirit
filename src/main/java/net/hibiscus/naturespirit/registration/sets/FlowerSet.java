@@ -4,7 +4,6 @@ import net.hibiscus.naturespirit.blocks.LargeFlowerBlock;
 import net.hibiscus.naturespirit.blocks.MidFlowerBlock;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -31,6 +30,34 @@ public class FlowerSet {
     this.registerFlower();
   }
 
+  private void registerFlower() {
+    if (isTall()) {
+      flowerBlock = registerTallPlantBlock(name, () -> new TallFlowerBlock(BlockBehaviour.Properties.of().noCollission().instabreak().sound(SoundType.GRASS).ignitedByLava().offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+
+    } else if (preset == FlowerPreset.BIG_SMALL) {
+      flowerBlock = registerTransparentBlock(name, () -> new LargeFlowerBlock(statusEffect, 7, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+    } else if (preset == FlowerPreset.SMALL) {
+      flowerBlock = registerTransparentBlock(name, () -> new FlowerBlock(statusEffect, 7, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+    } else if (preset == FlowerPreset.MID_SMALL) {
+      flowerBlock = registerTransparentBlock(name, () -> new MidFlowerBlock(statusEffect, 7, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+    }
+    if (hasFlowerPot()) {
+      pottedFlowerBlock = registerTransparentBlockWithoutItem("potted_" + name, () -> new FlowerPotBlock((() -> (FlowerPotBlock) Blocks.FLOWER_POT), flowerBlock, BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)));
+    }
+  }
+
+  public boolean isTall() {
+    return getPreset() == FlowerPreset.TALL || getPreset() == FlowerPreset.BIG_TALL;
+  }
+
+  public boolean hasFlowerPot() {
+    return getPreset() == FlowerPreset.SMALL || getPreset() == FlowerPreset.BIG_SMALL || getPreset() == FlowerPreset.MID_SMALL;
+  }
+
+  public FlowerPreset getPreset() {
+    return preset;
+  }
+
   public FlowerSet(String name, Item dyeColor, FlowerPreset preset) {
     this.name = name;
     this.dyeColor = dyeColor;
@@ -55,50 +82,6 @@ public class FlowerSet {
     this.registerFlower();
   }
 
-  private void registerFlower() {
-    if (isTall()) {
-      flowerBlock = registerTallPlantBlock(name, () -> new TallFlowerBlock(BlockBehaviour.Properties.of()
-              .noCollission()
-              .instabreak()
-              .sound(SoundType.GRASS)
-              .ignitedByLava()
-              .offsetType(BlockBehaviour.OffsetType.XZ)
-              .pushReaction(PushReaction.DESTROY))
-      );
-
-    } else if (preset == FlowerPreset.BIG_SMALL) {
-      flowerBlock = registerTransparentBlock(name, () -> new LargeFlowerBlock(statusEffect, 7, BlockBehaviour.Properties.of()
-              .mapColor(MapColor.PLANT)
-              .noCollission()
-              .instabreak()
-              .sound(SoundType.GRASS)
-              .offsetType(BlockBehaviour.OffsetType.XZ)
-              .pushReaction(PushReaction.DESTROY)
-      ));
-    } else if (preset == FlowerPreset.SMALL) {
-      flowerBlock = registerTransparentBlock(name, () -> new FlowerBlock(statusEffect, 7, BlockBehaviour.Properties.of()
-              .mapColor(MapColor.PLANT)
-              .noCollission()
-              .instabreak()
-              .sound(SoundType.GRASS)
-              .offsetType(BlockBehaviour.OffsetType.XZ)
-              .pushReaction(PushReaction.DESTROY)
-      ));
-    } else if (preset == FlowerPreset.MID_SMALL) {
-      flowerBlock = registerTransparentBlock(name, () -> new MidFlowerBlock(statusEffect, 7, BlockBehaviour.Properties.of()
-              .mapColor(MapColor.PLANT)
-              .noCollission()
-              .instabreak()
-              .sound(SoundType.GRASS)
-              .offsetType(BlockBehaviour.OffsetType.XZ)
-              .pushReaction(PushReaction.DESTROY)
-      ));
-    }
-    if (hasFlowerPot()) {
-      pottedFlowerBlock = registerTransparentBlockWithoutItem("potted_" + name, () -> new FlowerPotBlock( (() -> (FlowerPotBlock) Blocks.FLOWER_POT), flowerBlock, BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)));
-    }
-  }
-
   public int getDyeNumber() {
     switch (preset) {
       case TALL, BIG_SMALL -> {
@@ -111,18 +94,6 @@ public class FlowerSet {
         return 1;
       }
     }
-  }
-
-  public FlowerPreset getPreset() {
-    return preset;
-  }
-
-  public boolean hasFlowerPot() {
-    return getPreset() == FlowerPreset.SMALL || getPreset() == FlowerPreset.BIG_SMALL || getPreset() == FlowerPreset.MID_SMALL;
-  }
-
-  public boolean isTall() {
-    return getPreset() == FlowerPreset.TALL || getPreset() == FlowerPreset.BIG_TALL;
   }
 
   public Item getDyeColor() {
@@ -142,9 +113,6 @@ public class FlowerSet {
   }
 
   public enum FlowerPreset {
-    SMALL, MID_SMALL,
-    TALL,
-    BIG_SMALL,
-    BIG_TALL
+    SMALL, MID_SMALL, TALL, BIG_SMALL, BIG_TALL
   }
 }

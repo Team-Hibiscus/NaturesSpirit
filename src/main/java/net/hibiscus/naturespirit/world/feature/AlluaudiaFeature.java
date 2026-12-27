@@ -23,14 +23,6 @@ public class AlluaudiaFeature extends Feature<NoneFeatureConfiguration> {
     super(codec);
   }
 
-  public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-    WorldGenLevel structureWorldAccess = context.level();
-    BlockPos blockPos = context.origin();
-    RandomSource random = context.random();
-    generate2(structureWorldAccess, blockPos, random, blockPos, 6, 0);
-    return true;
-  }
-
   private static boolean isSurroundedByAir(LevelReader world, BlockPos pos, @Nullable Direction exceptDirection) {
     Iterator var3 = Direction.Plane.HORIZONTAL.iterator();
 
@@ -80,19 +72,13 @@ public class AlluaudiaFeature extends Feature<NoneFeatureConfiguration> {
 
           world.setBlock(blockPos2, branchingTrunkBlock.withHorizontalConnectingProperties(world, blockPos2), Block.UPDATE_CLIENTS);
 
-          world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(),
-              branchingTrunkBlock.withConnectionPropertiesVertical(world, blockPos2.relative(direction.getClockWise(), 1).above()), Block.UPDATE_CLIENTS);
-          world.setBlock(blockPos2.relative(direction.getClockWise(), 1),
-              branchingTrunkBlock.withConnectionPropertiesVertical(world, blockPos2.relative(direction.getClockWise(), 1)), Block.UPDATE_CLIENTS);
-          world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(2),
-              branchingTrunkBlock.withConnectionPropertiesVertical(world, blockPos2.relative(direction.getClockWise(), 1).above(2)), Block.UPDATE_CLIENTS);
-          world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(),
-              branchingTrunkBlock.withConnectionPropertiesVertical(world, blockPos2.relative(direction.getClockWise(), 1).above()), Block.UPDATE_CLIENTS);
+          world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(), branchingTrunkBlock.withConnectionPropertiesVertical(world, blockPos2.relative(direction.getClockWise(), 1).above()), Block.UPDATE_CLIENTS);
+          world.setBlock(blockPos2.relative(direction.getClockWise(), 1), branchingTrunkBlock.withConnectionPropertiesVertical(world, blockPos2.relative(direction.getClockWise(), 1)), Block.UPDATE_CLIENTS);
+          world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(2), branchingTrunkBlock.withConnectionPropertiesVertical(world, blockPos2.relative(direction.getClockWise(), 1).above(2)), Block.UPDATE_CLIENTS);
+          world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(), branchingTrunkBlock.withConnectionPropertiesVertical(world, blockPos2.relative(direction.getClockWise(), 1).above()), Block.UPDATE_CLIENTS);
           world.setBlock(blockPos2, branchingTrunkBlock.withConnectionProperties(world, blockPos2), Block.UPDATE_CLIENTS);
-          world.setBlock(blockPos2.relative(direction.getOpposite()), branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getOpposite())),
-              Block.UPDATE_CLIENTS);
-          world.setBlock(blockPos2.relative(direction.getClockWise(), 1),
-              branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise(), 1)), Block.UPDATE_CLIENTS);
+          world.setBlock(blockPos2.relative(direction.getOpposite()), branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getOpposite())), Block.UPDATE_CLIENTS);
+          world.setBlock(blockPos2.relative(direction.getClockWise(), 1), branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise(), 1)), Block.UPDATE_CLIENTS);
           world.setBlock(blockPos2, branchingTrunkBlock.withHorizontalConnectingProperties(world, blockPos2), Block.UPDATE_CLIENTS);
 
           generate2(world, pos.above(n + 1), random, rootPos, size, layer + 1);
@@ -114,15 +100,11 @@ public class AlluaudiaFeature extends Feature<NoneFeatureConfiguration> {
 //                  world.setBlockState(blockPos2.up(1), branchingTrunkBlock.withConnectionProperties(world, blockPos2.up(1)), Block.NOTIFY_LISTENERS);
 //
           if (random.nextBoolean()) {
-            world.setBlock(blockPos2.relative(direction.getClockWise()).relative(direction).above(),
-                branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise()).relative(direction).above()), Block.UPDATE_CLIENTS);
-            world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(),
-                branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise(), 1).above()), Block.UPDATE_CLIENTS);
+            world.setBlock(blockPos2.relative(direction.getClockWise()).relative(direction).above(), branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise()).relative(direction).above()), Block.UPDATE_CLIENTS);
+            world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(), branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise(), 1).above()), Block.UPDATE_CLIENTS);
           } else {
-            world.setBlock(blockPos2.relative(direction.getClockWise(), 2).above(),
-                branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise(), 2).above()), Block.UPDATE_CLIENTS);
-            world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(),
-                branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise(), 1).above()), Block.UPDATE_CLIENTS);
+            world.setBlock(blockPos2.relative(direction.getClockWise(), 2).above(), branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise(), 2).above()), Block.UPDATE_CLIENTS);
+            world.setBlock(blockPos2.relative(direction.getClockWise(), 1).above(), branchingTrunkBlock.withConnectionProperties(world, blockPos2.relative(direction.getClockWise(), 1).above()), Block.UPDATE_CLIENTS);
           }
 //               }
         }
@@ -139,5 +121,13 @@ public class AlluaudiaFeature extends Feature<NoneFeatureConfiguration> {
 //         }
 //      }
 
+  }
+
+  public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+    WorldGenLevel structureWorldAccess = context.level();
+    BlockPos blockPos = context.origin();
+    RandomSource random = context.random();
+    generate2(structureWorldAccess, blockPos, random, blockPos, 6, 0);
+    return true;
   }
 }

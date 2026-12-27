@@ -13,10 +13,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
-
-import static net.hibiscus.naturespirit.NatureSpirit.MOD_ID;
 
 public class PizzaBlockEntityRenderer implements BlockEntityRenderer<PizzaBlockEntity> {
 
@@ -39,8 +36,7 @@ public class PizzaBlockEntityRenderer implements BlockEntityRenderer<PizzaBlockE
         default -> model = pizzaToppingModel.slice3;
       }
       for (PizzaToppingVariant pizzaToppingVariant : entity.toppings) {
-        VertexConsumer vertexConsumer = new Material(TextureAtlas.LOCATION_BLOCKS, pizzaToppingVariant.texturePath()).buffer(vertexConsumers,
-                RenderType::entityCutout);
+        VertexConsumer vertexConsumer = new Material(TextureAtlas.LOCATION_BLOCKS, pizzaToppingVariant.texturePath()).buffer(vertexConsumers, RenderType::entityCutout);
         model.render(matrices, vertexConsumer, light, overlay, -1);
       }
     }

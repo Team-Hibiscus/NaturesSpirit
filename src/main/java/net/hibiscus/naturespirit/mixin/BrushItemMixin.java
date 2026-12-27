@@ -30,8 +30,7 @@ public class BrushItemMixin {
   public long naturespirit$nextDustTime = 0;
 
   @Inject(method = "onUseTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;"))
-  private void injectCalciteClusterBrushing(Level world, LivingEntity user, ItemStack stack, int remainingUseTicks, CallbackInfo ci, @Local BlockState blockState, @Local BlockPos blockPos, @Local BlockHitResult blockHitResult, @Local
-      Player playerEntity) {
+  private void injectCalciteClusterBrushing(Level world, LivingEntity user, ItemStack stack, int remainingUseTicks, CallbackInfo ci, @Local BlockState blockState, @Local BlockPos blockPos, @Local BlockHitResult blockHitResult, @Local Player playerEntity) {
     if (blockState.is(NSBlocks.SMALL_CALCITE_BUD.get()) || blockState.is(NSBlocks.LARGE_CALCITE_BUD.get()) || blockState.is(NSBlocks.CALCITE_CLUSTER.get())) {
 
       if (world.getGameTime() > naturespirit$nextDustTime) {
@@ -40,9 +39,12 @@ public class BrushItemMixin {
         itemEntity.setDeltaMovement(Vec3.ZERO);
         world.addFreshEntity(itemEntity);
         if (world.getRandom().nextFloat() < .3) {
-          if (blockState.is(NSBlocks.SMALL_CALCITE_BUD.get())) world.setBlockAndUpdate(blockPos, blockState.getFluidState().createLegacyBlock());
-          if (blockState.is(NSBlocks.LARGE_CALCITE_BUD.get())) world.setBlockAndUpdate(blockPos, NSBlocks.SMALL_CALCITE_BUD.get().withPropertiesOf(blockState));
-          if (blockState.is(NSBlocks.CALCITE_CLUSTER.get())) world.setBlockAndUpdate(blockPos, NSBlocks.LARGE_CALCITE_BUD.get().withPropertiesOf(blockState));
+          if (blockState.is(NSBlocks.SMALL_CALCITE_BUD.get()))
+            world.setBlockAndUpdate(blockPos, blockState.getFluidState().createLegacyBlock());
+          if (blockState.is(NSBlocks.LARGE_CALCITE_BUD.get()))
+            world.setBlockAndUpdate(blockPos, NSBlocks.SMALL_CALCITE_BUD.get().withPropertiesOf(blockState));
+          if (blockState.is(NSBlocks.CALCITE_CLUSTER.get()))
+            world.setBlockAndUpdate(blockPos, NSBlocks.LARGE_CALCITE_BUD.get().withPropertiesOf(blockState));
           EquipmentSlot equipmentSlot = stack.equals(playerEntity.getItemBySlot(EquipmentSlot.OFFHAND)) ? EquipmentSlot.OFFHAND : EquipmentSlot.MAINHAND;
           stack.hurtAndBreak(1, user, equipmentSlot);
         }
@@ -56,7 +58,7 @@ public class BrushItemMixin {
     double e = 1.0 - d;
     double f = d / 2.0;
     double g = (double) blockPos.getX() + 0.5 * e + f;
-    double h = (double) blockPos.getY() + 0.25 + (double)(EntityType.ITEM.getHeight() / 2.0F);
+    double h = (double) blockPos.getY() + 0.25 + (double) (EntityType.ITEM.getHeight() / 2.0F);
     double i = (double) blockPos.getZ() + 0.5 * e + f;
     return new ItemEntity(world, g, h, i, new ItemStack(NSBlocks.CHALK_POWDER.get(), world.getRandom().nextIntBetweenInclusive(1, 3)));
   }

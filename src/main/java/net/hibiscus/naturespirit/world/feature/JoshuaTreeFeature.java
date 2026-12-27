@@ -23,13 +23,6 @@ public class JoshuaTreeFeature extends Feature<NoneFeatureConfiguration> {
     super(codec);
   }
 
-  public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-    WorldGenLevel structureWorldAccess = context.level();
-    BlockPos blockPos = context.origin();
-    RandomSource random = context.random();
-    return generate2(structureWorldAccess, blockPos, random, 0);
-  }
-
   private static boolean isSurroundedByAir(LevelReader world, BlockPos pos, @Nullable Direction exceptDirection) {
     Iterator<Direction> var3 = Direction.Plane.HORIZONTAL.iterator();
 
@@ -46,14 +39,16 @@ public class JoshuaTreeFeature extends Feature<NoneFeatureConfiguration> {
   }
 
   private static boolean generate2(LevelAccessor world, BlockPos pos, RandomSource random, int layer) {
-    BranchingTrunkBlock branchingTrunkBlock = (BranchingTrunkBlock) NSBlocks.JOSHUA.getLog().get();
+    BranchingTrunkBlock branchingTrunkBlock = (BranchingTrunkBlock) NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get();
     int i = random.nextIntBetweenInclusive(1, 3);
-    if (layer == 0) i += 2;
+    if (layer == 0)
+      i += 2;
 
 
     for (int j = 0; j < i; ++j) {
       BlockPos blockPos = pos.above(j + 1);
-      if (!isSurroundedByAir(world, blockPos, Direction.DOWN)) return false;
+      if (!isSurroundedByAir(world, blockPos, Direction.DOWN))
+        return false;
       world.setBlock(blockPos, branchingTrunkBlock.withConnectionProperties(world, blockPos), 2);
       world.setBlock(blockPos.below(), branchingTrunkBlock.withConnectionProperties(world, blockPos.below()), 2);
       world.setBlock(blockPos, branchingTrunkBlock.withConnectionProperties(world, blockPos), 2);
@@ -64,7 +59,8 @@ public class JoshuaTreeFeature extends Feature<NoneFeatureConfiguration> {
 
     if (layer < 2) {
       int k = random.nextIntBetweenInclusive(3, 5);
-      if (layer == 0) ++k;
+      if (layer == 0)
+        ++k;
 
       for (int l = 0; l < k; ++l) {
 
@@ -85,25 +81,24 @@ public class JoshuaTreeFeature extends Feature<NoneFeatureConfiguration> {
 
           if (world.isEmptyBlock(blockPos2.above())) {
 
-            world.setBlock(blockPos2.above(), NSBlocks.JOSHUA.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
-            world.setBlock(blockPos2, ((BranchingTrunkBlock) NSBlocks.JOSHUA.getLog().get()).withConnectionProperties(world, blockPos2), 2);
+            world.setBlock(blockPos2.above(), NSBlocks.JOSHUA_TREE_SET.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
+            world.setBlock(blockPos2, ((BranchingTrunkBlock) NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get()).withConnectionProperties(world, blockPos2), 2);
 
             Direction direction2 = Direction.Plane.HORIZONTAL.getRandomDirection(random);
             if (random.nextFloat() < .65F && world.isEmptyBlock(blockPos2.relative(direction, 1))) {
-              world.setBlock(blockPos2.relative(direction2, 1), NSBlocks.JOSHUA.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
-              world.setBlock(blockPos2, ((BranchingTrunkBlock) NSBlocks.JOSHUA.getLog().get()).withConnectionProperties(world, blockPos2), 2);
+              world.setBlock(blockPos2.relative(direction2, 1), NSBlocks.JOSHUA_TREE_SET.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
+              world.setBlock(blockPos2, ((BranchingTrunkBlock) NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get()).withConnectionProperties(world, blockPos2), 2);
             }
 
-          }
-          else if (world.isEmptyBlock(blockPos2.above(2)) && !world.isEmptyBlock(blockPos2.above())) {
+          } else if (world.isEmptyBlock(blockPos2.above(2)) && !world.isEmptyBlock(blockPos2.above())) {
 
-            world.setBlock(blockPos2.above(2), NSBlocks.JOSHUA.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
-            world.setBlock(blockPos2.above(1), ((BranchingTrunkBlock) NSBlocks.JOSHUA.getLog().get()).withConnectionProperties(world, blockPos2.above()), 2);
+            world.setBlock(blockPos2.above(2), NSBlocks.JOSHUA_TREE_SET.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
+            world.setBlock(blockPos2.above(1), ((BranchingTrunkBlock) NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get()).withConnectionProperties(world, blockPos2.above()), 2);
 
             Direction direction2 = Direction.Plane.HORIZONTAL.getRandomDirection(random);
             if (random.nextFloat() < .65F && world.isEmptyBlock(blockPos2.above().relative(direction, 1))) {
-              world.setBlock(blockPos2.above().relative(direction2, 1), NSBlocks.JOSHUA.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
-              world.setBlock(blockPos2.above(), ((BranchingTrunkBlock) NSBlocks.JOSHUA.getLog().get()).withConnectionProperties(world, blockPos2.above()), 2);
+              world.setBlock(blockPos2.above().relative(direction2, 1), NSBlocks.JOSHUA_TREE_SET.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
+              world.setBlock(blockPos2.above(), ((BranchingTrunkBlock) NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get()).withConnectionProperties(world, blockPos2.above()), 2);
             }
 
           }
@@ -111,13 +106,20 @@ public class JoshuaTreeFeature extends Feature<NoneFeatureConfiguration> {
       }
       return true;
     }
-    world.setBlock(pos.above(i), NSBlocks.JOSHUA.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
-    world.setBlock(pos.above(i - 1), ((BranchingTrunkBlock) NSBlocks.JOSHUA.getLog().get()).withConnectionProperties(world, pos.above(i - 1)), 2);
+    world.setBlock(pos.above(i), NSBlocks.JOSHUA_TREE_SET.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
+    world.setBlock(pos.above(i - 1), ((BranchingTrunkBlock) NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get()).withConnectionProperties(world, pos.above(i - 1)), 2);
     Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(random);
     if (world.isEmptyBlock(pos.above(i - 1).relative(direction, 1))) {
-      world.setBlock(pos.above(i - 1).relative(direction, 1), NSBlocks.JOSHUA.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
-      world.setBlock(pos.above(i - 1), ((BranchingTrunkBlock) NSBlocks.JOSHUA.getLog().get()).withConnectionProperties(world, pos.above(i - 1)), 2);
+      world.setBlock(pos.above(i - 1).relative(direction, 1), NSBlocks.JOSHUA_TREE_SET.getLeaves().get().defaultBlockState().setValue(LeavesBlock.DISTANCE, 1), 2);
+      world.setBlock(pos.above(i - 1), ((BranchingTrunkBlock) NSBlocks.JOSHUA_WOOD_SET.getJoshuaLog().get()).withConnectionProperties(world, pos.above(i - 1)), 2);
     }
     return true;
+  }
+
+  public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+    WorldGenLevel structureWorldAccess = context.level();
+    BlockPos blockPos = context.origin();
+    RandomSource random = context.random();
+    return generate2(structureWorldAccess, blockPos, random, 0);
   }
 }

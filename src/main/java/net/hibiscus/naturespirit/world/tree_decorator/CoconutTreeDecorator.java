@@ -10,13 +10,15 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
+
 import java.util.List;
 
 public class CoconutTreeDecorator extends TreeDecorator {
 
   public static final MapCodec<CoconutTreeDecorator> CODEC = Codec.floatRange(0.0F, 1.0F).fieldOf("probability").xmap(CoconutTreeDecorator::new, (decorator) -> {
-    return decorator.probability;
-  });
+        return decorator.probability;
+      }
+  );
   private final float probability;
 
   public CoconutTreeDecorator(float probability) {
@@ -38,10 +40,7 @@ public class CoconutTreeDecorator extends TreeDecorator {
             Direction direction2 = direction.getOpposite();
             BlockPos blockPos = pos.offset(direction2.getStepX(), 0, direction2.getStepZ());
             if (generator.isAir(blockPos)) {
-              generator.setBlock(blockPos, NSBlocks.COCONUT_BLOCK.get().defaultBlockState().setValue(
-                  CoconutBlock.FACING,
-                  direction.getOpposite()
-              ));
+              generator.setBlock(blockPos, NSBlocks.COCONUT_BLOCK.get().defaultBlockState().setValue(CoconutBlock.FACING, direction.getOpposite()));
             }
           }
         }

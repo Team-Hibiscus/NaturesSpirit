@@ -24,6 +24,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -31,16 +32,36 @@ import java.util.function.Function;
 
 public class MapleTrunkPlacer extends TrunkPlacer {
 
-  private static final Codec<UniformInt> BRANCH_START_OFFSET_FROM_TOP_CODEC;
   public static final MapCodec<MapleTrunkPlacer> CODEC;
+  private static final Codec<UniformInt> BRANCH_START_OFFSET_FROM_TOP_CODEC;
+
+  static {
+    BRANCH_START_OFFSET_FROM_TOP_CODEC = UniformInt.CODEC.codec().validate((branchStartOffsetFromTop) -> {
+      return branchStartOffsetFromTop.getMaxValue() - branchStartOffsetFromTop.getMinValue() < 1 ? DataResult.error(() -> {
+        return "Need at least 2 blocks variation for the branch starts to fit both branches";
+      }) : DataResult.success(branchStartOffsetFromTop);
+    });
+    CODEC = RecordCodecBuilder.mapCodec((instance) -> {
+      return trunkPlacerParts(instance).and(instance.group(IntProvider.codec(1, 5).fieldOf("branch_count").forGetter((trunkPlacer) -> {
+            return trunkPlacer.branchCount;
+          }), IntProvider.codec(1, 16).fieldOf("branch_horizontal_length").forGetter((trunkPlacer) -> {
+            return trunkPlacer.branchHorizontalLength;
+          }), IntProvider.validateCodec(-16, 0, BRANCH_START_OFFSET_FROM_TOP_CODEC).fieldOf("branch_start_offset_from_top").forGetter((trunkPlacer) -> {
+            return trunkPlacer.branchStartOffsetFromTop;
+          }), IntProvider.codec(-16, 16).fieldOf("branch_end_offset_from_top").forGetter((trunkPlacer) -> {
+            return trunkPlacer.branchEndOffsetFromTop;
+          })
+      )).apply(instance, MapleTrunkPlacer::new);
+    });
+  }
+
   private final IntProvider branchCount;
   private final IntProvider branchHorizontalLength;
   private final UniformInt branchStartOffsetFromTop;
   private final UniformInt secondBranchStartOffsetFromTop;
   private final IntProvider branchEndOffsetFromTop;
 
-  public MapleTrunkPlacer(int baseHeight, int firstRandomHeight, int secondRandomHeight, IntProvider branchCount, IntProvider branchHorizontalLength,
-      UniformInt branchStartOffsetFromTop, IntProvider branchEndOffsetFromTop) {
+  public MapleTrunkPlacer(int baseHeight, int firstRandomHeight, int secondRandomHeight, IntProvider branchCount, IntProvider branchHorizontalLength, UniformInt branchStartOffsetFromTop, IntProvider branchEndOffsetFromTop) {
     super(baseHeight, firstRandomHeight, secondRandomHeight);
     this.branchCount = branchCount;
     this.branchHorizontalLength = branchHorizontalLength;
@@ -107,8 +128,7 @@ public class MapleTrunkPlacer extends TrunkPlacer {
     return list;
   }
 
-  private FoliageAttachment generateBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos, TreeConfiguration config,
-      Function<BlockState, BlockState> withAxisFunction, Direction direction, int branchStartOffset, boolean branchBelowHeight, MutableBlockPos mutablePos) {
+  private FoliageAttachment generateBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, int height, BlockPos startPos, TreeConfiguration config, Function<BlockState, BlockState> withAxisFunction, Direction direction, int branchStartOffset, boolean branchBelowHeight, MutableBlockPos mutablePos) {
     mutablePos.set(startPos).move(Direction.UP, branchStartOffset);
     int i = height - 1 + this.branchEndOffsetFromTop.sample(random);
     boolean bl = branchBelowHeight || i < branchStartOffset;
@@ -133,24 +153,5 @@ public class MapleTrunkPlacer extends TrunkPlacer {
       mutablePos.move(bl2 ? direction2 : direction);
       this.placeLog(world, replacer, random, mutablePos, config, bl2 ? Function.identity() : withAxisFunction);
     }
-  }
-
-  static {
-    BRANCH_START_OFFSET_FROM_TOP_CODEC = UniformInt.CODEC.codec().validate((branchStartOffsetFromTop) -> {
-      return branchStartOffsetFromTop.getMaxValue() - branchStartOffsetFromTop.getMinValue() < 1 ? DataResult.error(() -> {
-        return "Need at least 2 blocks variation for the branch starts to fit both branches";
-      }) : DataResult.success(branchStartOffsetFromTop);
-    });
-    CODEC = RecordCodecBuilder.mapCodec((instance) -> {
-      return trunkPlacerParts(instance).and(instance.group(IntProvider.codec(1, 5).fieldOf("branch_count").forGetter((trunkPlacer) -> {
-        return trunkPlacer.branchCount;
-      }), IntProvider.codec(1, 16).fieldOf("branch_horizontal_length").forGetter((trunkPlacer) -> {
-        return trunkPlacer.branchHorizontalLength;
-      }), IntProvider.validateCodec(-16, 0, BRANCH_START_OFFSET_FROM_TOP_CODEC).fieldOf("branch_start_offset_from_top").forGetter((trunkPlacer) -> {
-        return trunkPlacer.branchStartOffsetFromTop;
-      }), IntProvider.codec(-16, 16).fieldOf("branch_end_offset_from_top").forGetter((trunkPlacer) -> {
-        return trunkPlacer.branchEndOffsetFromTop;
-      }))).apply(instance, MapleTrunkPlacer::new);
-    });
   }
 }

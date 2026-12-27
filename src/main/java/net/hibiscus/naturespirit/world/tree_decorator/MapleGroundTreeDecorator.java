@@ -10,11 +10,17 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
+
 import java.util.List;
 
 public class MapleGroundTreeDecorator extends TreeDecorator {
 
   public static final MapCodec<MapleGroundTreeDecorator> CODEC;
+
+  static {
+    CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(BlockStateProvider.CODEC.fieldOf("inner_block").forGetter((treeDecorator) -> treeDecorator.provider), BlockStateProvider.CODEC.fieldOf("outer_block").forGetter((treeDecorator) -> treeDecorator.provider2)).apply(instance, MapleGroundTreeDecorator::new));
+  }
+
   private final BlockStateProvider provider;
   private final BlockStateProvider provider2;
 
@@ -54,21 +60,6 @@ public class MapleGroundTreeDecorator extends TreeDecorator {
 
   }
 
-  private void setColumn(Context generator, BlockPos origin) {
-    for (int i = 2; i >= -3; --i) {
-      BlockPos blockPos = origin.above(i);
-      if (Feature.isGrassOrDirt(generator.level(), blockPos)) {
-        generator.setBlock(blockPos, this.provider.getState(generator.random(), origin));
-        break;
-      }
-
-      if (!generator.isAir(blockPos) && i < 0) {
-        break;
-      }
-    }
-
-  }
-
   private void setColumn2(Context generator, BlockPos origin) {
     for (int i = 2; i >= -3; --i) {
       BlockPos blockPos = origin.above(i);
@@ -89,10 +80,18 @@ public class MapleGroundTreeDecorator extends TreeDecorator {
 
   }
 
-  static {
-    CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-        BlockStateProvider.CODEC.fieldOf("inner_block").forGetter((treeDecorator) -> treeDecorator.provider),
-        BlockStateProvider.CODEC.fieldOf("outer_block").forGetter((treeDecorator) -> treeDecorator.provider2)
-    ).apply(instance, MapleGroundTreeDecorator::new));
+  private void setColumn(Context generator, BlockPos origin) {
+    for (int i = 2; i >= -3; --i) {
+      BlockPos blockPos = origin.above(i);
+      if (Feature.isGrassOrDirt(generator.level(), blockPos)) {
+        generator.setBlock(blockPos, this.provider.getState(generator.random(), origin));
+        break;
+      }
+
+      if (!generator.isAir(blockPos) && i < 0) {
+        break;
+      }
+    }
+
   }
 }

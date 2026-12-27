@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class CheeseArrowEntityRenderer extends ArrowRenderer<CheeseArrowEntity> {
 
-  public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(NatureSpirit.MOD_ID, "textures/entity/projectiles/cheese_arrow.png");
+  public static final ResourceLocation TEXTURE = NatureSpirit.id( "textures/entity/projectiles/cheese_arrow.png");
 
   public CheeseArrowEntityRenderer(EntityRendererProvider.Context context) {
     super(context);

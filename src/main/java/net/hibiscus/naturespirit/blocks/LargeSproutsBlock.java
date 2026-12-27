@@ -21,13 +21,13 @@ public class LargeSproutsBlock extends TallGrassBlock {
   }
 
   @Override
-  public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {
-    return false;
+  public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    return SHAPE;
   }
 
   @Override
-  public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-    return SHAPE;
+  public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {
+    return false;
   }
 
   @Override

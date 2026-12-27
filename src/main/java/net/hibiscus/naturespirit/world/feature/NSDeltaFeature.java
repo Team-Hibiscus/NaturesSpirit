@@ -4,7 +4,6 @@ package net.hibiscus.naturespirit.world.feature;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import net.hibiscus.naturespirit.registration.NSBlocks;
-import net.hibiscus.naturespirit.registration.NSBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.FluidTags;
@@ -18,6 +17,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.DeltaFeatureConfiguration;
 import net.minecraft.world.level.material.Fluids;
+
 import java.util.Iterator;
 
 public class NSDeltaFeature extends Feature<DeltaFeatureConfiguration> {
@@ -28,48 +28,13 @@ public class NSDeltaFeature extends Feature<DeltaFeatureConfiguration> {
   private static final double RIM_SPAWN_CHANCE = 0.9D;
 
   static {
-    CANNOT_REPLACE = ImmutableList.of(
-        Blocks.BEDROCK,
-        Blocks.NETHER_BRICKS,
-        Blocks.NETHER_BRICK_FENCE,
-        Blocks.NETHER_BRICK_STAIRS,
-        Blocks.NETHER_WART,
-        Blocks.CHEST,
-        Blocks.SPAWNER,
-        NSBlocks.WISTERIA.getBlueLeaves().get(),
-        NSBlocks.WISTERIA.getPurpleLeaves().get(),
-        NSBlocks.WISTERIA.getWhiteLeaves().get(),
-        NSBlocks.WISTERIA.getPinkLeaves().get(),
-        NSBlocks.WILLOW.getLeaves().get()
-    );
+    CANNOT_REPLACE = ImmutableList.of(Blocks.BEDROCK, Blocks.NETHER_BRICKS, Blocks.NETHER_BRICK_FENCE, Blocks.NETHER_BRICK_STAIRS, Blocks.NETHER_WART, Blocks.CHEST, Blocks.SPAWNER, NSBlocks.WISTERIA_LEAVES.get(), NSBlocks.BLUE_WISTERIA_TREE_SET.getPartLeaves().get(), NSBlocks.PURPLE_WISTERIA_TREE_SET.getPartLeaves().get(), NSBlocks.WHITE_WISTERIA_TREE_SET.getPartLeaves().get(), NSBlocks.PINK_WISTERIA_TREE_SET.getPartLeaves().get(), NSBlocks.BLUE_WISTERIA_TREE_SET.getLeaves().get(), NSBlocks.PURPLE_WISTERIA_TREE_SET.getLeaves().get(), NSBlocks.WHITE_WISTERIA_TREE_SET.getLeaves().get(), NSBlocks.PINK_WISTERIA_TREE_SET.getLeaves().get(), NSBlocks.WILLOW_TREE_SET.getLeaves().get());
     CAN_REPLACE = ImmutableList.of(Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.GRASS_BLOCK, Blocks.MUD, Blocks.SAND, NSBlocks.PINK_SAND.get());
     DIRECTIONS = Direction.values();
   }
 
   public NSDeltaFeature(Codec<DeltaFeatureConfiguration> codec) {
     super(codec);
-  }
-
-  private static boolean isClear(LevelAccessor level, BlockPos pos, DeltaFeatureConfiguration config) {
-    BlockState blockState = level.getBlockState(pos);
-    if (blockState.is(config.contents().getBlock())) {
-      return false;
-    } else if (CANNOT_REPLACE.contains(blockState.getBlock())) {
-      return false;
-    } else if (CAN_REPLACE.contains(blockState.getBlock()) && !blockState.is(config.contents().getBlock())) {
-
-      for (Direction direction : DIRECTIONS) {
-        boolean bl = level.getBlockState(pos.relative(direction)).isAir();
-        boolean bl2 = !level.getFluidState(pos.relative(direction).below()).is(FluidTags.WATER);
-        if ((bl && direction != Direction.UP && (bl2 || level.getRandom().nextFloat() < .7)) || !bl && direction == Direction.UP) {
-          return false;
-        }
-      }
-
-      return true;
-    } else {
-      return false;
-    }
   }
 
   public boolean place(FeaturePlaceContext<DeltaFeatureConfiguration> context) {
@@ -109,5 +74,27 @@ public class NSDeltaFeature extends Feature<DeltaFeatureConfiguration> {
     }
 
     return bl;
+  }
+
+  private static boolean isClear(LevelAccessor level, BlockPos pos, DeltaFeatureConfiguration config) {
+    BlockState blockState = level.getBlockState(pos);
+    if (blockState.is(config.contents().getBlock())) {
+      return false;
+    } else if (CANNOT_REPLACE.contains(blockState.getBlock())) {
+      return false;
+    } else if (CAN_REPLACE.contains(blockState.getBlock()) && !blockState.is(config.contents().getBlock())) {
+
+      for (Direction direction : DIRECTIONS) {
+        boolean bl = level.getBlockState(pos.relative(direction)).isAir();
+        boolean bl2 = !level.getFluidState(pos.relative(direction).below()).is(FluidTags.WATER);
+        if ((bl && direction != Direction.UP && (bl2 || level.getRandom().nextFloat() < .7)) || !bl && direction == Direction.UP) {
+          return false;
+        }
+      }
+
+      return true;
+    } else {
+      return false;
+    }
   }
 }

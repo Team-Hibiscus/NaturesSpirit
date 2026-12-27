@@ -22,15 +22,14 @@
       "sound": "natures_spirit:music.overworld.arid"
     },
     "sky_color": 7254527,
-    "water_color": 4159204,
-    "water_fog_color": 329011,
+    "water_color": 4445678,
+    "water_fog_color": 270131,
     "grass_color": 14932871,
     "foliage_color": 10399058
   },
   "features": [
     [
-      "natures_spirit:kaolin_layers2",
-      "natures_spirit:chert_cliff"
+      "natures_spirit:kaolin_layers2"
     ],
     [
       "natures_spirit:terracotta_on_yellow_terracotta",

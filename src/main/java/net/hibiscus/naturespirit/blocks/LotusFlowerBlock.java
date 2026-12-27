@@ -37,6 +37,39 @@ public class LotusFlowerBlock extends BushBlock implements BonemealableBlock {
   }
 
   @Override
+  protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos) {
+    FluidState fluidState = world.getFluidState(pos);
+    FluidState fluidState2 = world.getFluidState(pos.above());
+    return ((fluidState.getType() == Fluids.WATER || floor.isFaceSturdy(world, pos, Direction.UP, SupportType.CENTER)) && fluidState2.getType() == Fluids.EMPTY) || floor.is(NSBlocks.LOTUS_STEM.get());
+  }
+
+  @Override
+  public boolean hasAnalogOutputSignal(BlockState state) {
+    return true;
+  }
+
+  @Override
+  public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos) {
+    return getRedstonePower(world, pos);
+  }
+
+  @Override
+  public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    return SHAPE;
+  }
+
+  @Override
+  public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+    super.tick(state, world, pos, random);
+
+    BlockState blockstate = world.getBlockState(pos.below());
+    if (blockstate.is(NSBlocks.LOTUS_STEM.get()) && isEntityAbove(pos, world.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 1.25D, false)) && !isPowered(world, pos)) {
+      world.destroyBlock(pos, false);
+      world.setBlockAndUpdate(pos.below(), this.defaultBlockState());
+    }
+  }
+
+  @Override
   public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity) {
     super.entityInside(state, world, pos, entity);
 
@@ -52,6 +85,16 @@ public class LotusFlowerBlock extends BushBlock implements BonemealableBlock {
 
   }
 
+  private static boolean isEntityAbove(BlockPos pos, @Nullable Entity entity) {
+    if (entity == null) {
+      return false;
+    }
+    return entity.onGround() && entity.position().y > (double) ((float) pos.getY()) && entity.isShiftKeyDown();
+  }
+
+  public boolean isPowered(LevelReader world, BlockPos pos) {
+    return getRedstonePower(world, pos) > 0;
+  }
 
   private int getRedstonePower(LevelReader world, BlockPos pos) {
     BlockPos.MutableBlockPos mutable = pos.mutable();
@@ -68,55 +111,9 @@ public class LotusFlowerBlock extends BushBlock implements BonemealableBlock {
     return 0;
   }
 
-
-  public boolean isPowered(LevelReader world, BlockPos pos) {
-    return getRedstonePower(world, pos) > 0;
-  }
-
-  @Override
-  public boolean hasAnalogOutputSignal(BlockState state) {
-    return true;
-  }
-
-  @Override
-  public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos) {
-    return getRedstonePower(world, pos);
-  }
-
-  @Override
-  public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
-    super.tick(state, world, pos, random);
-
-    BlockState blockstate = world.getBlockState(pos.below());
-    if (blockstate.is(NSBlocks.LOTUS_STEM.get()) && isEntityAbove(pos, world.getNearestPlayer(pos.getX(), pos.getY(), pos.getZ(), 1.25D, false)) && !isPowered(world, pos)) {
-      world.destroyBlock(pos, false);
-      world.setBlockAndUpdate(pos.below(), this.defaultBlockState());
-    }
-  }
-
-  private static boolean isEntityAbove(BlockPos pos, @Nullable Entity entity) {
-    if (entity == null) {
-      return false;
-    }
-    return entity.onGround() && entity.position().y > (double) ((float) pos.getY()) && entity.isShiftKeyDown();
-  }
-
   @Override
   public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state) {
     return new ItemStack(NSBlocks.LOTUS_FLOWER_ITEM.get());
-  }
-
-  @Override
-  public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-    return SHAPE;
-  }
-
-  @Override
-  protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos) {
-    FluidState fluidState = world.getFluidState(pos);
-    FluidState fluidState2 = world.getFluidState(pos.above());
-    return ((fluidState.getType() == Fluids.WATER || floor.isFaceSturdy(world, pos, Direction.UP, SupportType.CENTER)) && fluidState2.getType() == Fluids.EMPTY) || floor.is(
-        NSBlocks.LOTUS_STEM.get());
   }
 
   @Override

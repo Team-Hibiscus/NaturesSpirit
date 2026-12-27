@@ -20,57 +20,6 @@ public class ShiitakeMushroomPlantBlock extends MushroomBlock {
     super(featureKey, settings);
   }
 
-  public static boolean getCompletdCircle(ServerLevel world, BlockPos pos) {
-
-    return isMushroom(pos, world) && isMushroom(pos.west(), world) && isMushroom(pos.west(2), world) && isMushroom(pos.east().north(), world) && isMushroom(pos.east().north(2),
-        world) && isMushroom(pos.east().north(3),
-        world
-    ) && isMushroom(pos.north(4), world) && isMushroom(pos.north(4).west(), world) && isMushroom(pos.north(4).west(2), world) && isMushroom(
-        pos.north(3).west(3),
-        world
-    ) && isMushroom(pos.north(2).west(3), world) && isMushroom(pos.north().west(3), world);
-  }
-
-  public static boolean getCompletedPodzol(ServerLevel world, BlockPos pos) {
-    pos = pos.below();
-    return isPodzol(pos.north(), world) && isPodzol(pos.west().north(), world) && isPodzol(pos.west(2).north(), world) && isPodzol(pos.north(2), world) && isPodzol(
-        pos.west().north(2),
-        world
-    ) && isPodzol(pos.west(2).north(2), world) && isPodzol(pos.north(3), world) && isPodzol(pos.west().north(3), world) && isPodzol(pos.west(2).north(3), world);
-  }
-
-  public static boolean getCompletedCoarseDirt(ServerLevel world, BlockPos pos) {
-    pos = pos.below();
-    return isDirt(pos.north(), world) && isDirt(pos.west().north(), world) && isDirt(pos.west(2).north(), world) && isDirt(pos.north(2), world) && isDirt(pos.west().north(2),
-        world
-    ) && isDirt(pos.west(2).north(2), world) && isDirt(pos.north(3), world) && isDirt(pos.west().north(3), world) && isDirt(pos.west(2).north(3), world);
-  }
-
-  public static boolean isMushroom(BlockPos pos, ServerLevel world) {
-    return world.getBlockState(pos).is(NSBlocks.SHIITAKE_MUSHROOM.get());
-  }
-
-  public static boolean isPodzol(BlockPos pos, ServerLevel world) {
-    return world.getBlockState(pos).is(Blocks.PODZOL) || world.getBlockState(pos).is(BlockTags.DIRT) && (!world.getBlockState(pos).is(Blocks.GRASS_BLOCK)
-        && !world.getBlockState(pos).is(
-        NSBlocks.SANDY_SOIL.get()));
-  }
-
-  public static boolean isDirt(BlockPos pos, ServerLevel world) {
-    return world.getBlockState(pos).is(Blocks.COARSE_DIRT) || world.getBlockState(pos).is(NSBlocks.SANDY_SOIL.get());
-  }
-
-  @Override
-  public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
-    BlockPos blockPos = pos.below();
-    BlockState blockState = world.getBlockState(blockPos);
-    if (blockState.is(NSTags.Blocks.SHIITAKE_MUSHROOM_GROW_BLOCK)) {
-      return true;
-    } else {
-      return world.getRawBrightness(pos, 0) < 14 && this.mayPlaceOn(blockState, world, blockPos);
-    }
-  }
-
   @Override
   public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
     if (random.nextInt(25) == 0) {
@@ -125,5 +74,43 @@ public class ShiitakeMushroomPlantBlock extends MushroomBlock {
       }
     }
 
+  }
+
+  public static boolean getCompletdCircle(ServerLevel world, BlockPos pos) {
+
+    return isMushroom(pos, world) && isMushroom(pos.west(), world) && isMushroom(pos.west(2), world) && isMushroom(pos.east().north(), world) && isMushroom(pos.east().north(2), world) && isMushroom(pos.east().north(3), world) && isMushroom(pos.north(4), world) && isMushroom(pos.north(4).west(), world) && isMushroom(pos.north(4).west(2), world) && isMushroom(pos.north(3).west(3), world) && isMushroom(pos.north(2).west(3), world) && isMushroom(pos.north().west(3), world);
+  }
+
+  public static boolean getCompletedPodzol(ServerLevel world, BlockPos pos) {
+    pos = pos.below();
+    return isPodzol(pos.north(), world) && isPodzol(pos.west().north(), world) && isPodzol(pos.west(2).north(), world) && isPodzol(pos.north(2), world) && isPodzol(pos.west().north(2), world) && isPodzol(pos.west(2).north(2), world) && isPodzol(pos.north(3), world) && isPodzol(pos.west().north(3), world) && isPodzol(pos.west(2).north(3), world);
+  }
+
+  public static boolean getCompletedCoarseDirt(ServerLevel world, BlockPos pos) {
+    pos = pos.below();
+    return isDirt(pos.north(), world) && isDirt(pos.west().north(), world) && isDirt(pos.west(2).north(), world) && isDirt(pos.north(2), world) && isDirt(pos.west().north(2), world) && isDirt(pos.west(2).north(2), world) && isDirt(pos.north(3), world) && isDirt(pos.west().north(3), world) && isDirt(pos.west(2).north(3), world);
+  }
+
+  public static boolean isMushroom(BlockPos pos, ServerLevel world) {
+    return world.getBlockState(pos).is(NSBlocks.SHIITAKE_MUSHROOM.get());
+  }
+
+  public static boolean isPodzol(BlockPos pos, ServerLevel world) {
+    return world.getBlockState(pos).is(Blocks.PODZOL) || world.getBlockState(pos).is(BlockTags.DIRT) && (!world.getBlockState(pos).is(Blocks.GRASS_BLOCK) && !world.getBlockState(pos).is(NSBlocks.SANDY_SOIL.get()));
+  }
+
+  public static boolean isDirt(BlockPos pos, ServerLevel world) {
+    return world.getBlockState(pos).is(Blocks.COARSE_DIRT) || world.getBlockState(pos).is(NSBlocks.SANDY_SOIL.get());
+  }
+
+  @Override
+  public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
+    BlockPos blockPos = pos.below();
+    BlockState blockState = world.getBlockState(blockPos);
+    if (blockState.is(NSTags.Blocks.SHIITAKE_MUSHROOM_GROW_BLOCK)) {
+      return true;
+    } else {
+      return world.getRawBrightness(pos, 0) < 14 && this.mayPlaceOn(blockState, world, blockPos);
+    }
   }
 }

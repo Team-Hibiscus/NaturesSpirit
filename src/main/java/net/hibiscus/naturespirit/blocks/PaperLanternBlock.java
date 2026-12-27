@@ -14,10 +14,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class PaperLanternBlock extends LanternBlock {
 
-  protected static final VoxelShape STANDING_SHAPE = Shapes.or(
-      Block.box(5D, 0D, 5D, 11D, 14D, 11D),
-      Block.box(2D, 2D, 2D, 14D, 12D, 14D)
-  );
+  protected static final VoxelShape STANDING_SHAPE = Shapes.or(Block.box(5D, 0D, 5D, 11D, 14D, 11D), Block.box(2D, 2D, 2D, 14D, 12D, 14D));
 
   public PaperLanternBlock(Properties settings) {
     super(settings);

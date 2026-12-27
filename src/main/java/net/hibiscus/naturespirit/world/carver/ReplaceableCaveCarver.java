@@ -32,49 +32,15 @@ public class ReplaceableCaveCarver extends WorldCarver<ReplaceableCaveCarverConf
     super(codec);
   }
 
-  public boolean isStartChunk(ReplaceableCaveCarverConfig replaceableCaveCarverConfig, RandomSource random) {
-    return random.nextFloat() <= replaceableCaveCarverConfig.probability;
-  }
-
-  public boolean carve(CarvingContext carverContext, ReplaceableCaveCarverConfig replaceableCaveCarverConfig, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> function,
-      RandomSource random, Aquifer aquiferSampler, ChunkPos chunkPos, CarvingMask carvingMask) {
-    int i = SectionPos.sectionToBlockCoord(this.getRange() * 2 - 1);
-    int j = random.nextInt(random.nextInt(random.nextInt(this.getMaxCaveCount()) + 1) + 1);
-
-    for (int k = 0; k < j; ++k) {
-      double d = chunkPos.getBlockX(random.nextInt(16));
-      double e = replaceableCaveCarverConfig.y.sample(random, carverContext);
-      double f = chunkPos.getBlockZ(random.nextInt(16));
-      double g = replaceableCaveCarverConfig.horizontalRadiusMultiplier.sample(random);
-      double h = replaceableCaveCarverConfig.verticalRadiusMultiplier.sample(random);
-      double l = replaceableCaveCarverConfig.floorLevel.sample(random);
-      CarveSkipChecker skipPredicate = (contextx, scaledRelativeX, scaledRelativeY, scaledRelativeZ, y) -> {
-        return isPositionExcluded(scaledRelativeX, scaledRelativeY, scaledRelativeZ, l);
-      };
-      int m = 1;
-      float o;
-      if (random.nextInt(4) == 0) {
-        double n = replaceableCaveCarverConfig.yScale.sample(random);
-        o = 1.0F + random.nextFloat() * 6.0F;
-        this.carveCave(carverContext, replaceableCaveCarverConfig, chunk, function, aquiferSampler, d, e, f, o, n, carvingMask, skipPredicate);
-        m += random.nextInt(4);
-      }
-
-      for (int p = 0; p < m; ++p) {
-        float q = random.nextFloat() * 6.2831855F;
-        o = (random.nextFloat() - 0.5F) / 4.0F;
-        float r = this.getTunnelSystemWidth(random);
-        int s = i - random.nextInt(i / 4);
-        this.carveTunnels(carverContext, replaceableCaveCarverConfig, chunk, function, random.nextLong(), aquiferSampler, d, e, f, g, h, r, q, o, 0, s,
-            this.getTunnelSystemHeightWidthRatio(), carvingMask, skipPredicate);
-      }
+  private static boolean isPositionExcluded(double scaledRelativeX, double scaledRelativeY, double scaledRelativeZ, double floorY) {
+    if (scaledRelativeY <= floorY) {
+      return true;
+    } else {
+      return scaledRelativeX * scaledRelativeX + scaledRelativeY * scaledRelativeY + scaledRelativeZ * scaledRelativeZ >= 1.0;
     }
-
-    return true;
   }
 
-  protected boolean carveBlock(CarvingContext context, ReplaceableCaveCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, CarvingMask mask,
-      BlockPos.MutableBlockPos pos, BlockPos.MutableBlockPos tmp, Aquifer aquiferSampler, MutableBoolean replacedGrassy) {
+  protected boolean carveBlock(CarvingContext context, ReplaceableCaveCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, CarvingMask mask, BlockPos.MutableBlockPos pos, BlockPos.MutableBlockPos tmp, Aquifer aquiferSampler, MutableBoolean replacedGrassy) {
     BlockState blockState = chunk.getBlockState(pos);
     if (blockState.is(Blocks.GRASS_BLOCK) || blockState.is(Blocks.MYCELIUM) || blockState.is(NSBlocks.RED_MOSS_BLOCK.get())) {
       replacedGrassy.setTrue();
@@ -110,6 +76,49 @@ public class ReplaceableCaveCarver extends WorldCarver<ReplaceableCaveCarverConf
     }
   }
 
+  public boolean carve(CarvingContext carverContext, ReplaceableCaveCarverConfig replaceableCaveCarverConfig, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> function, RandomSource random, Aquifer aquiferSampler, ChunkPos chunkPos, CarvingMask carvingMask) {
+    int i = SectionPos.sectionToBlockCoord(this.getRange() * 2 - 1);
+    int j = random.nextInt(random.nextInt(random.nextInt(this.getMaxCaveCount()) + 1) + 1);
+
+    for (int k = 0; k < j; ++k) {
+      double d = chunkPos.getBlockX(random.nextInt(16));
+      double e = replaceableCaveCarverConfig.y.sample(random, carverContext);
+      double f = chunkPos.getBlockZ(random.nextInt(16));
+      double g = replaceableCaveCarverConfig.horizontalRadiusMultiplier.sample(random);
+      double h = replaceableCaveCarverConfig.verticalRadiusMultiplier.sample(random);
+      double l = replaceableCaveCarverConfig.floorLevel.sample(random);
+      CarveSkipChecker skipPredicate = (contextx, scaledRelativeX, scaledRelativeY, scaledRelativeZ, y) -> {
+        return isPositionExcluded(scaledRelativeX, scaledRelativeY, scaledRelativeZ, l);
+      };
+      int m = 1;
+      float o;
+      if (random.nextInt(4) == 0) {
+        double n = replaceableCaveCarverConfig.yScale.sample(random);
+        o = 1.0F + random.nextFloat() * 6.0F;
+        this.carveCave(carverContext, replaceableCaveCarverConfig, chunk, function, aquiferSampler, d, e, f, o, n, carvingMask, skipPredicate);
+        m += random.nextInt(4);
+      }
+
+      for (int p = 0; p < m; ++p) {
+        float q = random.nextFloat() * 6.2831855F;
+        o = (random.nextFloat() - 0.5F) / 4.0F;
+        float r = this.getTunnelSystemWidth(random);
+        int s = i - random.nextInt(i / 4);
+        this.carveTunnels(carverContext, replaceableCaveCarverConfig, chunk, function, random.nextLong(), aquiferSampler, d, e, f, g, h, r, q, o, 0, s, this.getTunnelSystemHeightWidthRatio(), carvingMask, skipPredicate);
+      }
+    }
+
+    return true;
+  }
+
+  public boolean isStartChunk(ReplaceableCaveCarverConfig replaceableCaveCarverConfig, RandomSource random) {
+    return random.nextFloat() <= replaceableCaveCarverConfig.probability;
+  }
+
+  private static boolean isDebugEnabled(CarverConfiguration config) {
+    return config.debugSettings.isDebugMode();
+  }
+
   @Nullable
   private BlockState getState(CarvingContext context, ReplaceableCaveCarverConfig config, BlockPos pos, Aquifer sampler, ChunkAccess chunk) {
     if (pos.getY() <= config.lavaLevel.resolveY(context)) {
@@ -119,8 +128,7 @@ public class ReplaceableCaveCarver extends WorldCarver<ReplaceableCaveCarverConf
       if (blockState == null) {
         return isDebugEnabled(config) ? config.debugSettings.getBarrierState() : Blocks.ICE.defaultBlockState();
       } else {
-        return isDebugEnabled(config) ? getDebugState(config, blockState) : (
-            chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, pos.getX(), pos.getZ()) == pos.getY() ? Blocks.ICE.defaultBlockState() : blockState);
+        return isDebugEnabled(config) ? getDebugState(config, blockState) : (chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, pos.getX(), pos.getZ()) == pos.getY() ? Blocks.ICE.defaultBlockState() : blockState);
       }
     }
   }
@@ -134,10 +142,6 @@ public class ReplaceableCaveCarver extends WorldCarver<ReplaceableCaveCarverConf
     } else {
       return state.is(Blocks.LAVA) ? config.debugSettings.getLavaState() : state;
     }
-  }
-
-  private static boolean isDebugEnabled(CarverConfiguration config) {
-    return config.debugSettings.isDebugMode();
   }
 
   protected int getMaxCaveCount() {
@@ -157,16 +161,13 @@ public class ReplaceableCaveCarver extends WorldCarver<ReplaceableCaveCarverConf
     return 1.0;
   }
 
-  protected void carveCave(CarvingContext context, ReplaceableCaveCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome,
-      Aquifer aquiferSampler, double d, double e, double f, float g, double h, CarvingMask mask, CarveSkipChecker skipPredicate) {
+  protected void carveCave(CarvingContext context, ReplaceableCaveCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, Aquifer aquiferSampler, double d, double e, double f, float g, double h, CarvingMask mask, CarveSkipChecker skipPredicate) {
     double i = 1.5 + (double) (Mth.sin(1.5707964F) * g);
     double j = i * h;
     this.carveEllipsoid(context, config, chunk, posToBiome, aquiferSampler, d + 1.0, e, f, i, j, mask, skipPredicate);
   }
 
-  protected void carveTunnels(CarvingContext context, ReplaceableCaveCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, long seed,
-      Aquifer aquiferSampler, double x, double y, double z, double horizontalScale, double verticalScale, float width, float yaw, float pitch, int branchStartIndex,
-      int branchCount, double yawPitchRatio, CarvingMask mask, CarveSkipChecker skipPredicate) {
+  protected void carveTunnels(CarvingContext context, ReplaceableCaveCarverConfig config, ChunkAccess chunk, Function<BlockPos, Holder<Biome>> posToBiome, long seed, Aquifer aquiferSampler, double x, double y, double z, double horizontalScale, double verticalScale, float width, float yaw, float pitch, int branchStartIndex, int branchCount, double yawPitchRatio, CarvingMask mask, CarveSkipChecker skipPredicate) {
     RandomSource random = RandomSource.create(seed);
     int i = random.nextInt(branchCount / 2) + branchCount / 4;
     boolean bl = random.nextInt(6) == 0;
@@ -188,10 +189,8 @@ public class ReplaceableCaveCarver extends WorldCarver<ReplaceableCaveCarverConf
       g += (random.nextFloat() - random.nextFloat()) * random.nextFloat() * 2.0F;
       f += (random.nextFloat() - random.nextFloat()) * random.nextFloat() * 4.0F;
       if (j == i && width > 1.0F) {
-        this.carveTunnels(context, config, chunk, posToBiome, random.nextLong(), aquiferSampler, x, y, z, horizontalScale, verticalScale, random.nextFloat() * 0.5F + 0.5F,
-            yaw - 1.5707964F, pitch / 3.0F, j, branchCount, 1.0, mask, skipPredicate);
-        this.carveTunnels(context, config, chunk, posToBiome, random.nextLong(), aquiferSampler, x, y, z, horizontalScale, verticalScale, random.nextFloat() * 0.5F + 0.5F,
-            yaw + 1.5707964F, pitch / 3.0F, j, branchCount, 1.0, mask, skipPredicate);
+        this.carveTunnels(context, config, chunk, posToBiome, random.nextLong(), aquiferSampler, x, y, z, horizontalScale, verticalScale, random.nextFloat() * 0.5F + 0.5F, yaw - 1.5707964F, pitch / 3.0F, j, branchCount, 1.0, mask, skipPredicate);
+        this.carveTunnels(context, config, chunk, posToBiome, random.nextLong(), aquiferSampler, x, y, z, horizontalScale, verticalScale, random.nextFloat() * 0.5F + 0.5F, yaw + 1.5707964F, pitch / 3.0F, j, branchCount, 1.0, mask, skipPredicate);
         return;
       }
 
@@ -204,13 +203,5 @@ public class ReplaceableCaveCarver extends WorldCarver<ReplaceableCaveCarverConf
       }
     }
 
-  }
-
-  private static boolean isPositionExcluded(double scaledRelativeX, double scaledRelativeY, double scaledRelativeZ, double floorY) {
-    if (scaledRelativeY <= floorY) {
-      return true;
-    } else {
-      return scaledRelativeX * scaledRelativeX + scaledRelativeY * scaledRelativeY + scaledRelativeZ * scaledRelativeZ >= 1.0;
-    }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "values": {
+    "#natures_spirit:mosaics": {
+      "burn_time": 300
+    },
+    "#natures_spirit:mosaic_stairs": {
+      "burn_time": 300
+    },
+    "#natures_spirit:mosaic_slabs": {
+      "burn_time": 150
+    }
+  }
+}

@@ -31,6 +31,10 @@ public class SedgeGrassBlock extends TallGrassBlock implements SimpleWaterlogged
   }
 
   @Override
+  public BlockState getStateForPlacement(BlockPlaceContext context) {
+    FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
+    return this.defaultBlockState().setValue(WATERLOGGED, fluidState.is(FluidTags.WATER) && fluidState.getAmount() == 8);
+  }  @Override
   protected boolean mayPlaceOn(BlockState floor, BlockGetter world, BlockPos pos) {
     if (world.getFluidState(pos.above()).is(FluidTags.WATER)) {
       return floor.isFaceSturdy(world, pos, Direction.UP) && !floor.is(Blocks.MAGMA_BLOCK);
@@ -40,14 +44,8 @@ public class SedgeGrassBlock extends TallGrassBlock implements SimpleWaterlogged
   }
 
   @Override
-  public boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
-    return !useContext.getItemInHand().is(NSBlocks.AZOLLA_ITEM.get());
-  }
-
-  @Override
-  public BlockState getStateForPlacement(BlockPlaceContext context) {
-    FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
-    return this.defaultBlockState().setValue(WATERLOGGED, fluidState.is(FluidTags.WATER) && fluidState.getAmount() == 8);
+  protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    builder.add(WATERLOGGED);
   }
 
   @Override
@@ -59,12 +57,19 @@ public class SedgeGrassBlock extends TallGrassBlock implements SimpleWaterlogged
   }
 
   @Override
+  public FluidState getFluidState(BlockState state) {
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+  }
+
+  @Override
+  public boolean canBeReplaced(BlockState state, BlockPlaceContext useContext) {
+    return !useContext.getItemInHand().is(NSBlocks.AZOLLA_ITEM.get());
+  }  @Override
   public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
     BlockPos blockPos = pos.below();
     BlockPos blockPos2 = pos.above();
     if (state.getValue(WATERLOGGED)) {
-      return super.canSurvive(state, level, pos) && level.getBlockState(blockPos).isFaceSturdy(level, blockPos, Direction.UP) && !level.getFluidState(blockPos2)
-          .is(FluidTags.WATER);
+      return super.canSurvive(state, level, pos) && level.getBlockState(blockPos).isFaceSturdy(level, blockPos, Direction.UP) && !level.getFluidState(blockPos2).is(FluidTags.WATER);
     } else {
       return super.canSurvive(state, level, pos) && this.mayPlaceOn(level.getBlockState(blockPos), level, blockPos);
     }
@@ -77,17 +82,10 @@ public class SedgeGrassBlock extends TallGrassBlock implements SimpleWaterlogged
       world.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(world));
     }
 
-    return direction == Direction.DOWN && !this.canSurvive(state, world, pos) ? Blocks.AIR.defaultBlockState()
-        : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
+    return direction == Direction.DOWN && !this.canSurvive(state, world, pos) ? Blocks.AIR.defaultBlockState() : super.updateShape(state, direction, neighborState, world, pos, neighborPos);
   }
 
-  @Override
-  protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-    builder.add(WATERLOGGED);
-  }
 
-  @Override
-  public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
-  }
+
+
 }

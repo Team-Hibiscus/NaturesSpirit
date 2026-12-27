@@ -1,0 +1,60 @@
+package net.hibiscus.naturespirit.registration.sets.tree_sets;
+
+import net.hibiscus.naturespirit.blocks.DownwardVineBlock;
+import net.hibiscus.naturespirit.blocks.DownwardsVinePlantBlock;
+import net.hibiscus.naturespirit.blocks.VinesLeavesBlock;
+import net.hibiscus.naturespirit.registration.NSRegistryHelper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.grower.TreeGrower;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
+
+import java.util.function.Supplier;
+
+import static net.hibiscus.naturespirit.registration.NSRegistryHelper.*;
+
+public class VinesTreeSet extends TreeSet {
+
+  protected DeferredBlock<DownwardVineBlock> vines;
+  protected DeferredBlock<DownwardsVinePlantBlock> vinesPlant;
+
+  public VinesTreeSet(String name, TreeGrower saplingGenerator) {
+    super(name, saplingGenerator);
+  }
+
+  @Override
+  protected void registerTree() {
+    vines = createVines(this::getVinesPlant);
+    vinesPlant = createVinesPlant(vines);
+    super.registerTree();
+  }
+
+  @Override
+  public DeferredBlock<VinesLeavesBlock> createLeaves() {
+    DeferredBlock<VinesLeavesBlock> block = registerTransparentBlock(getName() + "_leaves", () -> new VinesLeavesBlock(BlockBehaviour.Properties.of().strength(0.2F).randomTicks().sound(SoundType.GRASS).mapColor(MapColor.PLANT).noOcclusion().isValidSpawn(NSRegistryHelper::ocelotOrParrot).isSuffocating(NSRegistryHelper::never).isViewBlocking(NSRegistryHelper::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(NSRegistryHelper::never), vinesPlant, vines));
+    LeavesHashMap.put(getName(), block);
+    return block;
+  }
+
+  public DeferredBlock<DownwardsVinePlantBlock> getVinesPlant() {
+    return vinesPlant;
+  }
+
+  public DeferredBlock<DownwardVineBlock> getVines() {
+    return vines;
+  }
+
+  public DeferredBlock<DownwardVineBlock> createVines(Supplier<Supplier<DownwardsVinePlantBlock>> vinesPlantBlock) {
+    return registerTransparentBlock(getName() + "_vines", () -> new DownwardVineBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).randomTicks().noCollission().noOcclusion().instabreak().sound(SoundType.WEEPING_VINES), vinesPlantBlock.get()));
+  }
+
+  public DeferredBlock<DownwardsVinePlantBlock> createVinesPlant(DeferredBlock<DownwardVineBlock> vines) {
+    return registerTransparentBlockWithoutItem(getName() + "_vines_plant", () -> new DownwardsVinePlantBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.DESTROY).noCollission().noOcclusion().instabreak().sound(SoundType.WEEPING_VINES).dropsLike(vines.get()), vines));
+  }
+}

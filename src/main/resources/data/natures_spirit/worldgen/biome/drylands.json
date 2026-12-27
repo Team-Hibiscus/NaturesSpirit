@@ -22,12 +22,11 @@
       "sound": "natures_spirit:music.overworld.desert"
     },
     "sky_color": 7254527,
-    "water_color": 4159204,
-    "water_fog_color": 329011
+    "water_color": 4445678,
+    "water_fog_color": 270131
   },
   "features": [
     [
-      "natures_spirit:pink_sandstone_cliff"
     ],
     [
       "minecraft:lake_lava_underground",

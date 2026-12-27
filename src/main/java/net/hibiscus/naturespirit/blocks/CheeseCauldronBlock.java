@@ -30,10 +30,6 @@ public class CheeseCauldronBlock extends AbstractCauldronBlock {
   }
 
   @Override
-  public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-    return Shapes.block();
-  }
-  @Override
   public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state) {
     return new ItemStack(Blocks.CAULDRON);
   }
@@ -41,5 +37,10 @@ public class CheeseCauldronBlock extends AbstractCauldronBlock {
   @Override
   public int getAnalogOutputSignal(BlockState state, Level world, BlockPos pos) {
     return 4;
+  }
+
+  @Override
+  public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+    return Shapes.block();
   }
 }

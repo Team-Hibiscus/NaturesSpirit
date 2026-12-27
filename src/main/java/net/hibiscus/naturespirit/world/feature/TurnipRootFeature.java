@@ -6,7 +6,6 @@
 package net.hibiscus.naturespirit.world.feature;
 
 import com.mojang.serialization.Codec;
-import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.Direction;
@@ -18,37 +17,29 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
+import java.util.function.Predicate;
+
 public class TurnipRootFeature extends Feature<TurnipRootFeatureConfig> {
 
   public TurnipRootFeature(Codec<TurnipRootFeatureConfig> codec) {
     super(codec);
   }
 
-  private static boolean hasSpaceForTree(WorldGenLevel world, TurnipRootFeatureConfig config, BlockPos pos) {
-    MutableBlockPos mutable = pos.mutable();
-
-    for (int i = 1; i <= config.requiredVerticalSpaceForTree; ++i) {
-      mutable.move(Direction.UP);
-      BlockState blockState = world.getBlockState(mutable);
-      if (!isAirOrWater(blockState, i, config.allowedVerticalWaterForTree)) {
-        return false;
-      }
+  public boolean place(FeaturePlaceContext<TurnipRootFeatureConfig> context) {
+    WorldGenLevel structureWorldAccess = context.level();
+    RandomSource random = context.random();
+    BlockPos blockPos = context.origin();
+    TurnipRootFeatureConfig turnipRootFeatureConfig = context.config();
+    MutableBlockPos mutable = blockPos.mutable();
+    if (generateTreeAndRoots(structureWorldAccess, context.chunkGenerator(), turnipRootFeatureConfig, random, mutable, blockPos)) {
+      generateHangingRoots(structureWorldAccess, turnipRootFeatureConfig, random, blockPos, mutable);
+      generateTurnips(structureWorldAccess, turnipRootFeatureConfig, random, blockPos, mutable);
     }
 
     return true;
   }
 
-  private static boolean isAirOrWater(BlockState state, int height, int allowedVerticalWaterForTree) {
-    if (state.isAir()) {
-      return true;
-    } else {
-      int i = height + 1;
-      return i <= allowedVerticalWaterForTree && state.getFluidState().is(FluidTags.WATER);
-    }
-  }
-
-  private static boolean generateTreeAndRoots(WorldGenLevel world, ChunkGenerator generator, TurnipRootFeatureConfig config, RandomSource random, MutableBlockPos mutablePos,
-      BlockPos pos) {
+  private static boolean generateTreeAndRoots(WorldGenLevel world, ChunkGenerator generator, TurnipRootFeatureConfig config, RandomSource random, MutableBlockPos mutablePos, BlockPos pos) {
     for (int i = 0; i < config.maxRootColumnHeight; ++i) {
       mutablePos.move(Direction.UP);
       if (config.predicate.test(world, mutablePos) && hasSpaceForTree(world, config, mutablePos)) {
@@ -65,35 +56,6 @@ public class TurnipRootFeature extends Feature<TurnipRootFeatureConfig> {
     }
 
     return false;
-  }
-
-  private static void generateRootsColumn(BlockPos pos, int maxY, WorldGenLevel world, TurnipRootFeatureConfig config, RandomSource random) {
-    int i = pos.getX();
-    int j = pos.getZ();
-    MutableBlockPos mutable = pos.mutable();
-
-    for (int k = pos.getY(); k < maxY; ++k) {
-      generateRoots(world, config, random, i, j, mutable.set(i, k, j));
-    }
-
-  }
-
-  private static void generateRoots(WorldGenLevel world, TurnipRootFeatureConfig config, RandomSource random, int x, int z, MutableBlockPos mutablePos) {
-    int i = config.rootRadius;
-    Predicate<BlockState> predicate = (state) -> {
-      return state.is(config.rootReplaceable);
-    };
-
-    for (int j = 0; j < config.rootPlacementAttempts; ++j) {
-      mutablePos.setWithOffset(mutablePos, random.nextInt(i) - random.nextInt(i), 0, random.nextInt(i) - random.nextInt(i));
-      if (predicate.test(world.getBlockState(mutablePos))) {
-        world.setBlock(mutablePos, config.rootStateProvider.getState(random, mutablePos), 2);
-      }
-
-      mutablePos.setX(x);
-      mutablePos.setZ(z);
-    }
-
   }
 
   private static void generateHangingRoots(WorldGenLevel world, TurnipRootFeatureConfig config, RandomSource random, BlockPos pos, MutableBlockPos mutablePos) {
@@ -128,17 +90,55 @@ public class TurnipRootFeature extends Feature<TurnipRootFeatureConfig> {
 
   }
 
-  public boolean place(FeaturePlaceContext<TurnipRootFeatureConfig> context) {
-    WorldGenLevel structureWorldAccess = context.level();
-    RandomSource random = context.random();
-    BlockPos blockPos = context.origin();
-    TurnipRootFeatureConfig turnipRootFeatureConfig = context.config();
-    MutableBlockPos mutable = blockPos.mutable();
-    if (generateTreeAndRoots(structureWorldAccess, context.chunkGenerator(), turnipRootFeatureConfig, random, mutable, blockPos)) {
-      generateHangingRoots(structureWorldAccess, turnipRootFeatureConfig, random, blockPos, mutable);
-      generateTurnips(structureWorldAccess, turnipRootFeatureConfig, random, blockPos, mutable);
+  private static boolean hasSpaceForTree(WorldGenLevel world, TurnipRootFeatureConfig config, BlockPos pos) {
+    MutableBlockPos mutable = pos.mutable();
+
+    for (int i = 1; i <= config.requiredVerticalSpaceForTree; ++i) {
+      mutable.move(Direction.UP);
+      BlockState blockState = world.getBlockState(mutable);
+      if (!isAirOrWater(blockState, i, config.allowedVerticalWaterForTree)) {
+        return false;
+      }
     }
 
     return true;
+  }
+
+  private static void generateRootsColumn(BlockPos pos, int maxY, WorldGenLevel world, TurnipRootFeatureConfig config, RandomSource random) {
+    int i = pos.getX();
+    int j = pos.getZ();
+    MutableBlockPos mutable = pos.mutable();
+
+    for (int k = pos.getY(); k < maxY; ++k) {
+      generateRoots(world, config, random, i, j, mutable.set(i, k, j));
+    }
+
+  }
+
+  private static boolean isAirOrWater(BlockState state, int height, int allowedVerticalWaterForTree) {
+    if (state.isAir()) {
+      return true;
+    } else {
+      int i = height + 1;
+      return i <= allowedVerticalWaterForTree && state.getFluidState().is(FluidTags.WATER);
+    }
+  }
+
+  private static void generateRoots(WorldGenLevel world, TurnipRootFeatureConfig config, RandomSource random, int x, int z, MutableBlockPos mutablePos) {
+    int i = config.rootRadius;
+    Predicate<BlockState> predicate = (state) -> {
+      return state.is(config.rootReplaceable);
+    };
+
+    for (int j = 0; j < config.rootPlacementAttempts; ++j) {
+      mutablePos.setWithOffset(mutablePos, random.nextInt(i) - random.nextInt(i), 0, random.nextInt(i) - random.nextInt(i));
+      if (predicate.test(world.getBlockState(mutablePos))) {
+        world.setBlock(mutablePos, config.rootStateProvider.getState(random, mutablePos), 2);
+      }
+
+      mutablePos.setX(x);
+      mutablePos.setZ(z);
+    }
+
   }
 }

@@ -26,8 +26,7 @@ public class WisteriaFoliagePlacer extends FoliagePlacer {
     return NSWorldGen.WISTERIA_FOLIAGE_PLACER_TYPE.get();
   }
 
-  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius,
-      int offset) {
+  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
     BlockPos blockPos = treeNode.pos().above(offset);
     BlockPos.MutableBlockPos mutable = blockPos.mutable();
     this.placeLeavesRow(world, placer, random, config, blockPos, radius, -1, true);
@@ -61,10 +60,6 @@ public class WisteriaFoliagePlacer extends FoliagePlacer {
     return 3;
   }
 
-  protected boolean shouldSkipLocationSigned(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
-    return y == 0 && (dx == -radius || dx >= radius) && (dz == -radius || dz >= radius) || super.shouldSkipLocationSigned(random, dx, y, dz, radius, true);
-  }
-
   protected boolean shouldSkipLocation(RandomSource randomSource, int dx, int y, int dz, int radius, boolean giantTrunk) {
     if (y == -1) {
       return dx == radius && dz == radius;
@@ -73,5 +68,9 @@ public class WisteriaFoliagePlacer extends FoliagePlacer {
     } else {
       return false;
     }
+  }
+
+  protected boolean shouldSkipLocationSigned(RandomSource random, int dx, int y, int dz, int radius, boolean giantTrunk) {
+    return y == 0 && (dx == -radius || dx >= radius) && (dz == -radius || dz >= radius) || super.shouldSkipLocationSigned(random, dx, y, dz, radius, true);
   }
 }

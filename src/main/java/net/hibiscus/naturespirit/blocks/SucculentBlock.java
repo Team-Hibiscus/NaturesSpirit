@@ -41,18 +41,17 @@ public class SucculentBlock extends BaseCoralPlantTypeBlock implements Bonemeala
   }
 
   @Override
+  public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
+    BlockPos blockPos = pos.below();
+    return world.getBlockState(blockPos).isFaceSturdy(world, blockPos, Direction.UP, SupportType.CENTER) || world.getBlockState(blockPos).is(NSTags.Blocks.SUCCULENT_VERTICAL_PLACEMENT_OVERRIDE);
+  }
+
+  @Override
   public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity) {
     if (!(entity instanceof LivingEntity) || entity.isShiftKeyDown() || entity.getType().is(NSTags.EntityTypes.CANT_SUCCULENT_SLOWED)) {
       return;
     }
     entity.makeStuckInBlock(state, new Vec3(0.8D, 0.75D, 0.8D));
-  }
-
-  @Override
-  public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
-    BlockPos blockPos = pos.below();
-    return world.getBlockState(blockPos).isFaceSturdy(world, blockPos, Direction.UP, SupportType.CENTER) || world.getBlockState(blockPos)
-        .is(NSTags.Blocks.SUCCULENT_VERTICAL_PLACEMENT_OVERRIDE);
   }
 
   @Override

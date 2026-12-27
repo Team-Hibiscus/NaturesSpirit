@@ -29,7 +29,7 @@ versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies."${mod_id}"]]
-modId = "terrablender"
+modId = "lithostitched"
 mandatory = true
 versionRange = "[1,)"
 ordering = "NONE"

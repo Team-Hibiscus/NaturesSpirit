@@ -29,8 +29,7 @@ public class AspenFoliagePlacer extends FoliagePlacer {
     return NSWorldGen.ASPEN_FOLIAGE_PLACER_TYPE.get();
   }
 
-  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius,
-      int offset) {
+  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
     BlockPos blockPos = treeNode.pos();
     BlockPos.MutableBlockPos mutable = blockPos.above(offset).mutable();
     int i = random.nextIntBetweenInclusive(0, 3);

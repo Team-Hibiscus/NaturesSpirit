@@ -12,7 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -37,14 +36,18 @@ public class GrowingBranchingTrunkBlock extends BranchingTrunkBlock implements B
 
   public GrowingBranchingTrunkBlock(Properties settings) {
     super(settings);
-    this.registerDefaultState(
-        this.stateDefinition.any().setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false).setValue(WEST, false).setValue(UP, false).setValue(DOWN, false).setValue(WATERLOGGED, false)
-            .setValue(SHEARED, false));
+    this.registerDefaultState(this.stateDefinition.any().setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false).setValue(WEST, false).setValue(UP, false).setValue(DOWN, false).setValue(WATERLOGGED, false).setValue(SHEARED, false));
   }
 
   @Override
   protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
     builder.add(NORTH, EAST, SOUTH, WEST, UP, DOWN, WATERLOGGED, SHEARED);
+  }
+
+  @Override
+  public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
+    boolean bl = neighborState.isFaceSturdy(world, pos, direction.getOpposite(), SupportType.CENTER) || neighborState.getBlock() instanceof BranchingTrunkBlock || neighborState.is(BlockTags.LEAVES) || (direction == Direction.UP && neighborState.is(NSTags.Blocks.SUCCULENTS));
+    return !state.getValue(SHEARED) ? state.setValue(PROPERTY_BY_DIRECTION.get(direction), bl) : state;
   }
 
   @Override
@@ -54,37 +57,8 @@ public class GrowingBranchingTrunkBlock extends BranchingTrunkBlock implements B
 
   @Override
   public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {
-    boolean isAnythingButDown = PipeBlock.PROPERTY_BY_DIRECTION.values().stream()
-        .anyMatch(booleanProperty -> booleanProperty != DOWN && state.getValue(booleanProperty));
-    return !isAnythingButDown && (world.getBlockState(pos.above()).isAir() || world.getBlockState(pos.east()).isAir() || world.getBlockState(pos.west()).isAir()
-        || world.getBlockState(pos.north()).isAir() || world.getBlockState(pos.south()).isAir());
-  }
-
-  @Override
-  public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
-    boolean bl =
-        neighborState.isFaceSturdy(world, pos, direction.getOpposite(), SupportType.CENTER) || neighborState.getBlock() instanceof BranchingTrunkBlock || neighborState.is(
-            BlockTags.LEAVES) || (direction == Direction.UP && neighborState.is(
-            NSTags.Blocks.SUCCULENTS));
-    return !state.getValue(SHEARED) ? state.setValue(PROPERTY_BY_DIRECTION.get(direction), bl) : state;
-  }
-
-  @Override
-  public ItemInteractionResult useItemOn(ItemStack itemStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-    if (itemStack.is(Items.SHEARS) && !state.getValue(SHEARED)) {
-      if (player instanceof ServerPlayer) {
-        CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger((ServerPlayer) player, pos, itemStack);
-      }
-
-      world.playSound(player, pos, SoundEvents.GROWING_PLANT_CROP, SoundSource.BLOCKS, 1.0F, 1.0F);
-      BlockState blockState2 = state.setValue(SHEARED, true);
-      world.setBlockAndUpdate(pos, blockState2);
-      world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockState2));
-      player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
-
-      return ItemInteractionResult.sidedSuccess(world.isClientSide);
-    }
-    return super.useItemOn(itemStack, state, world, pos, player, hand, hit);
+    boolean isAnythingButDown = PipeBlock.PROPERTY_BY_DIRECTION.values().stream().anyMatch(booleanProperty -> booleanProperty != DOWN && state.getValue(booleanProperty));
+    return !isAnythingButDown && (world.getBlockState(pos.above()).isAir() || world.getBlockState(pos.east()).isAir() || world.getBlockState(pos.west()).isAir() || world.getBlockState(pos.north()).isAir() || world.getBlockState(pos.south()).isAir());
   }
 
   @Override
@@ -111,5 +85,23 @@ public class GrowingBranchingTrunkBlock extends BranchingTrunkBlock implements B
         }
       }
     }
+  }
+
+  @Override
+  public ItemInteractionResult useItemOn(ItemStack itemStack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    if (itemStack.is(Items.SHEARS) && !state.getValue(SHEARED)) {
+      if (player instanceof ServerPlayer) {
+        CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger((ServerPlayer) player, pos, itemStack);
+      }
+
+      world.playSound(player, pos, SoundEvents.GROWING_PLANT_CROP, SoundSource.BLOCKS, 1.0F, 1.0F);
+      BlockState blockState2 = state.setValue(SHEARED, true);
+      world.setBlockAndUpdate(pos, blockState2);
+      world.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockState2));
+      player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
+
+      return ItemInteractionResult.sidedSuccess(world.isClientSide);
+    }
+    return super.useItemOn(itemStack, state, world, pos, player, hand, hit);
   }
 }

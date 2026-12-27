@@ -12,18 +12,13 @@ import net.minecraft.world.level.block.HugeMushroomBlock;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
+
 import java.util.List;
 
 public class PolyporeTreeDecorator extends TreeDecorator {
 
   public static final MapCodec<PolyporeTreeDecorator> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
-    return instance.group(
-        Codec.floatRange(0.0F, 1.0F).fieldOf("big_probability").forGetter((treeDecorator) -> treeDecorator.big_probability),
-        Codec.floatRange(0.0F, 1.0F).fieldOf("small_probability").forGetter((treeDecorator) -> treeDecorator.small_probability),
-        Codec.floatRange(0.0F, 1.0F).fieldOf("chance").forGetter((treeDecorator) -> treeDecorator.chance),
-        BlockStateProvider.CODEC.fieldOf("block_provider").forGetter((treeDecorator) -> treeDecorator.block_provider),
-        BlockStateProvider.CODEC.fieldOf("polypore_provider").forGetter((treeDecorator) -> treeDecorator.polypore_provider)
-    ).apply(instance, PolyporeTreeDecorator::new);
+    return instance.group(Codec.floatRange(0.0F, 1.0F).fieldOf("big_probability").forGetter((treeDecorator) -> treeDecorator.big_probability), Codec.floatRange(0.0F, 1.0F).fieldOf("small_probability").forGetter((treeDecorator) -> treeDecorator.small_probability), Codec.floatRange(0.0F, 1.0F).fieldOf("chance").forGetter((treeDecorator) -> treeDecorator.chance), BlockStateProvider.CODEC.fieldOf("block_provider").forGetter((treeDecorator) -> treeDecorator.block_provider), BlockStateProvider.CODEC.fieldOf("polypore_provider").forGetter((treeDecorator) -> treeDecorator.polypore_provider)).apply(instance, PolyporeTreeDecorator::new);
   });
   private final float big_probability;
   private final float small_probability;

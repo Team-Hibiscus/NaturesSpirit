@@ -21,14 +21,20 @@ public abstract class HugeMushroomFeature extends Feature<HugeMushroomFeatureCon
     super(codec);
   }
 
-  protected void generateStem(LevelAccessor world, RandomSource random, BlockPos pos, HugeMushroomFeatureConfig config, int height, BlockPos.MutableBlockPos mutablePos) {
-    for (int i = 0; i < height; ++i) {
-      mutablePos.set(pos).move(Direction.UP, i);
-      if (!world.getBlockState(mutablePos).isSolidRender(world, mutablePos)) {
-        this.setBlock(world, mutablePos, config.stemProvider.getState(random, pos));
-      }
+  public boolean place(FeaturePlaceContext<HugeMushroomFeatureConfig> context) {
+    WorldGenLevel structureWorldAccess = context.level();
+    BlockPos blockPos = context.origin();
+    RandomSource random = context.random();
+    HugeMushroomFeatureConfig hugeMushroomFeatureConfig = context.config();
+    int i = this.getHeight(random, hugeMushroomFeatureConfig);
+    BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
+    if (!this.canGenerate(structureWorldAccess, blockPos, i, mutable, hugeMushroomFeatureConfig)) {
+      return false;
+    } else {
+      this.generateCap(structureWorldAccess, random, blockPos, i, mutable, hugeMushroomFeatureConfig);
+      this.generateStem(structureWorldAccess, random, blockPos, hugeMushroomFeatureConfig, i, mutable);
+      return true;
     }
-
   }
 
   protected int getHeight(RandomSource random, HugeMushroomFeatureConfig hugeMushroomFeatureConfig) {
@@ -62,23 +68,17 @@ public abstract class HugeMushroomFeature extends Feature<HugeMushroomFeatureCon
     }
   }
 
-  public boolean place(FeaturePlaceContext<HugeMushroomFeatureConfig> context) {
-    WorldGenLevel structureWorldAccess = context.level();
-    BlockPos blockPos = context.origin();
-    RandomSource random = context.random();
-    HugeMushroomFeatureConfig hugeMushroomFeatureConfig = context.config();
-    int i = this.getHeight(random, hugeMushroomFeatureConfig);
-    BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
-    if (!this.canGenerate(structureWorldAccess, blockPos, i, mutable, hugeMushroomFeatureConfig)) {
-      return false;
-    } else {
-      this.generateCap(structureWorldAccess, random, blockPos, i, mutable, hugeMushroomFeatureConfig);
-      this.generateStem(structureWorldAccess, random, blockPos, hugeMushroomFeatureConfig, i, mutable);
-      return true;
+  protected abstract void generateCap(LevelAccessor world, RandomSource random, BlockPos start, int y, BlockPos.MutableBlockPos mutable, HugeMushroomFeatureConfig config);
+
+  protected void generateStem(LevelAccessor world, RandomSource random, BlockPos pos, HugeMushroomFeatureConfig config, int height, BlockPos.MutableBlockPos mutablePos) {
+    for (int i = 0; i < height; ++i) {
+      mutablePos.set(pos).move(Direction.UP, i);
+      if (!world.getBlockState(mutablePos).isSolidRender(world, mutablePos)) {
+        this.setBlock(world, mutablePos, config.stemProvider.getState(random, pos));
+      }
     }
+
   }
 
   protected abstract int getCapSize(int i, int j, int capSize, int y);
-
-  protected abstract void generateCap(LevelAccessor world, RandomSource random, BlockPos start, int y, BlockPos.MutableBlockPos mutable, HugeMushroomFeatureConfig config);
 }

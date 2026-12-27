@@ -29,9 +29,8 @@ public class RedMossBlock extends Block implements BonemealableBlock {
 
   @Override
   public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState state) {
-    world.registryAccess().registry(Registries.CONFIGURED_FEATURE).flatMap((registry) -> registry.getHolder(NSConfiguredFeatures.RED_MOSS_PATCH_BONEMEAL))
-        .ifPresent((reference) -> {
-          reference.value().place(world, world.getChunkSource().getGenerator(), random, pos.above());
-        });
+    world.registryAccess().registry(Registries.CONFIGURED_FEATURE).flatMap((registry) -> registry.getHolder(NSConfiguredFeatures.RED_MOSS_PATCH_BONEMEAL)).ifPresent((reference) -> {
+      reference.value().place(world, world.getChunkSource().getGenerator(), random, pos.above());
+    });
   }
 }

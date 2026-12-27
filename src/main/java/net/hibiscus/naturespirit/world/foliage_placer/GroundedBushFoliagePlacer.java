@@ -12,16 +12,18 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
+
 import java.util.function.Predicate;
 
 public class GroundedBushFoliagePlacer extends FoliagePlacer {
 
   public static final MapCodec<GroundedBushFoliagePlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
     return foliagePlacerParts(instance).and(instance.group(IntProvider.codec(1, 512).fieldOf("foliage_height").forGetter((placer) -> {
-      return placer.foliageHeight;
-    }), Codec.intRange(0, 256).fieldOf("leaf_placement_attempts").forGetter((placer) -> {
-      return placer.leafPlacementAttempts;
-    }))).apply(instance, GroundedBushFoliagePlacer::new);
+          return placer.foliageHeight;
+        }), Codec.intRange(0, 256).fieldOf("leaf_placement_attempts").forGetter((placer) -> {
+          return placer.leafPlacementAttempts;
+        })
+    )).apply(instance, GroundedBushFoliagePlacer::new);
   });
   private final IntProvider foliageHeight;
   private final int leafPlacementAttempts;
@@ -36,8 +38,7 @@ public class GroundedBushFoliagePlacer extends FoliagePlacer {
     return NSWorldGen.GROUNDED_BUSH_PLACER_TYPE.get();
   }
 
-  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode,
-      int foliageHeight, int radius, int offset) {
+  protected void createFoliage(LevelSimulatedReader world, FoliageSetter placer, RandomSource random, TreeConfiguration config, int trunkHeight, FoliageAttachment treeNode, int foliageHeight, int radius, int offset) {
     BlockPos blockPos = treeNode.pos().below();
     BlockPos.MutableBlockPos mutable = blockPos.mutable();
 

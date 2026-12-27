@@ -23,39 +23,39 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 @EventBusSubscriber(modid = NatureSpirit.MOD_ID)
 public class NSEvents {
-    @SubscribeEvent
-    public static void interactEvent(PlayerInteractEvent.RightClickBlock event) {
-        BlockPos blockPos = event.getPos();
-        BlockState blockState = event.getLevel().getBlockState(blockPos);
-        Level world = event.getLevel();
-        Player player = event.getEntity();
-        InteractionHand hand = event.getHand();
-        if (blockState.is(BlockTags.CAULDRONS) && event.getItemStack().is(Items.MILK_BUCKET) && !blockState.is(NSBlocks.MILK_CAULDRON.get())) {
-            event.setUseItem(TriState.FALSE);
-            world.playSound(player, blockPos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-            if (player instanceof ServerPlayer) {
-                CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger((ServerPlayer) player, blockPos, event.getItemStack());
-            }
-            world.setBlock(blockPos, NSBlocks.MILK_CAULDRON.get().defaultBlockState(), 11);
-            world.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(player, NSBlocks.MILK_CAULDRON.get().defaultBlockState()));
-            if (!player.isCreative() && !player.isSpectator()) {
-                player.setItemInHand(hand, new ItemStack(Items.BUCKET));
-            }
-            event.setCancellationResult(InteractionResult.sidedSuccess(world.isClientSide));
-            event.setCanceled(true);
-        }
-        if (blockState.is(BlockTags.CAULDRONS) && event.getItemStack().is(NSBlocks.CHEESE_BUCKET.get()) && !blockState.is(NSBlocks.CHEESE_CAULDRON.get())) {
-            world.playSound(player, blockPos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
-            if (player instanceof ServerPlayer) {
-                CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger((ServerPlayer) player, blockPos, event.getItemStack());
-            }
-            world.setBlock(blockPos, NSBlocks.CHEESE_CAULDRON.get().defaultBlockState(), 11);
-            world.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(player, NSBlocks.CHEESE_CAULDRON.get().defaultBlockState()));
-            if (!player.isCreative() && !player.isSpectator()) {
-                player.setItemInHand(hand, new ItemStack(Items.BUCKET));
-            }
-            event.setCancellationResult(InteractionResult.sidedSuccess(world.isClientSide));
-            event.setCanceled(true);
-        }
+  @SubscribeEvent
+  public static void interactEvent(PlayerInteractEvent.RightClickBlock event) {
+    BlockPos blockPos = event.getPos();
+    BlockState blockState = event.getLevel().getBlockState(blockPos);
+    Level world = event.getLevel();
+    Player player = event.getEntity();
+    InteractionHand hand = event.getHand();
+    if (blockState.is(BlockTags.CAULDRONS) && event.getItemStack().is(Items.MILK_BUCKET) && !blockState.is(NSBlocks.MILK_CAULDRON.get())) {
+      event.setUseItem(TriState.FALSE);
+      world.playSound(player, blockPos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+      if (player instanceof ServerPlayer) {
+        CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger((ServerPlayer) player, blockPos, event.getItemStack());
+      }
+      world.setBlock(blockPos, NSBlocks.MILK_CAULDRON.get().defaultBlockState(), 11);
+      world.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(player, NSBlocks.MILK_CAULDRON.get().defaultBlockState()));
+      if (!player.isCreative() && !player.isSpectator()) {
+        player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+      }
+      event.setCancellationResult(InteractionResult.sidedSuccess(world.isClientSide));
+      event.setCanceled(true);
     }
+    if (blockState.is(BlockTags.CAULDRONS) && event.getItemStack().is(NSBlocks.CHEESE_BUCKET.get()) && !blockState.is(NSBlocks.CHEESE_CAULDRON.get())) {
+      world.playSound(player, blockPos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
+      if (player instanceof ServerPlayer) {
+        CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger((ServerPlayer) player, blockPos, event.getItemStack());
+      }
+      world.setBlock(blockPos, NSBlocks.CHEESE_CAULDRON.get().defaultBlockState(), 11);
+      world.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(player, NSBlocks.CHEESE_CAULDRON.get().defaultBlockState()));
+      if (!player.isCreative() && !player.isSpectator()) {
+        player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+      }
+      event.setCancellationResult(InteractionResult.sidedSuccess(world.isClientSide));
+      event.setCanceled(true);
+    }
+  }
 }

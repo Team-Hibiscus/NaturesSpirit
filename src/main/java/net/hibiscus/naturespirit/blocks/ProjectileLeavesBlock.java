@@ -10,13 +10,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.registries.DeferredBlock;
+
+import java.util.function.Supplier;
 
 public class ProjectileLeavesBlock extends LeavesBlock {
 
-  private final DeferredBlock<? extends Block> END_BLOCK;
+  private final Supplier<? extends Block> END_BLOCK;
 
-  public ProjectileLeavesBlock(Properties settings, DeferredBlock<? extends Block> block) {
+  public ProjectileLeavesBlock(Properties settings, Supplier<? extends Block> block) {
     super(settings);
     this.END_BLOCK = block;
   }

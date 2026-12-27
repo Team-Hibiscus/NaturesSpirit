@@ -6,11 +6,8 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.9,
+  "downfall": 0.5,
   "effects": {
-    "foliage_color": 3186977,
-    "grass_color": 4305969,
-    "fog_color": 11660501,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -21,16 +18,17 @@
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
-      "sound": "minecraft:music.overworld.bamboo_jungle"
+      "sound": "minecraft:music.overworld.forest"
     },
-    "sky_color": 8054015,
-    "water_color": 4243349,
-    "water_fog_color": 1919305
+    "grass_color": 7133485,
+    "foliage_color": 3261732,
+    "fog_color": 12778746,
+    "sky_color": 9166319,
+    "water_color": 4831160,
+    "water_fog_color": 11057
   },
   "features": [
-    [
-      "natures_spirit:terracotta_cliff"
-    ],
+    [],
     [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"
@@ -222,5 +220,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.95
+  "temperature": 0.7
 }

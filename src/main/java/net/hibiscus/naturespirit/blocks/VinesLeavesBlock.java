@@ -11,17 +11,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.registries.DeferredBlock;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
+import java.util.function.Supplier;
 
 public class VinesLeavesBlock extends LeavesBlock implements BonemealableBlock {
 
-  public DeferredBlock<DownwardsVinePlantBlock> vinePlantBlock;
-  public DeferredBlock<DownwardVineBlock> vineTipBlock;
+  public Supplier<DownwardsVinePlantBlock> vinePlantBlock;
+  public Supplier<DownwardVineBlock> vineTipBlock;
 
-  public VinesLeavesBlock(Properties properties, DeferredBlock<DownwardsVinePlantBlock> vinePlantBlockInput, DeferredBlock<DownwardVineBlock> vineTipBlockInput) {
+  public VinesLeavesBlock(Properties properties, Supplier<DownwardsVinePlantBlock> vinePlantBlockInput, Supplier<DownwardVineBlock> vineTipBlockInput) {
     super(properties);
     vinePlantBlock = vinePlantBlockInput;
     vineTipBlock = vineTipBlockInput;

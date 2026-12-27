@@ -27,6 +27,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 
@@ -34,22 +35,22 @@ public class OliveTrunkPlacer extends TrunkPlacer {
 
   public static final MapCodec<OliveTrunkPlacer> CODEC = RecordCodecBuilder.mapCodec((instance) -> {
     return trunkPlacerParts(instance).and(instance.group(IntProvider.POSITIVE_CODEC.fieldOf("extra_branch_steps").forGetter((trunkPlacer) -> {
-      return trunkPlacer.extraBranchSteps;
-    }), Codec.floatRange(0.0F, 1.0F).fieldOf("place_branch_per_log_probability").forGetter((trunkPlacer) -> {
-      return trunkPlacer.placeBranchPerLogProbability;
-    }), IntProvider.NON_NEGATIVE_CODEC.fieldOf("extra_branch_length").forGetter((trunkPlacer) -> {
-      return trunkPlacer.extraBranchLength;
-    }), RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("can_grow_through").forGetter((trunkPlacer) -> {
-      return trunkPlacer.canGrowThrough;
-    }))).apply(instance, OliveTrunkPlacer::new);
+          return trunkPlacer.extraBranchSteps;
+        }), Codec.floatRange(0.0F, 1.0F).fieldOf("place_branch_per_log_probability").forGetter((trunkPlacer) -> {
+          return trunkPlacer.placeBranchPerLogProbability;
+        }), IntProvider.NON_NEGATIVE_CODEC.fieldOf("extra_branch_length").forGetter((trunkPlacer) -> {
+          return trunkPlacer.extraBranchLength;
+        }), RegistryCodecs.homogeneousList(Registries.BLOCK).fieldOf("can_grow_through").forGetter((trunkPlacer) -> {
+          return trunkPlacer.canGrowThrough;
+        })
+    )).apply(instance, OliveTrunkPlacer::new);
   });
   private final IntProvider extraBranchSteps;
   private final float placeBranchPerLogProbability;
   private final IntProvider extraBranchLength;
   private final HolderSet<Block> canGrowThrough;
 
-  public OliveTrunkPlacer(int baseHeight, int firstRandomHeight, int secondRandomHeight, IntProvider extraBranchSteps, float placeBranchPerLogProbability,
-      IntProvider extraBranchLength, HolderSet<Block> canGrowThrough) {
+  public OliveTrunkPlacer(int baseHeight, int firstRandomHeight, int secondRandomHeight, IntProvider extraBranchSteps, float placeBranchPerLogProbability, IntProvider extraBranchLength, HolderSet<Block> canGrowThrough) {
     super(baseHeight, firstRandomHeight, secondRandomHeight);
     this.extraBranchSteps = extraBranchSteps;
     this.placeBranchPerLogProbability = placeBranchPerLogProbability;
@@ -89,7 +90,7 @@ public class OliveTrunkPlacer extends TrunkPlacer {
         }
 
         this.generateExtraBranch(world, replacer, random, config, list, mutablePos1.south(2), j, Direction.SOUTH, this.extraBranchSteps.sample(random));
-        if (random.nextFloat() <  this.placeBranchPerLogProbability - .65) {
+        if (random.nextFloat() < this.placeBranchPerLogProbability - .65) {
           this.generateExtraBranch(world, replacer, random, config, list, mutablePos1.south(2), j, Direction.WEST, this.extraBranchSteps.sample(random));
         }
 
@@ -108,8 +109,24 @@ public class OliveTrunkPlacer extends TrunkPlacer {
     return list;
   }
 
-  private void generateExtraBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliageAttachment> nodes,
-      BlockPos pos, int yOffset, Direction direction, int steps) {
+  protected boolean validTreePos(LevelSimulatedReader world, BlockPos pos) {
+    return super.validTreePos(world, pos) || world.isStateAtPosition(pos, (state) -> state.is(this.canGrowThrough));
+  }
+
+  protected BlockPos getRoot(RandomSource random, MutableBlockPos mutablePos1) {
+    return switch (random.nextInt(7)) {
+      case 1 -> mutablePos1.east(2);
+      case 2 -> mutablePos1.south(2);
+      case 3 -> mutablePos1.south(2).east();
+      case 4 -> mutablePos1.west();
+      case 5 -> mutablePos1.east().north();
+      case 6 -> mutablePos1.south().east(2);
+      case 7 -> mutablePos1.south().west();
+      default -> mutablePos1.north();
+    };
+  }
+
+  private void generateExtraBranch(LevelSimulatedReader world, BiConsumer<BlockPos, BlockState> replacer, RandomSource random, TreeConfiguration config, List<FoliageAttachment> nodes, BlockPos pos, int yOffset, Direction direction, int steps) {
     int m = yOffset;
     int j = pos.getX();
     int k = pos.getZ();
@@ -135,21 +152,5 @@ public class OliveTrunkPlacer extends TrunkPlacer {
     if (m - yOffset >= 1) {
       nodes.add(new FoliageAttachment(new BlockPos(j, m, k), 0, false));
     }
-  }
-
-  protected boolean validTreePos(LevelSimulatedReader world, BlockPos pos) {
-    return super.validTreePos(world, pos) || world.isStateAtPosition(pos, (state) -> state.is(this.canGrowThrough));
-  }
-  protected BlockPos getRoot(RandomSource random, MutableBlockPos mutablePos1) {
-    return switch (random.nextInt( 7)) {
-      case 1 -> mutablePos1.east(2);
-      case 2 -> mutablePos1.south(2);
-      case 3 -> mutablePos1.south(2).east();
-      case 4 -> mutablePos1.west();
-      case 5 -> mutablePos1.east().north();
-      case 6 -> mutablePos1.south().east(2);
-      case 7 -> mutablePos1.south().west();
-      default -> mutablePos1.north();
-    };
   }
 }
