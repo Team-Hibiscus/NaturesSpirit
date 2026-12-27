@@ -6,6 +6,7 @@ import net.hibiscus.natures_spirit.blocks.PizzaBlock;
 import net.hibiscus.natures_spirit.blocks.block_entities.PizzaBlockEntity;
 import net.hibiscus.natures_spirit.blocks.block_entities.PizzaToppingVariant;
 import net.hibiscus.natures_spirit.client.NSClient;
+import net.hibiscus.natures_spirit.client.model.PizzaToppingModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

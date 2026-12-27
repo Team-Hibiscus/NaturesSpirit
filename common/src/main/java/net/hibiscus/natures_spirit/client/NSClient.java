@@ -96,7 +96,7 @@ public class NSClient {
     }
 
     layer(CoconutModel.LAYER_LOCATION, CoconutModel::createBodyLayer);
-    layer(WallCoconutModel.LAYER_LOCATION, CoconutModel::createBodyLayer);
+    layer(WallCoconutModel.LAYER_LOCATION, WallCoconutModel::createBodyLayer);
 
   }
 
