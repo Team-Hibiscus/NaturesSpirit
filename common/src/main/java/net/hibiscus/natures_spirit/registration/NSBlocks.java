@@ -208,9 +208,6 @@ public class NSBlocks {
   public static final NSBlockItemHolder<AmethystClusterBlock> LARGE_CALCITE_BUD = registry().registerTransparentBlockWithItem("large_calcite_bud", () -> new AmethystClusterBlock(4, 3, BlockBehaviour.Properties.ofFullCopy(CALCITE_CLUSTER.get()).sound(SoundType.CALCITE).forceSolidOn().pushReaction(PushReaction.DESTROY)));
   public static final NSBlockItemHolder<AmethystClusterBlock> SMALL_CALCITE_BUD = registry().registerTransparentBlockWithItem("small_calcite_bud", () -> new AmethystClusterBlock(3, 4, BlockBehaviour.Properties.ofFullCopy(CALCITE_CLUSTER.get()).sound(SoundType.CALCITE).forceSolidOn().pushReaction(PushReaction.DESTROY)));
 
-  public static final NSBlockHolder<CoconutSproutBlock> COCONUT_STEM = registry().registerBlock("coconut_stem", () -> new CoconutSproutBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)));
-  public static final NSHolder<Item, CoconutItem> COCONUT = registry().registerItem("coconut_item", () -> new CoconutItem(COCONUT_STEM.get(), new Item.Properties()));
-
   // Stone Sets and Things
 
   public static final StoneSet TRAVERTINE = new StoneSet("travertine", MapColor.COLOR_LIGHT_GRAY, 1.5F, true, true, true, true);
@@ -299,7 +296,9 @@ public class NSBlocks {
   public static final MosaicBarkWoodSet COCONUT_WOOD_SET = new MosaicBarkWoodSet("coconut", MapColor.CRIMSON_STEM, MapColor.COLOR_BROWN, () -> NSBoatEntity.Type.COCONUT);
   public static final CoconutTreeSet COCONUT_TREE_SET = new CoconutTreeSet.Builder("coconut", new TreeGrower(NaturesSpirit.MOD_ID + "_coconut", Optional.empty(), Optional.of(NSFeatureKeys.COCONUT_TREE), Optional.empty())).build();
 
-  public static final NSBlockItemHolder<CoconutBlock> COCONUT_BLOCK = registry().registerTransparentBlockWithItem("coconut", () -> new CoconutBlock(BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.GRASS).noOcclusion().pushReaction(PushReaction.DESTROY)));
+  public static final NSBlockHolder<CoconutSproutBlock> COCONUT_STEM = registry().registerBlock("coconut_stem", () -> new CoconutSproutBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)));
+  public static final NSBlockHolder<CoconutBlock> COCONUT_BLOCK = registry().registerTransparentBlock("coconut", () -> new CoconutBlock(BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.GRASS).noOcclusion().pushReaction(PushReaction.DESTROY)));
+  public static final NSHolder<Item, CoconutItem> COCONUT = registry().registerItem("coconut", () -> new CoconutItem(COCONUT_BLOCK.get(), new Item.Properties()));
   public static final FoodProperties COCONUT_COMPONENT = (new FoodProperties.Builder()).nutrition(6).saturationModifier(0.6F).build();
   public static final NSHolder<Item, Item> COCONUT_SHELL = registry().registerItem("coconut_shell", () -> new Item(new Item.Properties()));
   public static final NSHolder<Item, CoconutHalfItem> COCONUT_HALF = registry().registerItem("coconut_half", () -> new CoconutHalfItem(new Item.Properties().food(COCONUT_COMPONENT), COCONUT_SHELL.get()));

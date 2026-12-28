@@ -1,5 +1,6 @@
 package net.hibiscus.natures_spirit.entity;
 
+import net.hibiscus.natures_spirit.registration.NSEntityTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.tags.FluidTags;

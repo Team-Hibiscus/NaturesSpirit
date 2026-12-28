@@ -11,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer.FoliageAttachment;
@@ -54,7 +55,7 @@ public class DeodarTrunkPlacer extends TrunkPlacer {
     MutableBlockPos mutable = new MutableBlockPos();
     Direction direction = Plane.HORIZONTAL.getRandomDirection(random);
 
-    double slope = (double) (height - 2) / length;
+    double slope = (double) length / (height - 2);
 
     for (int m = 0; m < height; ++m) {
       this.placeLog(world, replacer, random, startPos.above(m), config);

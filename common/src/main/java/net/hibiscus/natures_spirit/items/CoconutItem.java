@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class CoconutItem extends BlockItem {
 
@@ -32,7 +33,7 @@ public class CoconutItem extends BlockItem {
         Direction dir = context.getClickedFace();
         Level level = context.getLevel();
 
-        if(dir.getAxis().isHorizontal()){
+        if(dir != Direction.UP){
             InteractionResult interactionresult = this.place(new BlockPlaceContext(context));
             if (!interactionresult.consumesAction()) {
                 InteractionResult interactionresult1 = super.use(level, context.getPlayer(), context.getHand()).getResult();
@@ -56,7 +57,8 @@ public class CoconutItem extends BlockItem {
     protected @Nullable BlockState getPlacementState(BlockPlaceContext context) {
         BlockState blockState = null;
 
-        for(Direction ignored : context.getNearestLookingDirections()) {
+        Direction[] directions = context.getNearestLookingDirections();
+        for(Direction ignored : directions) {
             BlockState blockState2 = this.getBlock().getStateForPlacement(context);
             if (blockState2 != null && this.canPlace(context.getLevel(), blockState2, context.getClickedPos())) {
                 blockState = blockState2;

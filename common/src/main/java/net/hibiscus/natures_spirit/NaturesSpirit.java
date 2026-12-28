@@ -1,9 +1,13 @@
 package net.hibiscus.natures_spirit;
 
 import net.hibiscus.natures_spirit.compat.lithostitched.LithostitchedSetup;
+import net.hibiscus.natures_spirit.entity.CoconutEntity;
 import net.hibiscus.natures_spirit.registration.*;
+import net.hibiscus.natures_spirit.registration.sets.tree_sets.TreeSet;
 import net.hibiscus.natures_spirit.registration.sets.wood_sets.*;
 import net.hibiscus.natures_spirit.util.NSBlockItemHolder;
+import net.hibiscus.natures_spirit.util.NSBoatDispenseItemBehavior;
+import net.hibiscus.natures_spirit.util.NSCoconutDispensorBehaviour;
 import net.hibiscus.natures_spirit.util.NSColors;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
@@ -12,6 +16,7 @@ import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,41 +66,7 @@ public class NaturesSpirit {
     LithostitchedSetup.registerLithostitchedBiomes();
 
     HashMap<Block, Block> strippables = new HashMap<>(AxeItem.STRIPPABLES);
-    strippables.put(NSBlocks.REDWOOD_WOOD_SET.getLog().get(), NSBlocks.REDWOOD_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.SUGI_WOOD_SET.getLog().get(), NSBlocks.SUGI_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.WISTERIA_WOOD_SET.getLog().get(), NSBlocks.WISTERIA_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.FIR_WOOD_SET.getLog().get(), NSBlocks.FIR_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.WILLOW_WOOD_SET.getLog().get(), NSBlocks.WILLOW_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.ASPEN_WOOD_SET.getLog().get(), NSBlocks.ASPEN_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.MAPLE_WOOD_SET.getLog().get(), NSBlocks.MAPLE_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.CYPRESS_WOOD_SET.getLog().get(), NSBlocks.CYPRESS_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.OLIVE_WOOD_SET.getLog().get(), NSBlocks.OLIVE_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.GHAF_WOOD_SET.getLog().get(), NSBlocks.GHAF_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.PALO_VERDE_WOOD_SET.getLog().get(), NSBlocks.PALO_VERDE_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.CEDAR_WOOD_SET.getLog().get(), NSBlocks.CEDAR_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.COCONUT_WOOD_SET.getLog().get(), NSBlocks.COCONUT_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.LARCH_WOOD_SET.getLog().get(), NSBlocks.LARCH_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.MAHOGANY_WOOD_SET.getLog().get(), NSBlocks.MAHOGANY_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.SAXAUL_WOOD_SET.getLog().get(), NSBlocks.SAXAUL_WOOD_SET.getStrippedLog().get());
-    strippables.put(NSBlocks.REDWOOD_WOOD_SET.getWood().get(), NSBlocks.REDWOOD_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.SUGI_WOOD_SET.getWood().get(), NSBlocks.SUGI_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.WISTERIA_WOOD_SET.getWood().get(), NSBlocks.WISTERIA_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.FIR_WOOD_SET.getWood().get(), NSBlocks.FIR_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.WILLOW_WOOD_SET.getWood().get(), NSBlocks.WILLOW_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.ASPEN_WOOD_SET.getWood().get(), NSBlocks.ASPEN_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.MAPLE_WOOD_SET.getWood().get(), NSBlocks.MAPLE_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.CYPRESS_WOOD_SET.getWood().get(), NSBlocks.CYPRESS_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.OLIVE_WOOD_SET.getWood().get(), NSBlocks.OLIVE_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.GHAF_WOOD_SET.getWood().get(), NSBlocks.GHAF_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.PALO_VERDE_WOOD_SET.getWood().get(), NSBlocks.PALO_VERDE_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.CEDAR_WOOD_SET.getWood().get(), NSBlocks.CEDAR_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.COCONUT_WOOD_SET.getWood().get(), NSBlocks.COCONUT_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.LARCH_WOOD_SET.getWood().get(), NSBlocks.LARCH_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.MAHOGANY_WOOD_SET.getWood().get(), NSBlocks.MAHOGANY_WOOD_SET.getStrippedWood().get());
-    strippables.put(NSBlocks.SAXAUL_WOOD_SET.getWood().get(), NSBlocks.SAXAUL_WOOD_SET.getStrippedWood().get());
     strippables.put(NSBlocks.ALLUAUDIA_BUNDLE.get(), NSBlocks.STRIPPED_ALLUAUDIA_BUNDLE.get());
-    strippables.put(NSBlocks.JOSHUA_WOOD_SET.getBundle().get(), NSBlocks.JOSHUA_WOOD_SET.getStrippedBundle().get());
-    AxeItem.STRIPPABLES = strippables;
 
     registry().registerFlammableBlock(NSBlocks.OLIVE_BRANCH.get(), 5, 20);
 
@@ -124,6 +95,10 @@ public class NaturesSpirit {
     registry().registerFlammableBlock(NSBlocks.STRIPPED_ALLUAUDIA_BUNDLE.get(), 5, 5);
 
     for (AWoodSet woodSet: NSBlocks.getWoodSets()) {
+
+      DispenserBlock.registerBehavior(woodSet.getBoatItem().get(), new NSBoatDispenseItemBehavior(woodSet.getBoatType().get()));
+      DispenserBlock.registerBehavior(woodSet.getChestBoatItem().get(), new NSBoatDispenseItemBehavior(woodSet.getBoatType().get(), true));
+
       registry().registerFlammableBlock(woodSet.getPlanks().get(), 5, 20);
       registry().registerFlammableBlock(woodSet.getStairs().get(), 5, 20);
       registry().registerFlammableBlock(woodSet.getSlab().get(), 5, 20);
@@ -141,18 +116,24 @@ public class NaturesSpirit {
         registry().registerFlammableBlock(joshuaWoodSet.getStrippedBundle().get(), 5, 5);
         registry().registerFlammableBlock(joshuaWoodSet.getJoshuaLog().get(), 5, 5);
         registry().registerFlammableBlock(joshuaWoodSet.getStrippedJoshuaLog().get(), 5, 5);
+        strippables.put(joshuaWoodSet.getBundle().get(), joshuaWoodSet.getStrippedBundle().get());
       }
 
       if (woodSet instanceof ALogWoodSet logWoodSet) {
         registry().registerFlammableBlock(logWoodSet.getLog().get(), 5, 5);
         registry().registerFlammableBlock(logWoodSet.getStrippedLog().get(), 5, 5);
+        strippables.put(logWoodSet.getLog().get(), logWoodSet.getStrippedLog().get());
 
         if (woodSet instanceof BarkWoodSet barkWoodSet) {
           registry().registerFlammableBlock(barkWoodSet.getWood().get(), 5, 5);
           registry().registerFlammableBlock(barkWoodSet.getStrippedWood().get(), 5, 5);
+          strippables.put(barkWoodSet.getWood().get(), barkWoodSet.getStrippedWood().get());
         }
       }
+
+      DispenserBlock.registerBehavior(NSBlocks.COCONUT.get(), new NSCoconutDispensorBehaviour<>(CoconutEntity::new, NSEntityTypes.COCONUT.get()));
     }
+    AxeItem.STRIPPABLES = strippables;
   }
 
   public static List<VillagerTrades.ItemListing> wanderingTrader() {
@@ -163,27 +144,11 @@ public class NaturesSpirit {
     trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.BLACK_IRIS.getFlowerBlock().get()), 1, 2,  12, 1, 0.5F));
     trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.ANEMONE.getFlowerBlock().get()), 1, 2,  12, 1, 0.5F));
     trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.LOTUS_FLOWER_ITEM.get()), 1, 2,  12, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.REDWOOD_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.SUGI_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.PURPLE_WISTERIA_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.WHITE_WISTERIA_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.BLUE_WISTERIA_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.PINK_WISTERIA_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.FIR_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.WILLOW_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.ASPEN_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.RED_MAPLE_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.ORANGE_MAPLE_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.YELLOW_MAPLE_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.CYPRESS_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.OLIVE_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.JOSHUA_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.GHAF_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.PALO_VERDE_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.CEDAR_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.LARCH_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.MAHOGANY_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
-    trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(NSBlocks.SAXAUL_TREE_SET.getSapling().get()), 5, 5,  8, 1, 0.5F));
+
+    for (TreeSet treeSet: NSBlocks.getTreeSets()) {
+      trades.add(new VillagerTrades.ItemsForEmeralds(new ItemStack(treeSet.getSapling().get()), 5, 5,  8, 1, 0.5F));
+    }
+
     return trades;
   }
 

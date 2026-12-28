@@ -73,7 +73,7 @@ public class CoconutSproutBlock extends HorizontalDirectionalBlock implements Bo
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (state.getValue(AGE) == MAX_AGE) {
-            popResource(level, pos.below(), new ItemStack(NSBlocks.COCONUT_BLOCK.asItem(), 1));
+            popResource(level, pos.below(), new ItemStack(NSBlocks.COCONUT.get(), 1));
             //level.playSound((Player)null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
             BlockState blockstate = (BlockState)state.setValue(AGE, 0);
             level.setBlock(pos, blockstate, 2);
