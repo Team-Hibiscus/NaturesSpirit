@@ -2,41 +2,25 @@ package net.hibiscus.natures_spirit.entity;
 
 
 import net.hibiscus.natures_spirit.registration.NSBlocks;
-import net.hibiscus.natures_spirit.registration.NSEntityTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.*;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.decoration.ItemFrame;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.ProfilePublicKey;
-import net.minecraft.world.entity.projectile.ThrownEgg;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.context.DirectionalPlaceContext;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -77,16 +61,30 @@ public class CoconutEntity extends Entity implements Container, Leashable {
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if(!this.level().isClientSide()) {
-            if(player.getItemInHand(hand).is(Items.BONE_MEAL)) {
-                this.kill();
-                this.level().setBlockAndUpdate(BlockPos.containing(this.position()), NSBlocks.COCONUT_TREE_SET.getSapling().get().defaultBlockState());
-            } else if (player.getItemInHand(hand).is(Items.BUCKET)){
-                //replace item with milk bucket
-            } else if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
-                this.kill();
-                player.addItem(new ItemStack(NSBlocks.COCONUT_BLOCK.asItem(), 1));
+        if(player.getItemInHand(hand).is(Items.BONE_MEAL)) {
+            this.kill();
+            this.level().setBlockAndUpdate(BlockPos.containing(this.position()), NSBlocks.COCONUT_TREE_SET.getSapling().get().defaultBlockState());
+        } else if (player.getItemInHand(hand).is(Items.BUCKET) && !this.entityData.get(DATA_ID_MILKED) ){
+            ItemStack itemStack = player.getItemInHand(hand);
+            Item item = itemStack.getItem();
+            itemStack.shrink(1);
+            this.level().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.COW_MILK, SoundSource.BLOCKS, 1.0F, 1.0F);
+            if (itemStack.isEmpty()) {
+                player.setItemInHand(hand, new ItemStack(Items.MILK_BUCKET));
+            } else if (!player.getInventory().add(new ItemStack(Items.MILK_BUCKET))) {
+                player.drop(new ItemStack(Items.MILK_BUCKET), false);
             }
+            this.entityData.set(DATA_ID_MILKED, true);
+            this.level().gameEvent(player, GameEvent.FLUID_PICKUP, this.position());
+
+            if(!this.level().isClientSide) {
+                player.awardStat(Stats.ITEM_USED.get(item));
+            }
+
+        } else if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
+            this.kill();
+            player.addItem(new ItemStack(NSBlocks.COCONUT_BLOCK.asItem(), 1));
+
         }
 
         return super.interact(player, hand);
