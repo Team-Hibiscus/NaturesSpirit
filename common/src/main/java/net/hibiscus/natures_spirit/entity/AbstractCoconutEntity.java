@@ -1,0 +1,172 @@
+package net.hibiscus.natures_spirit.entity;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+
+public abstract class AbstractCoconutEntity extends Entity implements Leashable {
+    private Leashable.LeashData leashData;
+    protected double HIT_ACCEPTANCE = 0F;
+
+    public AbstractCoconutEntity(EntityType<?> entityType, Level level, double hitAcceptance) {
+        super(entityType, level);
+        this.HIT_ACCEPTANCE = hitAcceptance;
+    }
+
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag compound) {
+        this.leashData = this.readLeashData(compound);
+    }
+
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag compound) {
+        this.writeLeashData(compound, this.leashData);
+    }
+
+
+
+    public boolean canBeCollidedWith() {
+        return true;
+    }
+
+    @Override
+    public boolean isPushable() {
+        return true;
+    }
+
+    @Override
+    protected double getDefaultGravity() {
+        return 0.08f;
+    }
+
+    @Override
+    public boolean canBeHitByProjectile() {
+        return true;
+    }
+
+    @Override
+    public boolean isPickable() {
+        return !this.isRemoved();
+    }
+
+    @Override
+    public boolean isAlive() {
+        return true;
+    }
+
+    @Override
+    public boolean isPushedByFluid() {
+        return true;
+    }
+
+
+    public void tick() {
+        super.tick();
+        this.noPhysics = false;
+        if (this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) {
+            this.setUnderwaterMovement();
+        } else if (this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) {
+            this.setUnderLavaMovement();
+        } else {
+            this.applyGravity();
+        }
+        this.move(MoverType.SELF, this.getDeltaMovement());
+
+        // cuz of collision, need to inflate
+
+        if (!this.level().isClientSide()) {
+
+            double friction = this.onGround() ? Math.pow(getBlockStateOn().getBlock().getFriction(), 0.5F) : 0.98;
+            this.setDeltaMovement(this.getDeltaMovement().multiply(friction, 0.98, friction));
+
+            List<Entity> nearby = this.level().getEntities(this, this.getBoundingBox().inflate(0.2, 0.2, 0.2), EntitySelector.pushableBy(this));
+            for (Entity entity : nearby) {
+                this.push(entity);
+            }
+        }
+
+    }
+
+    private void setUnderwaterMovement() {
+        Vec3 vec3 = this.getDeltaMovement();
+        this.setDeltaMovement(vec3.x * 0.99F, vec3.y + (double)(vec3.y < 0.08F ? 5.0E-4F : 0.0F), vec3.z * 0.99F);
+    }
+
+    private void setUnderLavaMovement() {
+        Vec3 vec3 = this.getDeltaMovement();
+        this.setDeltaMovement(vec3.x * 0.95F, vec3.y + (double)(vec3.y < 0.08F ? 5.0E-4F : 0.0F), vec3.z * 0.95F);
+    }
+
+    @Override
+    public @Nullable LeashData getLeashData() {
+        return leashData;
+    }
+
+    @Override
+    public void setLeashData(@Nullable Leashable.LeashData leashData) {
+        this.leashData = leashData;
+    }
+
+    @Override
+    public void dropLeash(boolean broadcastPacket, boolean dropLeash) {
+        Leashable.super.dropLeash(broadcastPacket, dropLeash);
+    }
+
+    @Override
+    public void leashTooFarBehaviour() {
+        Leashable.super.leashTooFarBehaviour();
+    }
+
+
+    @Override
+    public void closeRangeLeashBehaviour(Entity entity) {
+        Leashable.super.closeRangeLeashBehaviour(entity);
+        double distance = this.distanceTo(entity);
+        if (distance > 2.0) {
+            Vec3 pull = entity.position().subtract(this.position()).normalize().multiply(0.03, 0.15, 0.03);
+            this.setDeltaMovement(this.getDeltaMovement().add(pull.x, pull.y, pull.z));
+        }
+    }
+
+    @Override
+    public boolean handleLeashAtDistance(Entity leashHolder, float distance) {
+        return true;
+    }
+
+    @Override
+    public void onExplosionHit(@Nullable Entity entity) {
+        if (entity != null) {
+//      this.setDeltaMovement(this.getDeltaMovement().add(entity.getDeltaMovement().scale(1).reverse()));
+        }
+        super.onExplosionHit(entity);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!this.level().isClientSide()){
+            if (source.getDirectEntity() != null) {
+                Entity directEntity = source.getDirectEntity();
+                this.setDeltaMovement(this.getDeltaMovement().add(new Vec3(this.getX() - directEntity.getX(), (directEntity.isCrouching() ? 0 : this.getY() - directEntity.getY()), this.getZ() - directEntity.getZ()).normalize().scale(HIT_ACCEPTANCE * Math.pow(amount, 0.25F) * (directEntity.isCrouching() ? 0.25 : 1 ) )));
+                if(directEntity.isCrouching()){
+                    this.setDeltaMovement(this.getDeltaMovement().add(new Vec3(0,0.625*Math.pow(amount,0.25),0)));
+                }
+
+            }
+        }
+        return super.hurt(source, amount);
+    }
+}

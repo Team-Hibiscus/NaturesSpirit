@@ -208,7 +208,8 @@ public class NSBlocks {
   public static final NSBlockItemHolder<AmethystClusterBlock> LARGE_CALCITE_BUD = registry().registerTransparentBlockWithItem("large_calcite_bud", () -> new AmethystClusterBlock(4, 3, BlockBehaviour.Properties.ofFullCopy(CALCITE_CLUSTER.get()).sound(SoundType.CALCITE).forceSolidOn().pushReaction(PushReaction.DESTROY)));
   public static final NSBlockItemHolder<AmethystClusterBlock> SMALL_CALCITE_BUD = registry().registerTransparentBlockWithItem("small_calcite_bud", () -> new AmethystClusterBlock(3, 4, BlockBehaviour.Properties.ofFullCopy(CALCITE_CLUSTER.get()).sound(SoundType.CALCITE).forceSolidOn().pushReaction(PushReaction.DESTROY)));
 
-  public static final NSBlockHolder<CoconutSproutBlock> COCONUT_SPROUT = registry().registerBlock("ccc", () -> new CoconutSproutBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)));
+  public static final NSBlockHolder<CoconutSproutBlock> COCONUT_STEM = registry().registerBlock("coconut_stem", () -> new CoconutSproutBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)));
+  public static final NSHolder<Item, CoconutItem> COCONUT = registry().registerItem("coconut_item", () -> new CoconutItem(COCONUT_STEM.get(), new Item.Properties()));
 
   // Stone Sets and Things
 

@@ -4,273 +4,72 @@ package net.hibiscus.natures_spirit.entity;
 import net.hibiscus.natures_spirit.registration.NSBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.stats.Stats;
-import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.*;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.Hopper;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 
 import java.util.List;
 
-public class CoconutEntity extends Entity implements Container, Leashable {
-    public static final EntityDataAccessor<Boolean> DATA_ID_MILKED;
-  private final SimpleContainer inv = new SimpleContainer(1);
-  private Leashable.LeashData leashData;
+public class CoconutEntity extends AbstractCoconutEntity {
 
     public CoconutEntity(EntityType<?> entityType, Level level) {
-        super(entityType, level);
+        super(entityType, level, 0.5F);
     }
-
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(DATA_ID_MILKED,false);
+        super.defineSynchedData(builder);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
-      this.leashData = this.readLeashData(compound);
-      this.entityData.set(DATA_ID_MILKED, compound.getBoolean("milked"));
+      super.readAdditionalSaveData(compound);
     }
-
 
     @Override
     protected void addAdditionalSaveData(CompoundTag compound) {
-      this.writeLeashData(compound, this.leashData);
-      compound.putBoolean("milked", this.entityData.get(DATA_ID_MILKED));
+      super.addAdditionalSaveData(compound);
     }
-
-
-    public SimpleContainer getInv() {
-        return this.inv;
-    }
-
 
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
-        if(player.getItemInHand(hand).is(Items.BONE_MEAL)) {
+        if(player.getItemInHand(hand).is(Items.BONE_MEAL) && this.level().getBlockState(BlockPos.containing(position())).is(BlockTags.REPLACEABLE)) {
             this.kill();
             this.level().setBlockAndUpdate(BlockPos.containing(this.position()), NSBlocks.COCONUT_TREE_SET.getSapling().get().defaultBlockState());
-        } else if (player.getItemInHand(hand).is(Items.BUCKET) && !this.entityData.get(DATA_ID_MILKED) ){
-            ItemStack itemStack = player.getItemInHand(hand);
-            Item item = itemStack.getItem();
-            itemStack.shrink(1);
-            this.level().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.COW_MILK, SoundSource.BLOCKS, 1.0F, 1.0F);
-            if (itemStack.isEmpty()) {
-                player.setItemInHand(hand, new ItemStack(Items.MILK_BUCKET));
-            } else if (!player.getInventory().add(new ItemStack(Items.MILK_BUCKET))) {
-                player.drop(new ItemStack(Items.MILK_BUCKET), false);
-            }
-            this.entityData.set(DATA_ID_MILKED, true);
-            this.level().gameEvent(player, GameEvent.FLUID_PICKUP, this.position());
-
-            if(!this.level().isClientSide) {
-                player.awardStat(Stats.ITEM_USED.get(item));
-            }
-
         } else if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND) {
             this.kill();
-            player.addItem(new ItemStack(NSBlocks.COCONUT_BLOCK.asItem(), 1));
-
+            if (!player.addItem(new ItemStack(NSBlocks.COCONUT_BLOCK.asItem(), 1))){
+                player.drop(new ItemStack(NSBlocks.COCONUT_BLOCK.asItem(), 1), false);
+            }
         }
 
         return super.interact(player, hand);
     }
 
     @Override
-    public int getContainerSize() {
-        return this.inv.getContainerSize();
-    }
+    public void tick() {
+        if (!level().isClientSide) {
+            BlockPos feet = blockPosition();
+            BlockPos below = BlockPos.containing(getX(), getY() - 0.125, getZ());
+            BlockPos hopper = level().getBlockState(feet).is(Blocks.HOPPER) ? feet : level().getBlockState(below).is(Blocks.HOPPER) ? below : null;
 
-    @Override
-    public boolean isEmpty() {
-        return this.inv.isEmpty();
-    }
-
-    @Override
-    public ItemStack getItem(int i) {
-        return this.inv.getItem(i);
-    }
-
-    @Override
-    public ItemStack removeItem(int i, int amt) {
-        return this.inv.removeItem(i,amt);
-    }
-
-    @Override
-    public ItemStack removeItemNoUpdate(int i) {
-        return this.inv.removeItemNoUpdate(i);
-    }
-
-    @Override
-    public void setItem(int i, ItemStack itemStack) {
-        this.inv.setItem(i, itemStack);
-    }
-
-    @Override
-    public void setChanged() {
-        this.inv.setChanged();
-    }
-
-    @Override
-    public boolean stillValid(Player player) {
-        return this.inv.stillValid(player);
-    }
-
-    @Override
-    public void clearContent() {
-        this.inv.clearContent();
-    }
-
-
-  public boolean canBeCollidedWith() {
-    return true;
-  }
-
-  @Override
-  public boolean isPushable() {
-    return true;
-  }
-
-  @Override
-  protected double getDefaultGravity() {
-    return 0.08f;
-  }
-
-  @Override
-  public boolean canBeHitByProjectile() {
-    return true;
-  }
-
-  @Override
-  public boolean isPickable() {
-    return !this.isRemoved();
-  }
-
-  @Override
-  public boolean isAlive() {
-    return true;
-  }
-
-  @Override
-  public boolean isPushedByFluid() {
-    return true;
-  }
-
-
-
-  public void tick() {
-    super.tick();
-    this.noPhysics = false;
-    if (this.isInWater() && this.getFluidHeight(FluidTags.WATER) > 0.1F) {
-      this.setUnderwaterMovement();
-    } else if (this.isInLava() && this.getFluidHeight(FluidTags.LAVA) > 0.1F) {
-      this.setUnderLavaMovement();
-    } else {
-      this.applyGravity();
-    }
-    this.move(MoverType.SELF, this.getDeltaMovement());
-
-    // cuz of collision, need to inflate
-
-    if (!this.level().isClientSide()) {
-
-      double friction = this.onGround() ? Math.pow(getBlockStateOn().getBlock().getFriction(), 0.5F) : 0.98;
-      this.setDeltaMovement(this.getDeltaMovement().multiply(friction, 0.98, friction));
-
-      List<Entity> nearby = this.level().getEntities(this, this.getBoundingBox().inflate(0.2, 0.2, 0.2), EntitySelector.pushableBy(this));
-      for (Entity entity : nearby) {
-        this.push(entity);
-      }
-    }
-
-  }
-
-  private void setUnderwaterMovement() {
-    Vec3 vec3 = this.getDeltaMovement();
-    this.setDeltaMovement(vec3.x * 0.99F, vec3.y + (double)(vec3.y < 0.08F ? 5.0E-4F : 0.0F), vec3.z * 0.99F);
-  }
-
-  private void setUnderLavaMovement() {
-    Vec3 vec3 = this.getDeltaMovement();
-    this.setDeltaMovement(vec3.x * 0.95F, vec3.y + (double)(vec3.y < 0.08F ? 5.0E-4F : 0.0F), vec3.z * 0.95F);
-  }
-
-  @Override
-  public @Nullable LeashData getLeashData() {
-    return leashData;
-  }
-
-  @Override
-  public void setLeashData(@Nullable Leashable.LeashData leashData) {
-    this.leashData = leashData;
-  }
-
-  @Override
-  public void dropLeash(boolean broadcastPacket, boolean dropLeash) {
-    Leashable.super.dropLeash(broadcastPacket, dropLeash);
-  }
-
-  @Override
-  public void leashTooFarBehaviour() {
-    Leashable.super.leashTooFarBehaviour();
-  }
-
-
-  @Override
-  public void closeRangeLeashBehaviour(Entity entity) {
-    Leashable.super.closeRangeLeashBehaviour(entity);
-    double distance = this.distanceTo(entity);
-    if (distance > 2.0) {
-      Vec3 pull = entity.position().subtract(this.position()).normalize().multiply(0.03, 0.15, 0.03);
-      this.setDeltaMovement(this.getDeltaMovement().add(pull.x, pull.y, pull.z));
-    }
-  }
-
-  @Override
-  public boolean handleLeashAtDistance(Entity leashHolder, float distance) {
-    return true;
-  }
-
-  @Override
-  public void onExplosionHit(@Nullable Entity entity) {
-    if (entity != null) {
-//      this.setDeltaMovement(this.getDeltaMovement().add(entity.getDeltaMovement().scale(1).reverse()));
-    }
-    super.onExplosionHit(entity);
-  }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (!this.level().isClientSide()){
-            if (source.getDirectEntity() != null) {
-                Entity directEntity = source.getDirectEntity();
-                this.setDeltaMovement(this.getDeltaMovement().add(new Vec3(this.getX() - directEntity.getX(), (directEntity.isCrouching() ? 0 : this.getY() - directEntity.getY()), this.getZ() - directEntity.getZ()).normalize().scale(0.5F * Math.pow(amount, 0.25F) * (directEntity.isCrouching() ? 0.25 : 1 ) )));
-                if(directEntity.isCrouching()){
-                    this.setDeltaMovement(this.getDeltaMovement().add(new Vec3(0,0.625*Math.pow(amount,0.25),0)));
-                }
-
+            if(hopper != null){
+                HopperBlockEntity h = (HopperBlockEntity) this.level().getBlockEntity(hopper);
+                if(h != null && HopperBlockEntity.addItem(null, h, new ItemStack(NSBlocks.COCONUT_BLOCK.asItem()), null).isEmpty()) kill();
             }
         }
-        return super.hurt(source, amount);
-    }
 
-    static {
-        DATA_ID_MILKED = SynchedEntityData.defineId(CoconutEntity.class, EntityDataSerializers.BOOLEAN);
+        super.tick();
     }
 }
