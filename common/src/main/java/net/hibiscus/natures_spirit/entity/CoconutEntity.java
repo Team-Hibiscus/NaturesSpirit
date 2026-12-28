@@ -44,12 +44,14 @@ public class CoconutEntity extends Entity implements Container, Leashable {
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
       this.leashData = this.readLeashData(compound);
+      this.entityData.set(DATA_ID_MILKED, compound.getBoolean("milked"));
     }
 
 
     @Override
     protected void addAdditionalSaveData(CompoundTag compound) {
       this.writeLeashData(compound, this.leashData);
+      compound.putBoolean("milked", this.entityData.get(DATA_ID_MILKED));
     }
 
 
@@ -184,14 +186,17 @@ public class CoconutEntity extends Entity implements Container, Leashable {
     }
     this.move(MoverType.SELF, this.getDeltaMovement());
 
-    double friction = this.onGround() ? Math.min(.9f, getBlockStateOn().getBlock().getFriction() * 1.5) : 0.98;
-    this.setDeltaMovement(this.getDeltaMovement().multiply(friction, 0.98, friction));
-
     // cuz of collision, need to inflate
 
-    List<Entity> nearby = this.level().getEntities(this, this.getBoundingBox().inflate(0.2, 0.2, 0.2), EntitySelector.pushableBy(this));
-    for (Entity entity : nearby) {
-      this.push(entity);
+    if (!this.level().isClientSide()) {
+
+      double friction = this.onGround() ? Math.pow(getBlockStateOn().getBlock().getFriction(), 0.5F) : 0.98;
+      this.setDeltaMovement(this.getDeltaMovement().multiply(friction, 0.98, friction));
+
+      List<Entity> nearby = this.level().getEntities(this, this.getBoundingBox().inflate(0.2, 0.2, 0.2), EntitySelector.pushableBy(this));
+      for (Entity entity : nearby) {
+        this.push(entity);
+      }
     }
 
   }

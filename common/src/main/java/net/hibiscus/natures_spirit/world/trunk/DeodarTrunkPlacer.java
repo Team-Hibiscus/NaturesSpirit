@@ -54,7 +54,7 @@ public class DeodarTrunkPlacer extends TrunkPlacer {
     MutableBlockPos mutable = new MutableBlockPos();
     Direction direction = Plane.HORIZONTAL.getRandomDirection(random);
 
-//    double slope = (double) (height - 2) / length;
+    double slope = (double) (height - 2) / length;
 
     for (int m = 0; m < height; ++m) {
       this.placeLog(world, replacer, random, startPos.above(m), config);
