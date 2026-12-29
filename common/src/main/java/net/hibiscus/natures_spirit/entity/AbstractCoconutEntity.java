@@ -74,6 +74,19 @@ public abstract class AbstractCoconutEntity extends Entity implements Leashable 
         return true;
     }
 
+    protected void pushFunction(){
+        if (!this.level().isClientSide()) {
+
+            double friction = this.onGround() ? Math.pow(getBlockStateOn().getBlock().getFriction(), 0.5F) : 0.98;
+            this.setDeltaMovement(this.getDeltaMovement().multiply(friction, 0.98, friction));
+
+            List<Entity> nearby = this.level().getEntities(this, this.getBoundingBox().inflate(0.2, 0.2, 0.2), EntitySelector.pushableBy(this));
+            for (Entity entity : nearby) {
+                this.push(entity);
+            }
+        }
+    }
+
 
     public void tick() {
         super.tick();
@@ -89,16 +102,7 @@ public abstract class AbstractCoconutEntity extends Entity implements Leashable 
 
         // cuz of collision, need to inflate
 
-        if (!this.level().isClientSide()) {
-
-            double friction = this.onGround() ? Math.pow(getBlockStateOn().getBlock().getFriction(), 0.5F) : 0.98;
-            this.setDeltaMovement(this.getDeltaMovement().multiply(friction, 0.98, friction));
-
-            List<Entity> nearby = this.level().getEntities(this, this.getBoundingBox().inflate(0.2, 0.2, 0.2), EntitySelector.pushableBy(this));
-            for (Entity entity : nearby) {
-                this.push(entity);
-            }
-        }
+        pushFunction();
 
     }
 

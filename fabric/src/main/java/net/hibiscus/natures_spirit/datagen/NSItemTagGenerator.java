@@ -113,7 +113,7 @@ public class NSItemTagGenerator extends FabricTagProvider.ItemTagProvider {
         reverseLookup(Items.ACACIA_LEAVES)
     );
     tag(NSTags.Items.COCONUT_ITEMS).add(
-        NSBlocks.COCONUT_BLOCK.getItemKey(),
+        //NSBlocks.COCONUT_BLOCK.getItemKey(),
         NSBlocks.COCONUT_HALF.getKey(),
         NSBlocks.COCONUT_SHELL.getKey()
     );

@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -157,5 +158,9 @@ public class NaturesSpirit {
   }
   public static <T> ResourceKey<T> key(ResourceKey<Registry<T>> registry, String name) {
     return ResourceKey.create(registry, id(name));
+  }
+
+  public static float clampDown(float x, float y){
+      return x>y ? x : 0;
   }
 }
