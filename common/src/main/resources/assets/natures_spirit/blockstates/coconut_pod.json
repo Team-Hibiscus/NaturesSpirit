@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "facing=north,age=0": {
+      "model": "natures_spirit:block/coconut_pod_base"
+    },
+    "facing=south,age=0": {
+      "model": "natures_spirit:block/coconut_pod_base",
+      "y": 180
+    },
+    "facing=east,age=0": {
+      "model": "natures_spirit:block/coconut_pod_base",
+      "y": 90
+    },
+    "facing=west,age=0": {
+      "model": "natures_spirit:block/coconut_pod_base",
+      "y": -90
+    },
+    "facing=north,age=1": {
+      "model": "natures_spirit:block/coconut_pod_stage1"
+    },
+    "facing=south,age=1": {
+      "model": "natures_spirit:block/coconut_pod_stage1",
+      "y": 180
+    },
+    "facing=east,age=1": {
+      "model": "natures_spirit:block/coconut_pod_stage1",
+      "y": 90
+    },
+    "facing=west,age=1": {
+      "model": "natures_spirit:block/coconut_pod_stage1",
+      "y": -90
+    },
+    "facing=north,age=2": {
+      "model": "natures_spirit:block/coconut_pod_stage2"
+    },
+    "facing=south,age=2": {
+      "model": "natures_spirit:block/coconut_pod_stage2",
+      "y": 180
+    },
+    "facing=east,age=2": {
+      "model": "natures_spirit:block/coconut_pod_stage2",
+      "y": 90
+    },
+    "facing=west,age=2": {
+      "model": "natures_spirit:block/coconut_pod_stage2",
+      "y": -90
+    },
+    "facing=north,age=3": {
+      "model": "natures_spirit:block/coconut_pod_stage3"
+    },
+    "facing=south,age=3": {
+      "model": "natures_spirit:block/coconut_pod_stage3",
+      "y": 180
+    },
+    "facing=east,age=3": {
+      "model": "natures_spirit:block/coconut_pod_stage3",
+      "y": 90
+    },
+    "facing=west,age=3": {
+      "model": "natures_spirit:block/coconut_pod_stage3",
+      "y": -90
+    },
+    "facing=north,age=4": {
+      "model": "natures_spirit:block/coconut_pod_stage4"
+    },
+    "facing=south,age=4": {
+      "model": "natures_spirit:block/coconut_pod_stage4",
+      "y": 180
+    },
+    "facing=east,age=4": {
+      "model": "natures_spirit:block/coconut_pod_stage4",
+      "y": 90
+    },
+    "facing=west,age=4": {
+      "model": "natures_spirit:block/coconut_pod_stage4",
+      "y": -90
+    },
+    "facing=north,age=5": {
+      "model": "natures_spirit:block/coconut_pod_stage5"
+    },
+    "facing=south,age=5": {
+      "model": "natures_spirit:block/coconut_pod_stage5",
+      "y": 180
+    },
+    "facing=east,age=5": {
+      "model": "natures_spirit:block/coconut_pod_stage5",
+      "y": 90
+    },
+    "facing=west,age=5": {
+      "model": "natures_spirit:block/coconut_pod_stage5",
+      "y": -90
+    },
+    "facing=north,age=6": {
+      "model": "natures_spirit:block/coconut_pod_stage6"
+    },
+    "facing=south,age=6": {
+      "model": "natures_spirit:block/coconut_pod_stage6",
+      "y": 180
+    },
+    "facing=east,age=6": {
+      "model": "natures_spirit:block/coconut_pod_stage6",
+      "y": 90
+    },
+    "facing=west,age=6": {
+      "model": "natures_spirit:block/coconut_pod_stage6",
+      "y": -90
+    }
+  }
+}

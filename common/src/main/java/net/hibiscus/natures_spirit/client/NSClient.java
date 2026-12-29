@@ -3,7 +3,6 @@ package net.hibiscus.natures_spirit.client;
 import net.hibiscus.natures_spirit.NaturesSpirit;
 import net.hibiscus.natures_spirit.client.model.CoconutModel;
 import net.hibiscus.natures_spirit.client.model.PizzaToppingModel;
-import net.hibiscus.natures_spirit.client.model.WallCoconutModel;
 import net.hibiscus.natures_spirit.client.render.*;
 import net.hibiscus.natures_spirit.entity.NSBoatEntity;
 import net.hibiscus.natures_spirit.registration.NSBlocks;
@@ -83,7 +82,6 @@ public class NSClient {
     entityRenderer(NSEntityTypes.NS_CHEST_BOAT, context -> new NSBoatRenderer(context, true));
 
     entityRenderer(NSEntityTypes.COCONUT, CoconutRenderer::new);
-    //entityRenderer(NSEntityTypes.WALL_COCONUT, WallCoconutRenderer::new);
   }
 
   private static void registerLayerDefinitions() {
@@ -96,8 +94,6 @@ public class NSClient {
     }
 
     layer(CoconutModel.LAYER_LOCATION, CoconutModel::createBodyLayer);
-    layer(WallCoconutModel.LAYER_LOCATION, WallCoconutModel::createBodyLayer);
-
   }
 
   public static void registerBlockColors(BiConsumer<BlockColor, Block> consumer) {

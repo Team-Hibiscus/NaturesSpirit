@@ -296,7 +296,7 @@ public class NSBlocks {
   public static final MosaicBarkWoodSet COCONUT_WOOD_SET = new MosaicBarkWoodSet("coconut", MapColor.CRIMSON_STEM, MapColor.COLOR_BROWN, () -> NSBoatEntity.Type.COCONUT);
   public static final CoconutTreeSet COCONUT_TREE_SET = new CoconutTreeSet.Builder("coconut", new TreeGrower(NaturesSpirit.MOD_ID + "_coconut", Optional.empty(), Optional.of(NSFeatureKeys.COCONUT_TREE), Optional.empty())).build();
 
-  public static final NSBlockHolder<CoconutSproutBlock> COCONUT_STEM = registry().registerBlock("coconut_stem", () -> new CoconutSproutBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)));
+  public static final NSBlockHolder<CoconutPodBlock> COCONUT_POD = registry().registerTransparentBlock("coconut_pod", () -> new CoconutPodBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COCOA)));
   public static final NSBlockHolder<CoconutBlock> COCONUT_BLOCK = registry().registerTransparentBlock("coconut", () -> new CoconutBlock(BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.GRASS).noOcclusion().pushReaction(PushReaction.DESTROY)));
   public static final NSHolder<Item, CoconutItem> COCONUT = registry().registerItem("coconut", () -> new CoconutItem(COCONUT_BLOCK.get(), new Item.Properties()));
   public static final FoodProperties COCONUT_COMPONENT = (new FoodProperties.Builder()).nutrition(6).saturationModifier(0.6F).build();

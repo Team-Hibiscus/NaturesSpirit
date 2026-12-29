@@ -1,0 +1,11 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "natures_spirit:block/coconut_pod_medium",
+	"textures": {
+		"side": "natures_spirit:block/coconut_pod_stage3_side",
+		"up": "natures_spirit:block/coconut_pod_stage3_top",
+		"down": "natures_spirit:block/coconut_pod_stage3_bottom"
+	},
+	"elements": []
+}

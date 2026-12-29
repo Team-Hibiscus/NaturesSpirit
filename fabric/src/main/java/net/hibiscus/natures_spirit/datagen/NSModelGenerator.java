@@ -460,6 +460,11 @@ class NSModelGenerator extends FabricModelProvider {
     blockStateModelGenerators.blockStateOutput.accept(createSimpleBlock(flowerPot, identifier));
   }
 
+  public final void generateTintedLargeFlower(Block block, BlockModelGenerators blockStateModelGenerators) {
+    registerSpecificFlowerItemModel(block, blockStateModelGenerators);
+    registerTintedTallLargeBlockState(block, TextureMapping.cross(block), blockStateModelGenerators);
+  }
+
   public final void generateLargeFlower(Block block, BlockModelGenerators blockStateModelGenerators) {
     registerSpecificFlowerItemModel(block, blockStateModelGenerators);
     registerTallLargeBlockState(block, TextureMapping.cross(block), blockStateModelGenerators);
@@ -652,7 +657,7 @@ class NSModelGenerator extends FabricModelProvider {
     generateLargeFlower(SCORCHED_GRASS.get(), SCORCHED_GRASS.getPottedBlock().get(), blockStateModelGenerator);
     generateLargeFlower(RED_BEARBERRIES.get(), RED_BEARBERRIES.getPottedBlock().get(), blockStateModelGenerator);
     generateLargeFlower(PURPLE_BEARBERRIES.get(), PURPLE_BEARBERRIES.getPottedBlock().get(), blockStateModelGenerator);
-    generateLargeFlower(GREEN_BEARBERRIES.get(), GREEN_BEARBERRIES.getPottedBlock().get(), blockStateModelGenerator);
+    generateTintedLargeFlower(GREEN_BEARBERRIES.get(), GREEN_BEARBERRIES.getPottedBlock().get(), blockStateModelGenerator);
     generateLargeFlower(BEACH_GRASS.get(), BEACH_GRASS.getPottedBlock().get(), blockStateModelGenerator);
     generateLargeFlower(SEDGE_GRASS.get(), SEDGE_GRASS.getPottedBlock().get(), blockStateModelGenerator);
     generateLargeFlower(OAT_GRASS.get(), OAT_GRASS.getPottedBlock().get(), blockStateModelGenerator);
@@ -660,7 +665,7 @@ class NSModelGenerator extends FabricModelProvider {
     generateTintedLargeFlower(LUSH_FERN.get(), LUSH_FERN.getPottedBlock().get(), blockStateModelGenerator);
     generateTintedLargeFlower(MELIC_GRASS.get(), MELIC_GRASS.getPottedBlock().get(), blockStateModelGenerator);
 
-    generateLargeFlower(GREEN_BITTER_SPROUTS.get(), blockStateModelGenerator);
+    generateTintedLargeFlower(GREEN_BITTER_SPROUTS.get(), blockStateModelGenerator);
     generateLargeFlower(RED_BITTER_SPROUTS.get(), blockStateModelGenerator);
     generateLargeFlower(PURPLE_BITTER_SPROUTS.get(), blockStateModelGenerator);
 

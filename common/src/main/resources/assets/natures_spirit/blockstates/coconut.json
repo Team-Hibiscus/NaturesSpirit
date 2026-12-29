@@ -3,9 +3,6 @@
     "facing=north": {
       "model": "natures_spirit:block/wall_coconut"
     },
-    "facing=up": {
-      "model": "natures_spirit:block/coconut"
-    },
     "facing=down": {
       "model": "natures_spirit:block/ceiling_coconut"
     },
