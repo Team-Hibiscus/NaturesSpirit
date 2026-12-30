@@ -35,7 +35,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
@@ -91,24 +93,31 @@ public class PlatedCoconutEntity extends AbstractCoconutEntity {
     @Override
     protected void pushFunction() {
 
+      Vec3 velocity = this.getDeltaMovement();
+
+      if (!this.level().isClientSide()) {
+        AABB search = this.getBoundingBox().expandTowards(velocity).inflate(1.0);
+        EntityHitResult hit = ProjectileUtil.getEntityHitResult(this.level(), this, this.position(), this.position().add(velocity), search, Entity::canBeHitByProjectile);
+        Entity target = hit != null ? hit.getEntity() : null;
+
+        if (target != null) {
+          Vec3 toTarget = target.getBoundingBox().getCenter().subtract(this.getBoundingBox().getCenter());
+          float dmg = Mth.ceil(Mth.clamp( NaturesSpirit.clampDown((float) this.getDeltaMovement().length(), 0.375F) * 6.0F, (double)0.0F, (double)Integer.MAX_VALUE));
+
+          if (dmg > 0 && velocity.dot(toTarget) > 0) {
+            target.hurt(this.damageSources().anvil(this), dmg);
+            return;
+          }
+        }
+      }
+
+
         double friction = this.onGround() ? Math.pow(getBlockStateOn().getBlock().getFriction(), 0.5F) : 0.98;
         this.setDeltaMovement(this.getDeltaMovement().multiply(friction, 0.98, friction));
 
         List<Entity> nearby = this.level().getEntities(this, this.getBoundingBox().inflate(0.2, 0.2, 0.2), EntitySelector.pushableBy(this));
         for (Entity entity : nearby) {
             if (!this.level().isClientSide()) this.push(entity);
-
-            //Holder<DamageType> dmg = Holder.direct(new DamageType("coconut", 0.1F));
-
-            float dmgAmount = Mth.ceil(Mth.clamp( NaturesSpirit.clampDown((float) this.getDeltaMovement().length(), 0.375F) * 6.0F, (double)0.0F, (double)Integer.MAX_VALUE));
-
-            //Arrow
-            EntityHitResult hitEntity = ProjectileUtil.getEntityHitResult(this.level(), this, this.position(), this.position().add(this.getDeltaMovement()), this.getBoundingBox().expandTowards(this.getDeltaMovement()).inflate((double)1.0F), Entity::canBeHitByProjectile);
-            if(hitEntity != null) System.out.println(hitEntity.toString());
-            if(hitEntity != null && hitEntity.getEntity().is(entity) && dmgAmount > 0 && (this.getDeltaMovement().normalize().dot(entity.position().add(this.position().reverse()).normalize()) >= 0F )) {
-
-                entity.hurt(this.damageSources().anvil(this), dmgAmount);
-            }
         }
 
     }
