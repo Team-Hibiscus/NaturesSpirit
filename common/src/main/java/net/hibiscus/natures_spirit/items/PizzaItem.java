@@ -42,25 +42,25 @@ public class PizzaItem extends ItemNameBlockItem {
     ItemStack itemStack = super.finishUsingItem(stack, world, user);
     Item pizzaSlice = this.asItem() == NSBlocks.WHOLE_PIZZA.get() ? NSBlocks.THREE_QUARTERS_PIZZA.get() : this.asItem() == NSBlocks.THREE_QUARTERS_PIZZA.get() ? NSBlocks.HALF_PIZZA.get() : this.asItem() == NSBlocks.HALF_PIZZA.get() ? NSBlocks.QUARTER_PIZZA.get() : Items.AIR;
 
-    Player holder = (Player) user;
-    holder.awardStat(NSStatTypes.EAT_PIZZA_SLICE.get());
-    List<PizzaToppingVariant> list = stack.get(NSDataComponents.TOPPINGS.get());
-    if (list != null) {
-      int foodAmount = 2;
-      float saturationModifier = 0.2F;
-      for (PizzaToppingVariant pizzaToppingVariant : list) {
-        foodAmount += pizzaToppingVariant.hunger();
-        saturationModifier += pizzaToppingVariant.saturation();
+    if (user instanceof Player holder) {
+      holder.awardStat(NSStatTypes.EAT_PIZZA_SLICE.get());
+      List<PizzaToppingVariant> list = stack.get(NSDataComponents.TOPPINGS.get());
+      if (list != null) {
+        int foodAmount = 2;
+        float saturationModifier = 0.2F;
+        for (PizzaToppingVariant pizzaToppingVariant : list) {
+          foodAmount += pizzaToppingVariant.hunger();
+          saturationModifier += pizzaToppingVariant.saturation();
+        }
+        holder.getFoodData().eat(foodAmount, saturationModifier);
       }
-      holder.getFoodData().eat(foodAmount, saturationModifier);
+      if (holder.getAbilities().instabuild) {
+        return itemStack;
+      }
     }
-    if (((Player) user).getAbilities().instabuild) {
-      return itemStack;
-    } else {
-      ItemStack itemStack1 = new ItemStack(pizzaSlice, 1);
-      itemStack1.transmuteCopy(stack.getItem(), 1);
-      return itemStack1;
-    }
+    ItemStack itemStack1 = new ItemStack(pizzaSlice, 1);
+    itemStack1.transmuteCopy(stack.getItem(), 1);
+    return itemStack1;
   }
 
   @Override
